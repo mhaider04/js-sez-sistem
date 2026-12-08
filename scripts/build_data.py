@@ -129,6 +129,10 @@ def main():
 
     # Semakan kewarasan
     assert len(syarikat) == len(skop)
+
+    # Keluarkan syarikat atas permintaan pasukan kajian (data-src/dikecualikan.json)
+    keluar = {x["id"] for x in json.loads((ROOT / "data-src" / "dikecualikan.json").read_text(encoding="utf-8"))["syarikat"]}
+    syarikat = [s for s in syarikat if s["id"] not in keluar]
     for s in syarikat:
         if s["d"] is not None:
             assert s["d"] in DAERAH_JOHOR, s
@@ -141,6 +145,7 @@ def main():
         "dikecualikan": {
             "Malaysia (negeri tidak dinyatakan)": int((dikecuali["Negeri"] == "Malaysia (negeri tidak dinyatakan)").sum()),
             "Pulau Pinang": int((dikecuali["Negeri"] == "Pulau Pinang").sum()),
+            "Atas permintaan": len(keluar),
         },
         "jumlahSkop": len(syarikat),
         "sektorRasmi": SEKTOR_RASMI,

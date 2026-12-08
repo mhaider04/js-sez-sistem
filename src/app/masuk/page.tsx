@@ -8,7 +8,7 @@ const RALAT: Record<string, string> = {
 };
 
 const MODUL = [
-  { tajuk: 'Dashboard Pemain Industri', teks: 'Peta 5,359 calon pembekal tempatan mengikut negeri, daerah Johor, zon JS-SEZ dan sektor, dengan direktori boleh tapis.' },
+  { tajuk: 'Dashboard Pemain Industri', teks: 'Peta lebih 5,300 calon pembekal tempatan mengikut negeri, daerah Johor, zon JS-SEZ dan sektor, dengan direktori boleh tapis.' },
   { tajuk: 'Padanan PKS–MNC', teks: 'Prototaip Fasa 1: padanan pembekal tempatan dengan keperluan MNC berdasarkan kategori, pensijilan, lokasi dan kesediaan.' },
 ];
 

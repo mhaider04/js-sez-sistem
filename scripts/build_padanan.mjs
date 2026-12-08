@@ -6,6 +6,11 @@ const root = new URL('../', import.meta.url);
 const t = fs.readFileSync(new URL('templates/padanan.html', root), 'utf8');
 const d = JSON.parse(fs.readFileSync(new URL('data-src/padanan.json', root), 'utf8'));
 
+// Keluarkan pembekal/MNC atas permintaan pasukan kajian (data-src/dikecualikan.json).
+const keluar = new Set(JSON.parse(fs.readFileSync(new URL('data-src/dikecualikan.json', root), 'utf8')).padanan.map((x) => x.id));
+d.pembekal = d.pembekal.filter((x) => !keluar.has(x.id));
+d.mnc = d.mnc.filter((x) => !keluar.has(x.id));
+
 // Semakan keselamatan: tiada emel / nombor telefon dalam data awam.
 const s = JSON.stringify(d);
 if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(s) || /(\+?6?01\d[-\s]?\d{3,4}[-\s]?\d{4})/.test(s)) {
