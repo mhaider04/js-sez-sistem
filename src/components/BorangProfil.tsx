@@ -19,10 +19,11 @@ function Medan({ label, children, lebar }: { label: string; children: React.Reac
 }
 function Kotak({ nama, nilai, pilihan, terpilih }: { nama: string; nilai?: string; pilihan: [string, string][]; terpilih: string[] }) {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+    <div className="flex flex-wrap gap-2">
       {pilihan.map(([k, l]) => (
-        <label key={k} className="flex items-center gap-1.5 text-[13px]">
-          <input type="checkbox" name={nama} value={nilai ?? k} defaultChecked={terpilih.includes(k)} className="size-4 accent-[#0e2a47]" />{l}
+        <label key={k} className="cursor-pointer">
+          <input type="checkbox" name={nama} value={nilai ?? k} defaultChecked={terpilih.includes(k)} className="peer sr-only" />
+          <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-medium text-ink transition peer-checked:border-biru peer-checked:bg-biru peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-biru/20 hover:border-[#c7d6ea]">{l}</span>
         </label>
       ))}
     </div>
@@ -104,7 +105,7 @@ export default function BorangProfil({ s, pentadbir }: { s: BarisSyarikat; penta
         </div>
         {pembekal && (
           <label className="mt-4 flex items-start gap-2 text-[13px]">
-            <input type="checkbox" name="papar" defaultChecked={s.papar_kepada_mnc} className="mt-0.5 size-4 accent-[#0e2a47]" />
+            <input type="checkbox" name="papar" defaultChecked={s.papar_kepada_mnc} className="mt-0.5 size-4 accent-biru" />
             <span>Saya bersetuju profil keupayaan syarikat (tanpa maklumat pegawai) dipaparkan kepada MNC yang berdaftar apabila sepadan dengan keperluan mereka.</span>
           </label>
         )}

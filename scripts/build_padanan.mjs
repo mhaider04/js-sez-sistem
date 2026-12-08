@@ -29,11 +29,8 @@ if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(s) || /(\+?6?01\d[-\s]?\d{3,4}[-\s]?\d{4})/.t
   throw new Error('padanan.json mengandungi emel atau nombor telefon. Buang sebelum bina.');
 }
 
-// Dalam sistem gabungan, kepala gelap prototaip diganti dengan jalur terang (navigasi utama di atas).
-const css = `header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
-header .badge{background:var(--brand2);color:var(--brand)}`;
+// Kepala bergradien sama seperti jalur kepala halaman lain dalam sistem.
 const html = t
-  .replace('</style>', css + '\n</style>')
   .replace('/*DATA*/null', s.replace(/<\//g, '<\\/'));
 fs.writeFileSync(new URL('public/padanan-app.html', root), html);
 console.log('OK public/padanan-app.html', Math.round(html.length / 1024), 'KB');

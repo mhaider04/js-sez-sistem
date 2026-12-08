@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { perlu } from '@/lib/akses';
 import { adaPangkalanData, q } from '@/lib/db';
 import { importRekod, togolAkaun } from '@/app/tindakan';
-import { CiptaAkaun, SetSemula } from '@/components/BorangAkaun';
+import { CiptaAkaun, DataContoh, SetSemula } from '@/components/BorangAkaun';
+import { adaContoh } from '@/lib/contoh';
 import { NEGERI } from '@/lib/rujukan';
-import { Notis, Pil, TAHAP, cls, masaMs, nadaKelas } from '@/components/ui';
+import { Avatar, Ikon, KepalaHalaman, Kpi, Notis, Pil, TAHAP, cls, masaMs, nadaKelas } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Pendaftaran Syarikat · Sistem Rantaian Bekalan JS-SEZ' };
 export const dynamic = 'force-dynamic';
@@ -15,10 +16,9 @@ type Cari = { tab?: string; cari?: string; jenis?: string; negeri?: string; sekt
 
 function TiadaPangkalanData() {
   return (
-    <main className={cls.halaman}>
-      <h1 className={cls.h1}>Pendaftaran Syarikat</h1>
-      <div className="mt-4"><Notis nada="amaran">Pangkalan data belum disambungkan. Tetapkan <code>DATABASE_URL</code> (Neon Postgres melalui Vercel Marketplace) dan deploy semula.</Notis></div>
-    </main>
+    <><KepalaHalaman tajuk="Pendaftaran Syarikat" /><main className={cls.halaman}>
+      <div><Notis nada="amaran">Pangkalan data belum disambungkan. Tetapkan <code>DATABASE_URL</code> (Neon Postgres melalui Vercel Marketplace) dan deploy semula.</Notis></div>
+    </main></>
   );
 }
 
@@ -35,44 +35,58 @@ export default async function Pentadbir({ searchParams }: { searchParams: Promis
       (SELECT count(*)::int FROM keperluan WHERE status='Dibuka') AS keperluan
     FROM syarikat`);
 
-  const Tab = ({ k, l }: { k: string; l: string }) => (
+  const contoh = kpi.jumlah > 0 ? await adaContoh() : 0;
+  const Tab = ({ k, l, ikon }: { k: string; l: string; ikon: string }) => (
     <Link href={`/pentadbir/?tab=${k}`} aria-current={tab === k ? 'page' : undefined}
-      className={`border-b-2 px-3 py-2 text-[14px] ${tab === k ? 'border-navy font-semibold text-navy' : 'border-transparent text-ink-2 hover:text-ink'}`}>{l}</Link>
+      className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13.5px] font-semibold transition ${tab === k ? 'bg-white text-navy shadow-kad ring-1 ring-line' : 'text-ink-2 hover:text-ink'}`}><Ikon n={ikon} saiz={16} />{l}</Link>
   );
 
   return (
-    <main className={cls.halaman}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className={cls.h1}>Pendaftaran Syarikat</h1>
-          <p className={cls.bantuan}>Rekod syarikat yang berdaftar dengan pentadbir BPENJ, akaun pengguna dan log tindakan.</p>
-        </div>
-        {kpi.jumlah > 0 && <Link href="/pentadbir/syarikat/baru/" className={cls.utama}>+ Tambah syarikat baharu</Link>}
-      </div>
+    <>
+      <KepalaHalaman
+        kecil="Pentadbir BPENJ"
+        tajuk="Pendaftaran Syarikat"
+        keterangan="Rekod syarikat yang berdaftar dengan pentadbir BPENJ, akaun pengguna dan log tindakan."
+        tindakan={kpi.jumlah > 0 && <Link href="/pentadbir/syarikat/baru/" className={cls.terang}><Ikon n="tambah" saiz={16} />Tambah syarikat baharu</Link>}
+      />
+      <main className={cls.halaman}>
+        {kpi.jumlah === 0 ? (
+          <div className={`${cls.kad} max-w-2xl`}>
+            <span className="grid size-11 place-items-center rounded-xl bg-[#eaf2fe] text-biru"><Ikon n="bangunan" /></span>
+            <h2 className={`${cls.h2} mt-3`}>Pangkalan data masih kosong</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-ink-2">Import rekod sedia ada sebagai syarikat berdaftar: 5,359 calon pembekal daripada Master List (profil asas), 45 profil pembekal soal selidik dan 20 MNC beserta keperluan umum mereka. Maklumat peribadi responden tidak diimport.</p>
+            <form action={importRekod} className="mt-4"><button className={cls.utama}>Import rekod sedia ada</button></form>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              <Kpi nilai={kpi.jumlah.toLocaleString('ms-MY')} label="syarikat berdaftar" ikon={<Ikon n="bangunan" />} nada="navy" />
+              <Kpi nilai={kpi.pembekal.toLocaleString('ms-MY')} label="pembekal tempatan" ikon={<Ikon n="kilang" />} nada="biru" />
+              <Kpi nilai={kpi.mnc.toLocaleString('ms-MY')} label="MNC" ikon={<Ikon n="globe" />} nada="teal" />
+              <Kpi nilai={kpi.berakaun.toLocaleString('ms-MY')} label="syarikat dengan akaun aktif" ikon={<Ikon n="pengguna" />} nada="ungu" />
+              <Kpi nilai={kpi.dikemaskini.toLocaleString('ms-MY')} label="profil dikemas kini dalam sistem" ikon={<Ikon n="sunting" />} nada="amber" />
+              <Kpi nilai={kpi.keperluan.toLocaleString('ms-MY')} label="keperluan MNC dibuka" ikon={<Ikon n="dokumen" />} nada="hijau" />
+            </div>
 
-      {kpi.jumlah === 0 ? (
-        <div className={`${cls.kad} mt-5 max-w-2xl`}>
-          <h2 className={cls.h2}>Pangkalan data masih kosong</h2>
-          <p className="mt-2 text-[14px]">Import rekod sedia ada sebagai syarikat berdaftar: 5,359 calon pembekal daripada Master List (profil asas), 45 profil pembekal soal selidik dan 20 MNC beserta keperluan umum mereka. Maklumat peribadi responden tidak diimport.</p>
-          <form action={importRekod} className="mt-4"><button className={cls.utama}>Import rekod sedia ada</button></form>
-        </div>
-      ) : (
-        <>
-          <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-6">
-            {[[kpi.jumlah, 'syarikat berdaftar'], [kpi.pembekal, 'pembekal tempatan'], [kpi.mnc, 'MNC'], [kpi.berakaun, 'syarikat dengan akaun aktif'],
-              [kpi.dikemaskini, 'profil dikemas kini dalam sistem'], [kpi.keperluan, 'keperluan MNC dibuka']].map(([n, l]) => (
-              <div key={String(l)} className={cls.kad}><div className="tnum text-[24px] font-bold text-navy">{Number(n).toLocaleString('ms-MY')}</div><div className={cls.bantuan}>{l}</div></div>
-            ))}
-          </div>
-          <nav className="mt-5 flex gap-1 border-b border-line"><Tab k="syarikat" l="Syarikat" /><Tab k="akaun" l="Akaun pengguna" /><Tab k="log" l="Log tindakan" /></nav>
-          <div className="mt-4">
-            {tab === 'syarikat' && <SenaraiSyarikat c={c} />}
-            {tab === 'akaun' && <SenaraiAkaun />}
-            {tab === 'log' && <Log />}
-          </div>
-        </>
-      )}
-    </main>
+            <section className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-[#e1d3fb] bg-gradient-to-r from-[#f7f2ff] to-white p-4 shadow-kad sm:p-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f3ecff] text-[#6b3fc4]"><Ikon n="kilat" /></span>
+              <div className="min-w-[240px] flex-1">
+                <h2 className="text-[15px] font-bold text-navy">Data contoh untuk demonstrasi padanan {contoh > 0 && <Pil nada="contoh">{contoh} keperluan contoh aktif</Pil>}</h2>
+                <p className={cls.bantuan}>3 MNC rekaan, 6 pembekal rekaan dan 8 keperluan perolehan, serta akaun <span className="font-mono">contoh-mnc</span> dan <span className="font-mono">contoh-syarikat</span> untuk mencuba sistem. Semua rekod bertanda <b>Contoh</b> dan boleh dibuang dengan satu klik.</p>
+              </div>
+              <DataContoh ada={contoh} />
+            </section>
+
+            <nav className="mt-5 inline-flex gap-1 rounded-xl bg-[#e9eef6] p-1"><Tab k="syarikat" l="Syarikat" ikon="bangunan" /><Tab k="akaun" l="Akaun pengguna" ikon="pengguna" /><Tab k="log" l="Log tindakan" ikon="log" /></nav>
+            <div className="mt-4">
+              {tab === 'syarikat' && <SenaraiSyarikat c={c} />}
+              {tab === 'akaun' && <SenaraiAkaun />}
+              {tab === 'log' && <Log />}
+            </div>
+          </>
+        )}
+      </main>
+    </>
   );
 }
 
@@ -106,12 +120,12 @@ async function SenaraiSyarikat({ c }: { c: Cari }) {
 
   return (
     <div className="space-y-3">
-      <form className={`${cls.kad} grid gap-2 md:grid-cols-4 lg:grid-cols-8`} method="get">
+      <form className={`${cls.kad} grid gap-2.5 !p-4 md:grid-cols-4 lg:grid-cols-8`} method="get">
         <input name="cari" defaultValue={c.cari ?? ''} placeholder="Cari nama, bandar atau ID…" aria-label="Cari syarikat" className={`${cls.input} md:col-span-2`} />
         <select name="jenis" defaultValue={c.jenis ?? ''} aria-label="Jenis" className={cls.input}><option value="">Semua jenis</option><option value="pembekal">Pembekal tempatan</option><option value="mnc">MNC</option></select>
         <select name="negeri" defaultValue={c.negeri ?? ''} aria-label="Negeri" className={cls.input}><option value="">Semua negeri</option>{NEGERI.map((x) => <option key={x}>{x}</option>)}</select>
         <select name="sektor" defaultValue={c.sektor ?? ''} aria-label="Sektor" className={cls.input}><option value="">Semua sektor</option>{sektor.map((x) => <option key={x.sektor}>{x.sektor}</option>)}</select>
-        <select name="sumber" defaultValue={c.sumber ?? ''} aria-label="Sumber rekod" className={cls.input}><option value="">Semua sumber</option><option>Master List</option><option>Soal selidik</option><option>Didaftar pentadbir</option></select>
+        <select name="sumber" defaultValue={c.sumber ?? ''} aria-label="Sumber rekod" className={cls.input}><option value="">Semua sumber</option><option>Master List</option><option>Soal selidik</option><option>Didaftar pentadbir</option><option>Contoh</option></select>
         <select name="akaun" defaultValue={c.akaun ?? ''} aria-label="Akaun" className={cls.input}><option value="">Akaun: semua</option><option value="ada">Ada akaun</option><option value="tiada">Tiada akaun</option></select>
         <select name="profil" defaultValue={c.profil ?? ''} aria-label="Profil" className={cls.input}><option value="">Profil: semua</option><option value="berkategori">Ada kategori bekalan</option><option value="dikemaskini">Dikemas kini dalam sistem</option></select>
         <div className="flex items-center gap-2 md:col-span-4 lg:col-span-8">
@@ -121,19 +135,24 @@ async function SenaraiSyarikat({ c }: { c: Cari }) {
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <div className={cls.jadual}>
         <table className="w-full">
-          <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Syarikat</th><th className={cls.th}>Lokasi</th><th className={cls.th}>Sektor</th><th className={cls.th}>Sumber</th><th className={cls.th}>Profil</th><th className={cls.th}>Akaun</th></tr></thead>
+          <thead className="border-b border-line bg-[#f8fafd]"><tr><th className={cls.th}>Syarikat</th><th className={cls.th}>Lokasi</th><th className={cls.th}>Sektor</th><th className={cls.th}>Sumber</th><th className={cls.th}>Profil</th><th className={cls.th}>Akaun</th></tr></thead>
           <tbody>
             {baris.map((r) => (
-              <tr key={r.id} className="border-t border-line hover:bg-[#f7f9fb]">
+              <tr key={r.id} className="border-t border-line transition hover:bg-[#f8fafd]">
                 <td className={cls.td}>
-                  <Link href={`/pentadbir/syarikat/${encodeURIComponent(r.id)}/`} className={`${cls.pautan} font-medium`}>{r.nama}</Link>
-                  <div className="text-[11px] text-ink-2">{r.id} · {r.jenis === 'mnc' ? 'MNC' : 'Pembekal'}{r.status === 'digantung' ? ' · DIGANTUNG' : ''}</div>
+                  <div className="flex items-center gap-3">
+                    <Avatar nama={r.nama} saiz={34} />
+                    <div className="min-w-0">
+                      <Link href={`/pentadbir/syarikat/${encodeURIComponent(r.id)}/`} className="font-semibold text-navy hover:text-biru">{r.nama}</Link>
+                      <div className="text-[11.5px] text-ink-3">{r.id} · {r.jenis === 'mnc' ? 'MNC' : 'Pembekal'}{r.status === 'digantung' ? ' · DIGANTUNG' : ''}</div>
+                    </div>
+                  </div>
                 </td>
                 <td className={cls.td}>{r.bandar ?? ''}{r.bandar && r.negeri ? ', ' : ''}{r.negeri ?? <span className="text-ink-2">–</span>}</td>
                 <td className={cls.td}>{r.sektor ?? '–'}</td>
-                <td className={cls.td}><Pil>{r.sumber}</Pil></td>
+                <td className={cls.td}><Pil nada={r.sumber === 'Contoh' ? 'contoh' : r.sumber === 'Soal selidik' ? 'info' : r.sumber === 'Didaftar pentadbir' ? 'jenama' : 'neutral'}>{r.sumber}</Pil></td>
                 <td className={cls.td}>
                   {r.kelas_kesediaan && <Pil nada={nadaKelas(r.kelas_kesediaan)}>{r.kelas_kesediaan}</Pil>}
                   {r.tahap_pengesahan > 0 && <Pil nada="info">{TAHAP[r.tahap_pengesahan]}</Pil>}
@@ -162,9 +181,9 @@ async function SenaraiAkaun() {
      FROM akaun a LEFT JOIN syarikat s ON s.id = a.syarikat_id ORDER BY a.dicipta DESC`);
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <div className={cls.jadual}>
         <table className="w-full">
-          <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Nama pengguna</th><th className={cls.th}>Peranan</th><th className={cls.th}>Syarikat</th><th className={cls.th}>Log masuk terakhir</th><th className={cls.th}>Tindakan</th></tr></thead>
+          <thead className="border-b border-line bg-[#f8fafd]"><tr><th className={cls.th}>Nama pengguna</th><th className={cls.th}>Peranan</th><th className={cls.th}>Syarikat</th><th className={cls.th}>Log masuk terakhir</th><th className={cls.th}>Tindakan</th></tr></thead>
           <tbody>
             {akaun.map((a) => (
               <tr key={a.id} className="border-t border-line">
@@ -195,9 +214,9 @@ async function Log() {
   const log = await q<{ id: number; masa: string; pengguna: string; peranan: string; tindakan: string; butiran: string | null }>(
     'SELECT * FROM log_tindakan ORDER BY masa DESC LIMIT 300');
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-white">
+    <div className={cls.jadual}>
       <table className="w-full">
-        <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Masa</th><th className={cls.th}>Pengguna</th><th className={cls.th}>Tindakan</th><th className={cls.th}>Butiran</th></tr></thead>
+        <thead className="border-b border-line bg-[#f8fafd]"><tr><th className={cls.th}>Masa</th><th className={cls.th}>Pengguna</th><th className={cls.th}>Tindakan</th><th className={cls.th}>Butiran</th></tr></thead>
         <tbody>
           {log.map((l) => (
             <tr key={l.id} className="border-t border-line">

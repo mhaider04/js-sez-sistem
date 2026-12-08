@@ -16,9 +16,9 @@ function Tag({ jenis }: { jenis: 'FAKTA' | 'INFERENS' | 'ANDAIAN' | 'CADANGAN' }
 
 function Kpi({ label, nilai, nota }: { label: string; nilai: string; nota: string }) {
   return (
-    <div className="rounded-xl bg-white px-5 py-4 shadow-sm ring-1 ring-line">
+    <div className="rounded-2xl border border-line bg-white px-5 py-4 shadow-kad">
       <div className="text-[13px] font-medium text-ink-2">{label}</div>
-      <div className="tnum mt-1 text-[34px] leading-none font-bold tracking-tight text-navy">{nilai}</div>
+      <div className="tnum mt-1 text-[34px] leading-none font-extrabold tracking-tight text-navy">{nilai}</div>
       <div className="mt-1.5 text-[12px] text-ink-2">{nota}</div>
     </div>
   );
@@ -26,7 +26,7 @@ function Kpi({ label, nilai, nota }: { label: string; nilai: string; nota: strin
 
 function Kad({ tajuk, sub, children, className = '' }: { tajuk: string; sub?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl bg-white p-5 shadow-sm ring-1 ring-line ${className}`}>
+    <section className={`rounded-2xl border border-line bg-white p-5 shadow-kad ${className}`}>
       <h2 className="text-[17px] font-semibold text-navy">{tajuk}</h2>
       {sub && <div className="mt-0.5 mb-4 text-[13px] text-ink-2">{sub}</div>}
       {children}
@@ -103,10 +103,10 @@ export default function Dashboard() {
   return (
     <main className="mx-auto max-w-[1880px] px-4 py-4 sm:px-6 lg:py-5">
       {/* Kepala */}
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3 rounded-xl bg-navy px-6 py-5 text-white">
+      <header className="latar-wira mb-4 flex flex-wrap items-end justify-between gap-3 rounded-2xl px-6 py-6 text-white sm:px-8">
         <div>
           <div className="text-[12px] font-semibold tracking-[0.12em] text-[#9dc8f7] uppercase">Zon Ekonomi Khas Johor-Singapura (JS-SEZ) · Objektif 1</div>
-          <h1 className="mt-1 text-[26px] leading-tight font-bold sm:text-[30px]">Peta Pemain Industri Tempatan</h1>
+          <h1 className="mt-1 text-[26px] leading-tight font-extrabold tracking-tight sm:text-[32px]">Peta Pemain Industri Tempatan</h1>
           <p className="mt-1 text-[14px] text-[#cfd9e6]">Siapa pemain industri, di mana lokasinya dan dalam sektor apa. Senarai calon pembekal daripada direktori awam.</p>
         </div>
         <div className="text-[12px] leading-relaxed text-[#cfd9e6] sm:text-right">
@@ -125,7 +125,7 @@ export default function Dashboard() {
 
       {/* Peta + panel */}
       <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-        <section className="relative flex h-[520px] flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line sm:h-[640px] xl:h-[720px]">
+        <section className="relative flex h-[520px] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-kad sm:h-[640px] xl:h-[720px]">
           <div className="z-10 flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
             <h2 className="mr-auto text-[17px] font-semibold text-navy">
               {dalamJohor ? 'Johor: 10 daerah dan zon JS-SEZ' : 'Semenanjung Malaysia: syarikat ikut negeri'}
@@ -176,7 +176,7 @@ export default function Dashboard() {
         </section>
 
         {/* Panel sisi */}
-        <aside className="flex h-[720px] min-h-0 flex-col rounded-xl bg-white p-5 shadow-sm ring-1 ring-line">
+        <aside className="flex h-[720px] min-h-0 flex-col rounded-2xl border border-line bg-white p-5 shadow-kad">
           <div className="text-[12px] text-ink-2">
             <button className="hover:underline" onClick={() => pilih({ jenis: 'malaysia' })}>Malaysia</button>
             {dalamJohor && <> › <button className="hover:underline" onClick={() => pilih({ jenis: 'negeri', nama: 'Johor' })}>Johor</button></>}

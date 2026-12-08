@@ -1,9 +1,8 @@
-import Link from 'next/link';
 import { perlu } from '@/lib/akses';
 import { q } from '@/lib/db';
 import { terbitKeperluan } from '@/app/tindakan';
 import { JENIS_BAHAN, KATEGORI, SIJIL } from '@/lib/rujukan';
-import { cls } from '@/components/ui';
+import { KepalaHalaman, cls } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,15 +12,15 @@ export default async function KeperluanBaru({ searchParams }: { searchParams: Pr
   const mncList = sesi.p === 'pentadbir' ? await q<{ id: string; nama: string }>(`SELECT id, nama FROM syarikat WHERE jenis = 'mnc' ORDER BY nama`) : [];
   const [saya] = sesi.p === 'mnc' ? await q<{ nama: string }>('SELECT nama FROM syarikat WHERE id = $1', [sesi.s]) : [];
   const Kotak = ({ nama, pilihan }: { nama: string; pilihan: [string, string][] }) => (
-    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">{pilihan.map(([k, l]) => <label key={k} className="flex items-center gap-1.5 text-[13px]"><input type="checkbox" name={nama} value={k} className="size-4 accent-[#0e2a47]" />{l}</label>)}</div>
+    <div className="mt-2 flex flex-wrap gap-2">{pilihan.map(([k, l]) => <label key={k} className="cursor-pointer"><input type="checkbox" name={nama} value={k} className="peer sr-only" /><span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-medium text-ink transition peer-checked:border-biru peer-checked:bg-biru peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-biru/20 hover:border-[#c7d6ea]">{l}</span></label>)}</div>
   );
 
   return (
-    <main className={`${cls.halaman} max-w-3xl`}>
-      <Link href="/keperluan/" className={`${cls.pautan} text-[13px]`}>‹ Kembali ke Keperluan MNC</Link>
-      <h1 className={`${cls.h1} mt-2`}>Terbit keperluan perolehan</h1>
-      <p className={cls.bantuan}>Keperluan ini akan kelihatan kepada semua pengguna berdaftar. Sistem terus menyenaraikan pembekal tempatan yang sepadan.</p>
-      <form action={terbitKeperluan} className={`${cls.kad} mt-4 space-y-4`}>
+    <>
+    <KepalaHalaman kembali={{ href: '/keperluan/', label: 'Kembali ke Keperluan MNC' }} kecil="Perolehan MNC" tajuk="Terbit keperluan perolehan"
+      keterangan="Keperluan ini akan kelihatan kepada semua pengguna berdaftar. Sistem terus menyenaraikan pembekal tempatan yang sepadan." />
+    <main className={`${cls.halaman} max-w-[1280px]`}>
+      <form action={terbitKeperluan} className={`${cls.kad} max-w-3xl space-y-5`}>
         {sesi.p === 'pentadbir' ? (
           <div><label className={cls.label} htmlFor="syarikatId">MNC</label>
             <select id="syarikatId" name="syarikatId" required defaultValue={mnc ?? ''} className={`${cls.input} mt-1`}><option value="" disabled>Pilih MNC…</option>{mncList.map((m) => <option key={m.id} value={m.id}>{m.nama}</option>)}</select></div>
@@ -39,5 +38,6 @@ export default async function KeperluanBaru({ searchParams }: { searchParams: Pr
         <button className={cls.utama}>Terbitkan keperluan</button>
       </form>
     </main>
+    </>
   );
 }

@@ -1,13 +1,13 @@
 'use client';
 
 import { useActionState } from 'react';
-import { ciptaAkaun, setSemulaKataLaluan, tukarKataLaluan, type HasilAkaun } from '@/app/tindakan';
+import { ciptaAkaun, muatkanContoh, setSemulaKataLaluan, tukarKataLaluan, type HasilAkaun } from '@/app/tindakan';
 import { cls } from './ui';
 
 function Hasil({ h }: { h: HasilAkaun | null }) {
   if (!h) return null;
   return (
-    <div role="status" className={`mt-3 rounded-lg px-3 py-2 text-[13px] ${h.ok ? 'bg-[#e5f4ec] text-[#1f5a3b]' : 'bg-[#fbe9e6] text-[#a33a2b]'}`}>
+    <div role="status" className={`mt-3 rounded-xl px-3.5 py-2.5 text-[13px] ring-1 ring-inset ${h.ok ? 'bg-[#e7f7ef] text-[#14532d] ring-[#c5ebd7]' : 'bg-[#fdecea] text-[#b2382a] ring-[#f6cdc7]'}`}>
       <p>{h.mesej}</p>
       {h.kataLaluan && (
         <dl className="mt-2 grid grid-cols-[120px_1fr] gap-1 font-mono text-[13px] text-ink">
@@ -56,5 +56,33 @@ export function TukarKataLaluan() {
       <button className={cls.butang} disabled={sibuk}>Tukar kata laluan</button>
       <Hasil h={h} />
     </form>
+  );
+}
+
+export function DataContoh({ ada }: { ada: number }) {
+  const [h, act, sibuk] = useActionState(muatkanContoh, null);
+  return (
+    <div>
+      <form action={act} className="flex flex-wrap gap-2">
+        <button className={cls.utama} disabled={sibuk}>{sibuk ? 'Memuatkan…' : ada ? 'Muat semula data contoh' : 'Muatkan data contoh'}</button>
+        {ada > 0 && <button name="buang" value="1" className={cls.butang} disabled={sibuk}>Buang data contoh</button>}
+      </form>
+      {h && (
+        <div role="status" className={`mt-3 rounded-xl px-3.5 py-3 text-[13px] ring-1 ring-inset ${h.ok ? 'bg-[#e7f7ef] text-[#14532d] ring-[#c5ebd7]' : 'bg-[#fdecea] text-[#b2382a] ring-[#f6cdc7]'}`}>
+          <p>{h.mesej}</p>
+          {h.akaun && (
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {h.akaun.map((a) => (
+                <dl key={a.namaPengguna} className="rounded-lg bg-white px-3 py-2 text-ink ring-1 ring-[#c5ebd7]">
+                  <dt className="text-[11px] font-semibold text-ink-2 uppercase">Akaun {a.peranan} · {a.untuk}</dt>
+                  <dd className="mt-1 font-mono text-[13px]">Nama pengguna: <span className="select-all font-semibold">{a.namaPengguna}</span></dd>
+                  <dd className="font-mono text-[13px]">Kata laluan: <span className="select-all font-semibold">{a.kataLaluan}</span></dd>
+                </dl>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

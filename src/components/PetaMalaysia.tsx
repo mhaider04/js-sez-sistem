@@ -161,7 +161,7 @@ export default function PetaMalaysia({
   // Kemas kini paparan ikut pilihan & mod
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !sedia || !geo) return;
+    if (!map || !sedia || !geo || !map.getLayer('zon-fill')) return;
     const johor = isJohor(pilihan);
     const vis = (id: string, on: boolean) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     ['daerah-fill', 'daerah-line', 'daerah-hover'].forEach((l) => vis(l, johor && mod === 'bilangan'));

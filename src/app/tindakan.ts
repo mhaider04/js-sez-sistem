@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { catatLog, q } from '@/lib/db';
 import { hashKataLaluan, janaKataLaluan, perlu, semakKataLaluan } from '@/lib/akses';
 import { importRekodAsal } from '@/lib/benih';
+import { buangContoh, muatContoh } from '@/lib/contoh';
 import { ASPEK, KATEGORI, SIJIL, kelasKesediaan } from '@/lib/rujukan';
 
 const teks = (f: FormData, k: string, max = 500) => {
@@ -19,6 +20,22 @@ export async function importRekod() {
   const n = await importRekodAsal();
   await catatLog(s.u, s.p, 'Import rekod sedia ada', `${n} syarikat dalam pangkalan data`);
   revalidatePath('/pentadbir/');
+}
+
+/* ---------- Pentadbir: data contoh untuk demonstrasi padanan ---------- */
+export type HasilContoh = { ok: boolean; mesej: string; akaun?: { namaPengguna: string; kataLaluan: string; untuk: string; peranan: string }[] };
+export async function muatkanContoh(_: HasilContoh | null, f: FormData): Promise<HasilContoh> {
+  const s = await perlu('pentadbir');
+  if (f.get('buang') === '1') {
+    await buangContoh();
+    await catatLog(s.u, s.p, 'Buang data contoh', '');
+    revalidatePath('/', 'layout');
+    return { ok: true, mesej: 'Semua data contoh telah dibuang.' };
+  }
+  const r = await muatContoh();
+  await catatLog(s.u, s.p, 'Muat data contoh', `${r.keperluan} keperluan, ${r.mnc} MNC, ${r.pembekal} pembekal, 2 akaun contoh`);
+  revalidatePath('/', 'layout');
+  return { ok: true, mesej: `${r.keperluan} keperluan contoh, ${r.mnc} MNC contoh dan ${r.pembekal} pembekal contoh dimuatkan. Kata laluan akaun contoh dipaparkan sekali sahaja.`, akaun: r.akaun };
 }
 
 /* ---------- Profil syarikat (pentadbir atau syarikat sendiri) ---------- */
