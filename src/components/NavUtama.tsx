@@ -10,6 +10,7 @@ const PAUTAN = [
 
 export default function NavUtama() {
   const laluan = usePathname() ?? '/';
+  if (laluan.startsWith('/masuk')) return null;
   const aktif = (href: string) => (href === '/' ? laluan === '/' : laluan.startsWith(href.replace(/\/$/, '')));
   return (
     <nav className="sticky top-0 z-30 border-b border-white/10 bg-[#0a1f36] text-white">
@@ -30,6 +31,7 @@ export default function NavUtama() {
               <span className="md:hidden">{p.pendek}</span>
             </Link>
           ))}
+          <a href="/api/keluar/" className="rounded-md px-3 py-1.5 text-[13px] text-[#cfd9e6] hover:bg-white/10">Keluar</a>
         </div>
       </div>
     </nav>

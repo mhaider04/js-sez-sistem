@@ -42,4 +42,10 @@ npm run dev         # http://localhost:3000
 npm run build       # hasil statik dalam out/
 npx serve out       # pratonton hasil binaan
 ```
-Deploy: Vercel (framework Next.js, eksport statik). Domain belum diputuskan.
+Deploy: Vercel (framework Next.js), repo GitHub `mhaider04/js-sez-sistem`; setiap push ke `main` deploy automatik. Domain belum diputuskan.
+
+## Kata laluan (halaman log masuk)
+Semua halaman dan fail data dilindungi oleh `src/proxy.ts`. Pengguna masuk melalui `/masuk/`.
+Kata laluan TIDAK disimpan dalam kod: tetapkan pemboleh ubah persekitaran `KATA_LALUAN` di Vercel
+(Project → Settings → Environment Variables). Tukar nilai itu dan redeploy untuk menukar kata laluan;
+semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=... npm run dev`.
