@@ -103,13 +103,13 @@ export default function Dashboard() {
   return (
     <main className="mx-auto max-w-[1880px] px-4 py-4 sm:px-6 lg:py-5">
       {/* Kepala */}
-      <header className="latar-wira mb-4 flex flex-wrap items-end justify-between gap-3 rounded-2xl px-6 py-6 text-white sm:px-8">
+      <header className="latar-wira mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 rounded-2xl px-6 py-6 text-white sm:px-8">
         <div>
           <div className="text-[12px] font-semibold tracking-[0.12em] text-[#9dc8f7] uppercase">Zon Ekonomi Khas Johor-Singapura (JS-SEZ) · Objektif 1</div>
           <h1 className="mt-1 text-[26px] leading-tight font-extrabold tracking-tight sm:text-[32px]">Peta Pemain Industri Tempatan</h1>
           <p className="mt-1 text-[14px] text-[#cfd9e6]">Siapa pemain industri, di mana lokasinya dan dalam sektor apa. Senarai calon pembekal daripada direktori awam.</p>
         </div>
-        <div className="text-[12px] leading-relaxed text-[#cfd9e6] sm:text-right">
+        <div className="text-[12px] leading-relaxed text-[#cfd9e6] xl:text-right">
           <div>Universiti Teknologi Malaysia untuk BPEN Johor</div>
           <div>Data: Master List v3 (3 Dis 2026) · Lapisan 1</div>
         </div>

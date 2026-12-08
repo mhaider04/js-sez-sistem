@@ -38,31 +38,44 @@ select,input[type=search]{font:inherit;padding:8px 11px;border:1px solid var(--l
 .p-bad{background:var(--badbg);color:var(--bad)} .p-info{background:var(--infobg);color:var(--info)}
 .p-brand{background:var(--brand2);color:var(--brand)}
 table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{vertical-align:bottom}
+td{overflow-wrap:anywhere}
 th{font-size:11.5px;color:var(--muted);font-weight:600;background:#f8fafd;position:sticky;top:0;text-transform:uppercase;letter-spacing:.03em}
 tr.click{cursor:pointer} tr.click:hover{background:#f7fafb}
 .bar{height:8px;background:#edf1f6;border-radius:99px;overflow:hidden;min-width:70px}
 .bar>i{display:block;height:100%;background:var(--brand)}
 .score{font-weight:800;font-size:16px;color:var(--navy)}
 .match{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;box-shadow:var(--shadow);transition:border-color .15s}.match:hover{border-color:#c7d6ea}
-.match .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.match .name{font-weight:700;font-size:14.5px;color:var(--navy)}
+.match .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.match .sc{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px}
+.match .sc .bar{width:100%;min-width:0}
+.match .hd{min-width:0}
+.match .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.match .pl{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.match .pl .pill{margin:0}
+@media(max-width:700px){.match .top{grid-template-columns:auto minmax(0,1fr)}.match .top>.sw{grid-column:1/-1}}
+.match .name{font-weight:700;font-size:14.5px;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
 .match .why{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;font-size:12.5px}
 .comp{display:flex;align-items:center;gap:6px}
 .comp b{min-width:88px;font-weight:500;color:var(--muted)}
-.comp .bar{flex:1}
-.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:13px}
-.kv dt{color:var(--muted)} .kv dd{margin:0}
+.comp .bar{flex:1;min-width:0}
+.comp span{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:minmax(96px,130px) minmax(0,1fr);gap:7px 12px;font-size:13px;align-content:start;align-items:baseline;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.kv .pill{white-space:normal;max-width:100%}
 .matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
 .matrix table{width:auto}
 .matrix th.rot{height:150px;white-space:nowrap;vertical-align:bottom;padding:4px}
 .matrix th.rot div{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--ink);font-size:12px;max-height:145px;overflow:hidden}
-.matrix td.c{width:30px;height:24px;padding:0;text-align:center;font-size:10.5px;border:1px solid #fff;cursor:pointer}
-.matrix td.n{white-space:nowrap;font-size:12.5px;position:sticky;left:0;background:#fff;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.matrix td.c{width:30px;min-width:30px;height:26px;padding:0;text-align:center;vertical-align:middle;line-height:26px;font-size:10.5px;font-variant-numeric:tabular-nums;border:1px solid #fff;cursor:pointer}
+.matrix td.n{vertical-align:middle;overflow-wrap:normal;white-space:nowrap;font-size:12.5px;position:sticky;left:0;background:#fff;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:8px 0}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.gapbar{display:grid;grid-template-columns:170px 1fr 1fr;gap:6px 12px;align-items:center;font-size:12.5px}
-.hb{display:flex;align-items:center;gap:6px}.hb .bar{flex:1;height:12px}.hb .bar>i.alt{background:#d98b2b}
+.gapbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center;font-size:12.5px}
+.gapbar>*{min-width:0}
+.gapbar>span{line-height:1.3}
+.hb{display:flex;align-items:center;gap:6px;min-width:0}.hb .bar{flex:1;height:10px;min-width:0}.hb>span{min-width:22px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hb .bar>i.alt{background:#d98b2b}
 .note{background:var(--infobg);border-radius:12px;padding:11px 14px;font-size:12.5px;color:#1d3f7a;border:1px solid #cfe0fb}
 .adm{border:1px dashed #c7d2e2;border-radius:12px;padding:12px 14px;margin-top:12px;background:#fafcff}
 .adm button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;margin:3px 4px 0 0}
@@ -75,10 +88,10 @@ a{color:var(--brand)}
 .btn:hover{background:#f3f5f8}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:17px;line-height:1;color:#c3c8d1;padding:0 2px}.star.on{color:#e0a106}
 .sal{font-size:12px;padding:3px 6px}
-.chk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.chk label{display:flex;gap:5px;align-items:center}
-.wrow{display:grid;grid-template-columns:200px 1fr 48px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;font-size:13px}.chk label{display:flex;gap:7px;align-items:flex-start;line-height:1.35;min-width:0}.chk input{margin:2px 0 0;flex:none}
+.wrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
 .wrow input{width:100%}
-.heat td.h{text-align:center;font-size:12px;font-weight:600;min-width:90px}
+.heat td.h{vertical-align:middle;font-variant-numeric:tabular-nums;text-align:center;font-size:12px;font-weight:600;min-width:90px}
 .funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .funnel div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8fafd}
 .funnel b{display:block;font-size:22px;font-weight:800;color:var(--navy)}
@@ -313,11 +326,14 @@ function compRows(r) {
 }
 function matchCard(r, side) {
   const o = side === 'mnc' ? r.s : r.m;
-  const head = side === 'mnc'
-    ? `${r.m.id === 'SIM' ? '' : starBtn(o.id)}<span class="name">${esc(o.nama)}</span><span class="pill">${esc(o.saiz||'')}</span><span class="pill">${esc(o.negeri||'negeri ?')}</span><span class="pill ${kelasCls(o.kelasKesediaan)}">${esc(o.kelasKesediaan)}</span><span class="pill ${VCLS[ver(o.id)]}">${VLAB[ver(o.id)]}</span>${o.persetujuan==='Ya'?'':'<span class="pill p-bad">persetujuan tidak direkod</span>'}`
-    : `<span class="name">${esc(o.nama)}</span>${pills(o.zon,null,'p-brand')}`;
+  const nm = side === 'mnc'
+    ? `${r.m.id === 'SIM' ? '' : starBtn(o.id)}<span class="name">${esc(o.nama)}</span>`
+    : `<span class="name">${esc(o.nama)}</span>`;
+  const pl = side === 'mnc'
+    ? `${o.saiz ? `<span class="pill">${esc(o.saiz)}</span>` : ''}<span class="pill">${esc(o.negeri||'negeri ?')}</span><span class="pill ${kelasCls(o.kelasKesediaan)}">${esc(o.kelasKesediaan)}</span><span class="pill ${VCLS[ver(o.id)]}">${VLAB[ver(o.id)]}</span>${o.persetujuan==='Ya'?'':'<span class="pill p-bad">persetujuan tidak direkod</span>'}`
+    : pills(o.zon,null,'p-brand');
   return `<div class="match" data-${side==='mnc'?'sup':'mnc'}="${o.id}">
-   <div class="top"><span class="score">${r.score}</span><div style="width:90px">${bar(r.score,100)}</div><span class="pill ${stCls(r.status)}">${r.status}</span>${head}${r.m.id === 'SIM' ? '' : `<span style="margin-left:auto">${salSelect(r)}</span>`}</div>
+   <div class="top"><div class="sc"><span class="score">${r.score}</span>${bar(r.score,100)}</div><div class="hd"><div class="nm">${nm}</div><div class="pl"><span class="pill ${stCls(r.status)}">${r.status}</span>${pl}</div></div>${r.m.id === 'SIM' ? '' : `<span class="sw">${salSelect(r)}</span>`}</div>
    <div class="why">
     <div>${compRows(r)}</div>
     <div>

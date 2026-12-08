@@ -27,7 +27,7 @@ export default function NavUtama({ peranan, pengguna }: { peranan: Peranan | nul
             <span className="block text-[10.5px] font-medium tracking-wide text-[#8fa6c2]">BPEN Johor · UTM</span>
           </span>
         </Link>
-        <div className="ml-auto flex items-center gap-1 overflow-x-auto">
+        <div className="ml-auto flex min-w-0 items-center gap-1">
           {PAUTAN.filter((p) => p.untuk.includes(peranan)).map((p) => (
             <Link
               key={p.href}
@@ -35,20 +35,20 @@ export default function NavUtama({ peranan, pengguna }: { peranan: Peranan | nul
               aria-current={aktif(p.href) ? 'page' : undefined}
               className={`relative rounded-lg px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition ${aktif(p.href) ? 'bg-white/12 text-white' : 'text-[#b9c7d9] hover:bg-white/8 hover:text-white'}`}
             >
-              <span className="hidden md:inline">{p.label}</span>
-              <span className="md:hidden">{p.pendek}</span>
-              {aktif(p.href) && <span className="absolute inset-x-3 -bottom-[9px] h-[3px] rounded-full bg-[#3b8bff]" />}
+              <span className="hidden xl:inline">{p.label}</span>
+              <span className="xl:hidden">{p.pendek}</span>
+              {aktif(p.href) && <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[#3b8bff]" />}
             </Link>
           ))}
           <span className="mx-2 hidden h-6 w-px bg-white/15 lg:block" />
-          <span className="hidden items-center gap-2 lg:flex" title="Log masuk sebagai">
+          <span className="hidden shrink-0 items-center gap-2 lg:flex" title="Log masuk sebagai">
             <span className="grid size-7 place-items-center rounded-full bg-white/12 text-[11px] font-bold uppercase">{(pengguna ?? '?').slice(0, 2)}</span>
             <span className="leading-tight">
               <span className="block max-w-[140px] truncate text-[12px] font-semibold">{pengguna}</span>
               <span className="block text-[10.5px] text-[#8fa6c2]">{LABEL_PERANAN[peranan]}</span>
             </span>
           </span>
-          <a href="/api/keluar/" className="rounded-lg px-3 py-2 text-[13px] font-semibold text-[#b9c7d9] hover:bg-white/8 hover:text-white">Keluar</a>
+          <a href="/api/keluar/" className="shrink-0 rounded-lg px-3 py-2 text-[13px] font-semibold whitespace-nowrap text-[#b9c7d9] hover:bg-white/8 hover:text-white">Keluar</a>
         </div>
       </div>
     </nav>

@@ -99,7 +99,7 @@ export function CincinSkor({ skor, saiz = 56, status }: { skor: number; saiz?: n
 
 const WARNA_AVATAR = ['#1d6fe0', '#0e9384', '#7a5af8', '#dd6b20', '#c2417a', '#0b2545', '#2f855a'];
 export function Avatar({ nama, saiz = 40 }: { nama: string; saiz?: number }) {
-  const huruf = nama.replace(/\b(Sdn|Bhd|Berhad|Malaysia|\(M\)|\(Contoh\))\b/gi, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+  const huruf = nama.replace(/\([^)]*\)/g, ' ').split(/[\s.,&\-/]+/).filter((w) => /^[A-Za-z0-9]/.test(w) && !/^(sdn|bhd|berhad|malaysia|plc|ltd|inc)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
   const w = WARNA_AVATAR[[...nama].reduce((a, c) => a + c.charCodeAt(0), 0) % WARNA_AVATAR.length];
   return <span className="grid shrink-0 place-items-center rounded-xl font-bold text-white" style={{ width: saiz, height: saiz, background: w, fontSize: saiz * 0.36 }}>{huruf}</span>;
 }

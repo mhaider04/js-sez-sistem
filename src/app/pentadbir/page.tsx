@@ -68,10 +68,10 @@ export default async function Pentadbir({ searchParams }: { searchParams: Promis
               <Kpi nilai={kpi.keperluan.toLocaleString('ms-MY')} label="keperluan MNC dibuka" ikon={<Ikon n="dokumen" />} nada="hijau" />
             </div>
 
-            <section className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-[#e1d3fb] bg-gradient-to-r from-[#f7f2ff] to-white p-4 shadow-kad sm:p-5">
+            <section className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#e1d3fb] bg-gradient-to-r from-[#f7f2ff] to-white p-4 shadow-kad sm:p-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f3ecff] text-[#6b3fc4]"><Ikon n="kilat" /></span>
-              <div className="min-w-[240px] flex-1">
-                <h2 className="text-[15px] font-bold text-navy">Data contoh untuk demonstrasi padanan {contoh > 0 && <Pil nada="contoh">{contoh} keperluan contoh aktif</Pil>}</h2>
+              <div className="min-w-0 flex-1 basis-[320px]">
+                <h2 className="flex flex-wrap items-center gap-2 text-[15px] font-bold text-navy">Data contoh untuk demonstrasi padanan {contoh > 0 && <Pil nada="contoh">{contoh} keperluan contoh aktif</Pil>}</h2>
                 <p className={cls.bantuan}>3 MNC rekaan, 6 pembekal rekaan dan 8 keperluan perolehan, serta akaun <span className="font-mono">contoh-mnc</span> dan <span className="font-mono">contoh-syarikat</span> untuk mencuba sistem. Semua rekod bertanda <b>Contoh</b> dan boleh dibuang dengan satu klik.</p>
               </div>
               <DataContoh ada={contoh} />
@@ -120,15 +120,15 @@ async function SenaraiSyarikat({ c }: { c: Cari }) {
 
   return (
     <div className="space-y-3">
-      <form className={`${cls.kad} grid gap-2.5 !p-4 md:grid-cols-4 lg:grid-cols-8`} method="get">
-        <input name="cari" defaultValue={c.cari ?? ''} placeholder="Cari nama, bandar atau ID…" aria-label="Cari syarikat" className={`${cls.input} md:col-span-2`} />
+      <form className={`${cls.kad} grid gap-2.5 !p-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4`} method="get">
+        <input name="cari" defaultValue={c.cari ?? ''} placeholder="Cari nama, bandar atau ID…" aria-label="Cari syarikat" className={`${cls.input} sm:col-span-2 md:col-span-3 xl:col-span-2`} />
         <select name="jenis" defaultValue={c.jenis ?? ''} aria-label="Jenis" className={cls.input}><option value="">Semua jenis</option><option value="pembekal">Pembekal tempatan</option><option value="mnc">MNC</option></select>
         <select name="negeri" defaultValue={c.negeri ?? ''} aria-label="Negeri" className={cls.input}><option value="">Semua negeri</option>{NEGERI.map((x) => <option key={x}>{x}</option>)}</select>
         <select name="sektor" defaultValue={c.sektor ?? ''} aria-label="Sektor" className={cls.input}><option value="">Semua sektor</option>{sektor.map((x) => <option key={x.sektor}>{x.sektor}</option>)}</select>
         <select name="sumber" defaultValue={c.sumber ?? ''} aria-label="Sumber rekod" className={cls.input}><option value="">Semua sumber</option><option>Master List</option><option>Soal selidik</option><option>Didaftar pentadbir</option><option>Contoh</option></select>
         <select name="akaun" defaultValue={c.akaun ?? ''} aria-label="Akaun" className={cls.input}><option value="">Akaun: semua</option><option value="ada">Ada akaun</option><option value="tiada">Tiada akaun</option></select>
         <select name="profil" defaultValue={c.profil ?? ''} aria-label="Profil" className={cls.input}><option value="">Profil: semua</option><option value="berkategori">Ada kategori bekalan</option><option value="dikemaskini">Dikemas kini dalam sistem</option></select>
-        <div className="flex items-center gap-2 md:col-span-4 lg:col-span-8">
+        <div className="flex flex-wrap items-center gap-2 sm:col-span-2 md:col-span-3 xl:col-span-4">
           <button className={cls.utama}>Tapis</button>
           <Link href="/pentadbir/" className={cls.butang}>Kosongkan</Link>
           <span className="tnum ml-auto text-[13px] text-ink-2">{n.toLocaleString('ms-MY')} syarikat</span>
@@ -145,8 +145,8 @@ async function SenaraiSyarikat({ c }: { c: Cari }) {
                   <div className="flex items-center gap-3">
                     <Avatar nama={r.nama} saiz={34} />
                     <div className="min-w-0">
-                      <Link href={`/pentadbir/syarikat/${encodeURIComponent(r.id)}/`} className="font-semibold text-navy hover:text-biru">{r.nama}</Link>
-                      <div className="text-[11.5px] text-ink-3">{r.id} · {r.jenis === 'mnc' ? 'MNC' : 'Pembekal'}{r.status === 'digantung' ? ' · DIGANTUNG' : ''}</div>
+                      <Link href={`/pentadbir/syarikat/${encodeURIComponent(r.id)}/`} className="line-clamp-2 font-semibold text-navy hover:text-biru">{r.nama}</Link>
+                      <div className="tnum truncate text-[11.5px] text-ink-3">{r.id} · {r.jenis === 'mnc' ? 'MNC' : 'Pembekal'}{r.status === 'digantung' ? ' · DIGANTUNG' : ''}</div>
                     </div>
                   </div>
                 </td>
@@ -180,20 +180,22 @@ async function SenaraiAkaun() {
     `SELECT a.id, a.nama_pengguna, a.peranan, a.aktif, a.syarikat_id, s.nama, a.log_masuk_akhir, a.dicipta
      FROM akaun a LEFT JOIN syarikat s ON s.id = a.syarikat_id ORDER BY a.dicipta DESC`);
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className={cls.jadual}>
         <table className="w-full">
           <thead className="border-b border-line bg-[#f8fafd]"><tr><th className={cls.th}>Nama pengguna</th><th className={cls.th}>Peranan</th><th className={cls.th}>Syarikat</th><th className={cls.th}>Log masuk terakhir</th><th className={cls.th}>Tindakan</th></tr></thead>
           <tbody>
             {akaun.map((a) => (
               <tr key={a.id} className="border-t border-line">
-                <td className={cls.td}><span className="font-mono">{a.nama_pengguna}</span>{!a.aktif && <Pil nada="bahaya">tidak aktif</Pil>}</td>
+                <td className={`${cls.td} whitespace-nowrap`}><span className="font-mono">{a.nama_pengguna}</span>{!a.aktif && <> <Pil nada="bahaya">tidak aktif</Pil></>}</td>
                 <td className={cls.td}>{a.peranan === 'mnc' ? 'MNC' : a.peranan === 'syarikat' ? 'Syarikat' : 'Pentadbir'}</td>
                 <td className={cls.td}>{a.syarikat_id ? <Link className={cls.pautan} href={`/pentadbir/syarikat/${encodeURIComponent(a.syarikat_id)}/`}>{a.nama}</Link> : '–'}</td>
-                <td className={cls.td}>{masaMs(a.log_masuk_akhir)}</td>
-                <td className={`${cls.td} space-y-1`}>
-                  <form action={togolAkaun} className="inline"><input type="hidden" name="akaunId" value={a.id} /><button className={`${cls.butang} mr-1`}>{a.aktif ? 'Nyahaktifkan' : 'Aktifkan'}</button></form>
+                <td className={`${cls.td} tnum whitespace-nowrap`}>{masaMs(a.log_masuk_akhir)}</td>
+                <td className={cls.td}>
+                  <div className="flex flex-wrap items-start gap-1.5">
+                  <form action={togolAkaun}><input type="hidden" name="akaunId" value={a.id} /><button className={`${cls.butang} whitespace-nowrap`}>{a.aktif ? 'Nyahaktifkan' : 'Aktifkan'}</button></form>
                   <SetSemula akaunId={a.id} />
+                  </div>
                 </td>
               </tr>
             ))}
