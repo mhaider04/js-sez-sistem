@@ -1,0 +1,32 @@
+{
+  "name": "sistem-rantaian-bekalan-js-sez",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "data": "python3 scripts/build_data.py && node scripts/build_geo.mjs",
+    "predev": "node scripts/copy_worker.mjs && node scripts/build_padanan.mjs",
+    "prebuild": "node scripts/copy_worker.mjs && node scripts/build_padanan.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "html": "node scripts/build_html.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.21.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@turf/turf": "^7.5.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

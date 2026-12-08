@@ -1,0 +1,66 @@
+{
+  "dijana": "2026-12-08",
+  "failSumber": "Master_List_Pemain_Industri_JS-SEZ_Disatukan_v3_Pahang_3Dis2026.xlsx",
+  "jumlahBarisMaster": 5500,
+  "luarNegara": 125,
+  "dikecualikan": {
+    "Malaysia (negeri tidak dinyatakan)": 14,
+    "Pulau Pinang": 2
+  },
+  "jumlahSkop": 5359,
+  "sektorRasmi": [
+    "Pembuatan",
+    "Logistik",
+    "Tenaga",
+    "Ekonomi Digital",
+    "Ekonomi Hijau",
+    "Jaminan Makanan",
+    "Pelancongan",
+    "Kesihatan",
+    "Pendidikan",
+    "Perkhidmatan Perniagaan",
+    "Perkhidmatan Kewangan"
+  ],
+  "daerahJohor": [
+    "Johor Bahru",
+    "Kulai",
+    "Pontian",
+    "Kota Tinggi",
+    "Kluang",
+    "Batu Pahat",
+    "Muar",
+    "Tangkak",
+    "Segamat",
+    "Mersing"
+  ],
+  "zon": [
+    {
+      "key": "jb",
+      "label": "Johor Bahru (pusat bandar dan Waterfront)"
+    },
+    {
+      "key": "ip",
+      "label": "Iskandar Puteri–Tanjung Pelepas–Forest City"
+    },
+    {
+      "key": "ss",
+      "label": "Senai–Skudai"
+    },
+    {
+      "key": "pg",
+      "label": "Pasir Gudang–Tanjung Langsat–Kong Kong"
+    },
+    {
+      "key": "ks",
+      "label": "Kulai–Sedenak"
+    },
+    {
+      "key": "pe",
+      "label": "Pengerang"
+    },
+    {
+      "key": "dp",
+      "label": "Desaru–Penawar"
+    }
+  ]
+}

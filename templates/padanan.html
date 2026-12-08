@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototaip Platform Padanan PKS–MNC JS-SEZ</title>
+<style>
+:root{--ink:#14213d;--muted:#5c6577;--line:#e3e6ec;--bg:#f5f6f9;--card:#fff;--brand:#0b5d6b;--brand2:#e6f2f3;
+--ok:#1f7a4d;--okbg:#e5f4ec;--warn:#9a6200;--warnbg:#fdf2dc;--bad:#a33a2b;--badbg:#fbe9e6;--info:#3d5a99;--infobg:#e8eefa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .sub{font-size:12px;opacity:.75}
+header .badge{margin-left:auto;background:#ffffff1f;border-radius:4px;padding:3px 8px;font-size:12px}
+nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 16px;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:minmax(300px,380px) 1fr}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:13px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .n{font-size:28px;font-weight:700;color:var(--brand);line-height:1.1}
+.kpi .l{color:var(--muted);font-size:12.5px}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+select,input[type=search]{font:inherit;padding:7px 9px;border:1px solid #c9ced8;border-radius:6px;background:#fff;max-width:100%}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;margin:1px 3px 1px 0;background:#eef0f4;color:var(--ink);white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)} .p-warn{background:var(--warnbg);color:var(--warn)}
+.p-bad{background:var(--badbg);color:var(--bad)} .p-info{background:var(--infobg);color:var(--info)}
+.p-brand{background:var(--brand2);color:var(--brand)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc;position:sticky;top:0}
+tr.click{cursor:pointer} tr.click:hover{background:#f7fafb}
+.bar{height:8px;background:#edf0f3;border-radius:4px;overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;background:var(--brand)}
+.score{font-weight:700;font-size:15px}
+.match{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.match .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.match .name{font-weight:600;font-size:14.5px}
+.match .why{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;font-size:12.5px}
+.comp{display:flex;align-items:center;gap:6px}
+.comp b{min-width:88px;font-weight:500;color:var(--muted)}
+.comp .bar{flex:1}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+.matrix table{width:auto}
+.matrix th.rot{height:150px;white-space:nowrap;vertical-align:bottom;padding:4px}
+.matrix th.rot div{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--ink);font-size:12px;max-height:145px;overflow:hidden}
+.matrix td.c{width:30px;height:24px;padding:0;text-align:center;font-size:10.5px;border:1px solid #fff;cursor:pointer}
+.matrix td.n{white-space:nowrap;font-size:12.5px;position:sticky;left:0;background:#fff;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.gapbar{display:grid;grid-template-columns:170px 1fr 1fr;gap:6px 12px;align-items:center;font-size:12.5px}
+.hb{display:flex;align-items:center;gap:6px}.hb .bar{flex:1;height:12px}.hb .bar>i.alt{background:#d98b2b}
+.note{background:var(--infobg);border-radius:6px;padding:10px 12px;font-size:12.5px;color:#2b3f6b}
+.adm{border:1px dashed #b9c2d3;border-radius:8px;padding:10px 12px;margin-top:12px;background:#fbfcfe}
+.adm button{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid #c9ced8;background:#fff;border-radius:5px;cursor:pointer;margin:3px 4px 0 0}
+.adm button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.list-s{max-height:62vh;overflow:auto}
+.hide{display:none}
+a{color:var(--brand)}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Platform Padanan Pembekal Tempatan – MNC JS-SEZ</h1>
+ <div class="sub">Prototaip Fasa 1 · Pentadbir: BPENJ · Data soal selidik Ogos–Disember 2026</div></div>
+ <span class="badge">PROTOTAIP DALAMAN · tiada data hubungan peribadi</span>
+</header>
+<nav id="tabs">
+ <button data-t="ringkasan" class="on">Ringkasan</button>
+ <button data-t="mnc">Padanan untuk MNC</button>
+ <button data-t="pembekal">Profil pembekal</button>
+ <button data-t="matriks">Matriks padanan</button>
+ <button data-t="kaedah">Kaedah &amp; had</button>
+</nav>
+<main>
+ <section id="v-ringkasan"></section>
+ <section id="v-mnc" class="hide"></section>
+ <section id="v-pembekal" class="hide"></section>
+ <section id="v-matriks" class="hide"></section>
+ <section id="v-kaedah" class="hide"></section>
+</main>
+<footer>Sumber: <span id="src"></span>. Rujukan keperluan: Keperluan_Platform_Padanan_JS-SEZ v0.2 (FR-01 hingga FR-13). Maklumat dilaporkan sendiri oleh syarikat kecuali ditanda disahkan.</footer>
+<script>
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT = D.kategori, CERT = D.sijil;
+const S = D.pembekal, M = D.mnc;
+const byId = Object.fromEntries([...S, ...M].map(x => [x.id, x]));
+
+/* ---------- Pengesahan (FR-02) disimpan dalam pelayar ---------- */
+const VKEY = 'jssez-pengesahan-v1';
+let VER = {}; try { VER = JSON.parse(localStorage.getItem(VKEY) || '{}'); } catch (e) {}
+const VLAB = ['Dilaporkan sendiri', 'Dokumen disemak', 'Disahkan melalui lawatan'];
+const VCLS = ['', 'p-info', 'p-ok'];
+const ver = id => VER[id] || 0;
+function setVer(id, lv) { VER[id] = lv; try { localStorage.setItem(VKEY, JSON.stringify(VER)); } catch (e) {} render(); }
+
+/* ---------- Peraturan padanan (FR-08, FR-09) ---------- */
+const PHYS = ['RAW','PACK','MACH','LOG','FAC','LEASE','FNB','STAFF'];
+const CHECKABLE = ['ISO9001','ISO14001','ISO45001','ISO27001','IATF','HACCP','HALAL'];
+function certRelevant(code, cats, s) {
+  switch (code) {
+    case 'ISO9001': return true;
+    case 'ISO14001': case 'ISO45001': return cats.some(c => PHYS.includes(c));
+    case 'ISO27001': return cats.some(c => c === 'IT' || c === 'PRO');
+    case 'IATF': return cats.some(c => c === 'MACH' || (c === 'RAW' && s.jenisBahan === 'industri'));
+    case 'HACCP': case 'HALAL': return cats.includes('FNB') || (s.jenisBahan === 'makanan' && cats.some(c => c === 'RAW' || c === 'PACK'));
+  }
+  return false;
+}
+const CAPSC = {'<25%':10,'25–50%':10,'50–75%':6,'>75%':2};
+function match(s, m) {
+  const cats = s.kategori.filter(c => m.kategori.includes(c) && (c !== 'RAW' || m.jenisBahan.includes(s.jenisBahan)));
+  if (!cats.length) return null;
+  const req = m.sijilWajib.filter(c => CHECKABLE.includes(c) && certRelevant(c, cats, s));
+  const held = req.filter(c => s.sijil.includes(c));
+  const missing = req.filter(c => !s.sijil.includes(c));
+  const review = m.sijilWajib.filter(c => !CHECKABLE.includes(c));
+  const comp = {
+    kategori: cats.length > 1 ? 40 : 35,
+    sijil: req.length ? Math.round(25 * held.length / req.length) : 25,
+    lokasi: s.negeri === 'Johor' ? 10 : s.negeri ? 5 : 3,
+    kapasiti: CAPSC[s.kapasiti] ?? 5,
+    kesediaan: Math.round(10 * (s.skorKesediaan ?? 0) / 8),
+    pengesahan: [0,3,5][ver(s.id)]
+  };
+  const score = Object.values(comp).reduce((a,b) => a+b, 0);
+  const status = missing.length === 0 ? 'Layak' : missing.length <= 2 ? 'Hampir layak' : 'Jurang besar';
+  let model = null;
+  if (s.tier.includes('Tier 1') && (m.model.tier1 ?? 0) >= 4) model = 'MNC terbuka kepada pembekal Tier 1 (skor ' + m.model.tier1 + ')';
+  else if ((m.model.tier23 ?? 0) >= 4) model = 'Sesuai sebagai subkontraktor Tier 2/3 (skor MNC ' + m.model.tier23 + ')';
+  return {s, m, cats, req, held, missing, review, comp, score, status, model};
+}
+const ALL = [];
+for (const m of M) for (const s of S) { const r = match(s, m); if (r) ALL.push(r); }
+function recompute() { ALL.length = 0; for (const m of M) for (const s of S) { const r = match(s, m); if (r) ALL.push(r); } }
+const stCls = st => st === 'Layak' ? 'p-ok' : st === 'Hampir layak' ? 'p-warn' : 'p-bad';
+const kelasCls = k => k === 'Sedia' ? 'p-ok' : k === 'Hampir Sedia' ? 'p-warn' : '';
+const pills = (arr, map, cls='') => arr.map(x => `<span class="pill ${cls}">${esc(map ? map[x] || x : x)}</span>`).join('');
+const bar = (v, max, cls='') => `<div class="bar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,100*v/max))}%"></i></div>`;
+
+/* ---------- Keadaan & navigasi ---------- */
+const st = { tab:'ringkasan', mnc:M[0].id, sup:S[0].id, fStatus:'', fSaiz:'', fNeg:'', fConsent:false, q:'' };
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.t));
+function go(t, extra) { Object.assign(st, extra || {}); st.tab = t; render(); window.scrollTo(0,0); }
+function render() {
+  recompute();
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === st.tab));
+  document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + st.tab));
+  ({ringkasan, mnc: vMnc, pembekal: vSup, matriks, kaedah})[st.tab]();
+}
+const pass = r => (!st.fStatus || r.status === st.fStatus) && (!st.fSaiz || r.s.kumpulanSaiz === st.fSaiz)
+  && (!st.fNeg || (st.fNeg === 'Johor' ? r.s.negeri === 'Johor' : r.s.negeri !== 'Johor')) && (!st.fConsent || r.s.persetujuan === 'Ya');
+
+/* ---------- Paparan: Ringkasan ---------- */
+function ringkasan() {
+  const best = {}; for (const r of ALL) { if (!best[r.s.id] || r.score > best[r.s.id].score) best[r.s.id] = r; }
+  const nLayak = ALL.filter(r => r.status === 'Layak').length, nHampir = ALL.filter(r => r.status === 'Hampir layak').length;
+  const supWithLayak = new Set(ALL.filter(r => r.status === 'Layak').map(r => r.s.id));
+  const pilot = S.filter(s => (s.kelasKesediaan === 'Sedia' || s.kelasKesediaan === 'Hampir Sedia'))
+    .map(s => ({s, n: ALL.filter(r => r.s === s && r.status !== 'Jurang besar').length, top: best[s.id]}))
+    .sort((a,b) => (b.s.skorKesediaan - a.s.skorKesediaan) || (b.n - a.n));
+  const noMatch = S.filter(s => !ALL.some(r => r.s === s));
+  const gap = CHECKABLE.map(c => ({c, req: M.filter(m => m.sijilWajib.includes(c)).length, held: S.filter(s => s.sijil.includes(c)).length}));
+  const blockers = {}; ALL.forEach(r => r.missing.forEach(c => blockers[c] = (blockers[c]||0) + 1));
+  $('#v-ringkasan').innerHTML = `
+  <div class="grid g4">
+   <div class="card kpi"><div class="n">${S.length}</div><div class="l">pembekal tempatan berprofil (soal selidik penuh)</div></div>
+   <div class="card kpi"><div class="n">${M.length}</div><div class="l">MNC dengan profil keperluan</div></div>
+   <div class="card kpi"><div class="n">${ALL.length}</div><div class="l">pasangan pembekal–MNC sepadan kategori</div></div>
+   <div class="card kpi"><div class="n">${nLayak}</div><div class="l">pasangan <b>layak</b> (semua sijil berkaitan dipegang); ${nHampir} lagi hampir layak</div></div>
+   <div class="card kpi"><div class="n">${supWithLayak.size}</div><div class="l">pembekal dengan sekurang-kurangnya satu padanan layak</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card">
+    <h2>Jurang pensijilan</h2>
+    <p class="small muted">Bilangan MNC yang mensyaratkan sijil berbanding bilangan pembekal yang memegangnya (bandingkan Rajah 2 laporan). Keperluan MNC menyatukan jawapan semua responden syarikat yang sama, jadi kiraan MNC boleh berbeza sedikit daripada laporan.</p>
+    <div class="gapbar"><b class="small muted">Sijil</b><b class="small muted">MNC syaratkan (/${M.length})</b><b class="small muted">Pembekal pegang (/${S.length})</b>
+    ${gap.map(g => `<span>${esc(CERT[g.c])}</span><div class="hb">${bar(g.req, M.length)}<span>${g.req}</span></div><div class="hb">${bar(g.held, S.length, 'alt')}<span>${g.held}</span></div>`).join('')}</div>
+    <h3>Sijil yang paling kerap menghalang padanan</h3>
+    ${Object.entries(blockers).sort((a,b)=>b[1]-a[1]).map(([c,n]) => `<div class="small">${esc(CERT[c])}: <b>${n}</b> pasangan</div>`).join('') || '<div class="small muted">Tiada</div>'}
+   </div>
+   <div class="card">
+    <h2>Cadangan kumpulan perintis (Seksyen 7 laporan)</h2>
+    <p class="small muted">Syarikat Sedia dan Hampir Sedia, disusun mengikut skor kesediaan. Sahkan melalui lawatan atau semakan dokumen sebelum sesi padanan.</p>
+    <div class="list-s"><table><thead><tr><th>Pembekal</th><th>Kesediaan</th><th>Padanan (layak + hampir)</th><th>Padanan terbaik</th></tr></thead><tbody>
+    ${pilot.map(p => `<tr class="click" data-sup="${p.s.id}"><td><b>${esc(p.s.nama)}</b><div class="small muted">${esc(p.s.saiz||'')} · ${esc(p.s.negeri||'negeri tidak dinyatakan')}</div></td>
+      <td><span class="pill ${kelasCls(p.s.kelasKesediaan)}">${esc(p.s.kelasKesediaan)} ${p.s.skorKesediaan}/8</span></td>
+      <td>${p.n}</td><td class="small">${p.top ? esc(p.top.m.nama) + ` <span class="pill ${stCls(p.top.status)}">${p.top.score}</span>` : '<span class="muted">tiada</span>'}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${noMatch.length ? `<p class="small muted" style="margin-top:10px">${noMatch.length} pembekal belum sepadan dengan kategori mana-mana MNC: ${noMatch.map(s => esc(s.nama)).join(', ')}.</p>` : ''}
+   </div>
+  </div>`;
+  document.querySelectorAll('#v-ringkasan tr[data-sup]').forEach(tr => tr.onclick = () => go('pembekal', {sup: tr.dataset.sup}));
+}
+
+/* ---------- Paparan: MNC ---------- */
+function compRows(r) {
+  const L = {kategori:['Kategori',40], sijil:['Sijil',25], lokasi:['Lokasi',10], kapasiti:['Kapasiti',10], kesediaan:['Kesediaan',10], pengesahan:['Pengesahan',5]};
+  return Object.entries(L).map(([k,[lab,max]]) => `<div class="comp"><b>${lab}</b>${bar(r.comp[k], max)}<span>${r.comp[k]}/${max}</span></div>`).join('');
+}
+function matchCard(r, side) {
+  const o = side === 'mnc' ? r.s : r.m;
+  const head = side === 'mnc'
+    ? `<span class="name">${esc(o.nama)}</span><span class="pill">${esc(o.saiz||'')}</span><span class="pill">${esc(o.negeri||'negeri ?')}</span><span class="pill ${kelasCls(o.kelasKesediaan)}">${esc(o.kelasKesediaan)}</span><span class="pill ${VCLS[ver(o.id)]}">${VLAB[ver(o.id)]}</span>${o.persetujuan==='Ya'?'':'<span class="pill p-bad">persetujuan tidak direkod</span>'}`
+    : `<span class="name">${esc(o.nama)}</span>${pills(o.zon,null,'p-brand')}`;
+  return `<div class="match" data-${side==='mnc'?'sup':'mnc'}="${o.id}">
+   <div class="top"><span class="score">${r.score}</span><div style="width:90px">${bar(r.score,100)}</div><span class="pill ${stCls(r.status)}">${r.status}</span>${head}</div>
+   <div class="why">
+    <div>${compRows(r)}</div>
+    <div>
+     <div><span class="muted">Sepadan:</span> ${pills(r.cats, CAT, 'p-brand')}</div>
+     ${side==='mnc' && o.produk ? `<div class="small muted" style="margin-top:4px">${esc(o.produk.slice(0,180))}${o.produk.length>180?'…':''}</div>` : ''}
+     <div style="margin-top:4px"><span class="muted">Sijil dipegang:</span> ${r.held.length ? pills(r.held, CERT, 'p-ok') : '<span class="muted small">tiada daripada yang disyaratkan</span>'}</div>
+     ${r.missing.length ? `<div><span class="muted">Jurang:</span> ${pills(r.missing, CERT, 'p-bad')}</div>` : ''}
+     ${r.review.length ? `<div><span class="muted">Perlu disemak:</span> ${pills(r.review, CERT, 'p-info')}</div>` : ''}
+     ${r.model ? `<div class="small" style="margin-top:4px">${esc(r.model)}</div>` : ''}
+    </div>
+   </div></div>`;
+}
+function vMnc() {
+  const m = byId[st.mnc];
+  const rs = ALL.filter(r => r.m === m && pass(r)).sort((a,b) => b.score - a.score);
+  const allM = ALL.filter(r => r.m === m);
+  const cnt = s => allM.filter(r => r.status === s).length;
+  const modelLab = {tier1:'Pembekal terus (Tier 1)', tier23:'Subkontraktor Tier 2/3', jv:'Usaha sama', pemindahanTek:'Pemindahan teknologi', rnd:'R&D bersama'};
+  $('#v-mnc').innerHTML = `
+  <div class="toolbar"><label>MNC: <select id="selM">${M.map(x => `<option value="${x.id}" ${x.id===m.id?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label></div>
+  <div class="grid g2">
+   <div class="card">
+    <h2>${esc(m.nama)}</h2>
+    <dl class="kv">
+     <dt>Asal</dt><dd>${esc(m.asal||'–')}</dd>
+     <dt>Sektor</dt><dd>${pills(m.sektor)}</dd>
+     <dt>Zon JS-SEZ</dt><dd>${pills(m.zon,null,'p-brand')}</dd>
+     <dt>Status</dt><dd>${esc(m.status||'–')}</dd>
+     <dt>Pekerja</dt><dd>${esc(m.pekerja||'–')}</dd>
+     <dt>Responden</dt><dd>${m.responden}</dd>
+    </dl>
+    <h3>Senarai semak keperluan vendor (FR-07)</h3>
+    <div class="small"><b>Kategori diperoleh secara tempatan</b></div>
+    <div>${pills(m.kategori, CAT)}${m.kategoriLain ? `<span class="small muted"> (${esc(m.kategoriLain)})</span>` : ''}</div>
+    <div class="small" style="margin-top:8px"><b>Sijil / piawaian yang disyaratkan</b></div>
+    <div>${pills(m.sijilWajib, CERT)}</div>
+    ${m.sijilLain ? `<div class="small muted">Lain-lain: ${esc(m.sijilLain)}</div>` : ''}
+    ${m.syaratWajib ? `<div class="small" style="margin-top:8px"><b>Syarat tidak boleh dirunding</b><div class="muted">${esc(m.syaratWajib)}</div></div>` : ''}
+    ${m.faktorKeputusan ? `<div class="small" style="margin-top:8px"><b>Faktor keputusan utama</b><div class="muted">${esc(m.faktorKeputusan)}</div></div>` : ''}
+    <h3>Kesesuaian model penyertaan (1–5)</h3>
+    ${Object.entries(modelLab).map(([k,l]) => `<div class="comp small"><b style="min-width:160px">${l}</b>${bar(m.model[k]??0,5)}<span>${m.model[k] ?? '–'}</span></div>`).join('')}
+   </div>
+   <div>
+    <div class="card" style="margin-bottom:12px">
+     <h2>Pembekal yang dicadangkan</h2>
+     <div class="small muted">${allM.length} pembekal sepadan kategori: <span class="pill p-ok">${cnt('Layak')} layak</span><span class="pill p-warn">${cnt('Hampir layak')} hampir layak</span><span class="pill p-bad">${cnt('Jurang besar')} jurang besar</span></div>
+     <div class="toolbar" style="margin:10px 0 0">
+      <select id="fStatus"><option value="">Semua status</option>${['Layak','Hampir layak','Jurang besar'].map(x=>`<option ${st.fStatus===x?'selected':''}>${x}</option>`).join('')}</select>
+      <select id="fSaiz"><option value="">Semua saiz</option>${['Mikro/Kecil','Sederhana/Besar'].map(x=>`<option ${st.fSaiz===x?'selected':''}>${x}</option>`).join('')}</select>
+      <select id="fNeg"><option value="">Semua lokasi</option><option ${st.fNeg==='Johor'?'selected':''}>Johor</option><option value="Luar" ${st.fNeg==='Luar'?'selected':''}>Luar Johor / tidak dinyatakan</option></select>
+      <label class="small"><input type="checkbox" id="fConsent" ${st.fConsent?'checked':''}> Hanya yang memberi persetujuan</label>
+     </div>
+    </div>
+    ${rs.map(r => matchCard(r,'mnc')).join('') || '<div class="card muted">Tiada pembekal memenuhi penapis ini.</div>'}
+   </div>
+  </div>`;
+  $('#selM').onchange = e => { st.mnc = e.target.value; render(); };
+  ['fStatus','fSaiz','fNeg'].forEach(k => $('#'+k).onchange = e => { st[k] = e.target.value; render(); });
+  $('#fConsent').onchange = e => { st.fConsent = e.target.checked; render(); };
+  document.querySelectorAll('#v-mnc .match[data-sup]').forEach(el => el.onclick = () => go('pembekal', {sup: el.dataset.sup}));
+}
+
+/* ---------- Paparan: Pembekal ---------- */
+function vSup() {
+  const s = byId[st.sup];
+  const q = st.q.toLowerCase();
+  const list = S.filter(x => !q || (x.nama + ' ' + (x.produk||'')).toLowerCase().includes(q));
+  const rs = ALL.filter(r => r.s === s).sort((a,b) => b.score - a.score);
+  // Analisis jurang (FR-13): sijil yang membuka padanan tambahan
+  const unlock = {};
+  rs.forEach(r => r.missing.forEach(c => { (unlock[c] = unlock[c] || {n:0, full:0}).n++; if (r.missing.length === 1) unlock[c].full++; }));
+  const k = s.kesediaan;
+  const aspek = [['Pensijilan',k.pensijilan],['Keupayaan standard antarabangsa',k.keupayaan],['Pengalaman membekal kepada MNC',k.pengalamanMNC],['Hubungan dengan pelabur JS-SEZ',k.hubunganJSSEZ]];
+  $('#v-pembekal').innerHTML = `
+  <div class="grid g2">
+   <div class="card">
+    <input type="search" id="q" placeholder="Cari pembekal atau produk…" value="${esc(st.q)}" style="width:100%;margin-bottom:8px">
+    <div class="list-s"><table><tbody>
+     ${list.map(x => `<tr class="click" data-sup="${x.id}" style="${x.id===s.id?'background:var(--brand2)':''}"><td><b>${esc(x.nama)}</b><div class="small muted">${pills(x.kategori, CAT)}</div></td><td><span class="pill ${kelasCls(x.kelasKesediaan)}">${x.skorKesediaan ?? '–'}/8</span></td></tr>`).join('')}
+    </tbody></table></div>
+   </div>
+   <div>
+    <div class="card" style="margin-bottom:12px">
+     <h2>${esc(s.nama)} <span class="pill ${VCLS[ver(s.id)]}">${VLAB[ver(s.id)]}</span>${s.persetujuan==='Ya'?'<span class="pill p-ok">persetujuan direkod</span>':'<span class="pill p-bad">persetujuan tidak direkod</span>'}</h2>
+     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <dl class="kv">
+       <dt>Sektor</dt><dd>${pills(s.sektor)}</dd>
+       <dt>Kategori bekalan</dt><dd>${pills(s.kategori, CAT, 'p-brand')}${s.jenisBahan?`<span class="small muted"> (bahan ${s.jenisBahan})</span>`:''}</dd>
+       <dt>Produk / perkhidmatan</dt><dd class="small">${esc(s.produk||'–')}</dd>
+       <dt>Negeri</dt><dd>${esc(s.negeri||'tidak dinyatakan')}</dd>
+       <dt>Saiz</dt><dd>${esc(s.saiz||'–')}</dd>
+       <dt>Jualan tahunan</dt><dd>${esc(s.jualan||'–')}</dd>
+       <dt>Kapasiti digunakan</dt><dd>${esc(s.kapasiti||'–')}</dd>
+       <dt>Tempoh operasi</dt><dd>${esc(s.tahun||'–')}</dd>
+       <dt>Kedudukan semasa</dt><dd>${pills(s.tier)}</dd>
+       <dt>Sijil (piawai)</dt><dd>${s.sijil.length ? pills(s.sijil, CERT, 'p-ok') : '<span class="muted">tiada daripada senarai piawai</span>'}</dd>
+       <dt>Sijil (dilaporkan)</dt><dd class="small muted">${esc(s.sijilTeks||'–')}</dd>
+      </dl>
+      <div>
+       <h3 style="margin-top:0">Penilaian kesediaan (FR-12)</h3>
+       <div class="score">${s.skorKesediaan ?? '–'}/8 <span class="pill ${kelasCls(s.kelasKesediaan)}">${esc(s.kelasKesediaan)}</span></div>
+       ${aspek.map(([l,v]) => `<div class="comp small"><b style="min-width:200px">${l}</b>${bar(v,2)}<span>${v}/2</span></div>`).join('')}
+       <h3>Analisis jurang (FR-13)</h3>
+       ${Object.keys(unlock).length ? Object.entries(unlock).sort((a,b)=>b[1].n-a[1].n).map(([c,u]) =>
+         `<div class="small">Mendapatkan <b>${esc(CERT[c])}</b> menutup jurang dengan ${u.n} MNC${u.full?`, dan menjadikan pembekal <b>layak penuh</b> untuk ${u.full} daripadanya`:''}.</div>`).join('')
+         : '<div class="small muted">Tiada jurang sijil yang boleh disemak bagi MNC yang sepadan.</div>'}
+       <div class="adm">
+        <div class="small"><b>Tindakan pentadbir BPENJ: tahap pengesahan profil (FR-02)</b></div>
+        ${VLAB.map((l,i) => `<button data-lv="${i}" class="${ver(s.id)===i?'on':''}">${l}</button>`).join('')}
+        <div class="small muted" style="margin-top:4px">Disimpan dalam pelayar ini sahaja (prototaip). Tahap pengesahan menambah sehingga 5 mata kepada skor padanan.</div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="card" style="margin-bottom:12px"><h2>MNC yang sepadan (${rs.length})</h2><div class="small muted">Disusun mengikut skor padanan.</div></div>
+    ${rs.map(r => matchCard(r,'sup')).join('') || '<div class="card muted">Kategori bekalan syarikat ini belum sepadan dengan keperluan mana-mana MNC dalam data soal selidik.</div>'}
+   </div>
+  </div>`;
+  const qi = $('#q'); qi.oninput = e => { st.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos,pos); };
+  document.querySelectorAll('#v-pembekal tr[data-sup]').forEach(tr => tr.onclick = () => { st.sup = tr.dataset.sup; render(); });
+  document.querySelectorAll('#v-pembekal .adm button').forEach(b => b.onclick = () => setVer(s.id, +b.dataset.lv));
+  document.querySelectorAll('#v-pembekal .match[data-mnc]').forEach(el => el.onclick = () => go('mnc', {mnc: el.dataset.mnc}));
+}
+
+/* ---------- Paparan: Matriks ---------- */
+function matriks() {
+  const idx = {}; ALL.forEach(r => idx[r.s.id + '|' + r.m.id] = r);
+  const color = r => !r ? '#f3f4f6' : r.status === 'Layak' ? `rgba(31,122,77,${0.35 + 0.65*r.score/100})` : r.status === 'Hampir layak' ? `rgba(217,139,43,${0.3 + 0.6*r.score/100})` : 'rgba(163,58,43,.28)';
+  const rows = [...S].sort((a,b) => (b.skorKesediaan??0) - (a.skorKesediaan??0));
+  $('#v-matriks').innerHTML = `
+  <div class="card" style="margin-bottom:12px"><h2>Matriks padanan: ${S.length} pembekal × ${M.length} MNC</h2>
+   <div class="legend"><span><i style="background:rgba(31,122,77,.9)"></i>Layak</span><span><i style="background:rgba(217,139,43,.8)"></i>Hampir layak</span><span><i style="background:rgba(163,58,43,.28)"></i>Jurang besar</span><span><i style="background:#f3f4f6"></i>Kategori tidak sepadan</span></div>
+   <div class="small muted">Nombor dalam petak ialah skor padanan. Klik petak untuk melihat padanan tersebut. Baris disusun mengikut skor kesediaan.</div></div>
+  <div class="matrix"><table><thead><tr><th style="position:sticky;left:0;z-index:2">Pembekal \\ MNC</th>${M.map(m => `<th class="rot"><div title="${esc(m.nama)}">${esc(m.nama.replace(/ Sdn Bhd.*| \(M\).*|Malaysia /g,''))}</div></th>`).join('')}</tr></thead>
+  <tbody>${rows.map(s => `<tr><td class="n" title="${esc(s.nama)}">${esc(s.nama)} <span class="muted small">${s.skorKesediaan ?? '–'}/8</span></td>${M.map(m => { const r = idx[s.id+'|'+m.id]; return `<td class="c" data-m="${m.id}" style="background:${color(r)}" title="${esc(s.nama)} → ${esc(m.nama)}${r?': '+r.status+' ('+r.score+')':''}">${r ? r.score : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  document.querySelectorAll('#v-matriks td.c').forEach(td => td.onclick = () => { if (td.textContent) go('mnc', {mnc: td.dataset.m}); });
+}
+
+/* ---------- Paparan: Kaedah ---------- */
+function kaedah() {
+  $('#v-kaedah').innerHTML = `<div class="card" style="max-width:900px">
+  <h2>Cara padanan dikira</h2>
+  <p>Setiap pasangan pembekal–MNC dinilai hanya jika sekurang-kurangnya satu <b>kategori bekalan</b> pembekal sama dengan kategori yang diperoleh MNC secara tempatan (soalan B2 MNC). Bagi bahan mentah, jenis bahan juga mesti sepadan (makanan, industri atau perubatan).</p>
+  <table><thead><tr><th>Komponen</th><th>Mata</th><th>Peraturan</th></tr></thead><tbody>
+   <tr><td>Kategori</td><td>35–40</td><td>35 jika satu kategori sepadan, 40 jika dua atau lebih.</td></tr>
+   <tr><td>Sijil</td><td>0–25</td><td>Peratus sijil berkaitan yang disyaratkan MNC (C1) dan dipegang pembekal. Jika tiada sijil berkaitan disyaratkan, 25.</td></tr>
+   <tr><td>Lokasi</td><td>3–10</td><td>Johor 10; negeri lain 5; tidak dinyatakan 3.</td></tr>
+   <tr><td>Kapasiti</td><td>2–10</td><td>Kapasiti digunakan &lt;50%: 10; 50–75%: 6; &gt;75%: 2 (ruang untuk pesanan baharu).</td></tr>
+   <tr><td>Kesediaan</td><td>0–10</td><td>Skor kesediaan 0–8 (Seksyen 7 laporan) diskalakan kepada 10.</td></tr>
+   <tr><td>Pengesahan</td><td>0–5</td><td>Dilaporkan sendiri 0; dokumen disemak 3; disahkan melalui lawatan 5.</td></tr>
+  </tbody></table>
+  <h3>Status kelayakan</h3>
+  <p><span class="pill p-ok">Layak</span> semua sijil berkaitan dipegang · <span class="pill p-warn">Hampir layak</span> kurang 1–2 sijil · <span class="pill p-bad">Jurang besar</span> kurang 3 atau lebih.</p>
+  <p class="small">Sijil dianggap berkaitan mengikut kategori: ISO 9001 untuk semua; ISO 14001 dan ISO 45001 untuk bekalan fizikal dan perkhidmatan di tapak; ISO 27001 untuk IT dan perkhidmatan profesional; IATF 16949 untuk komponen industri dan pemesinan; Halal dan HACCP/GMP untuk makanan. ISO 22000/FSSC 22000 dikira memenuhi HACCP/GMP. Sijil ESG, standard buruh, mineral konflik, PDPA dan "lain-lain" tidak dapat disemak daripada data soal selidik, jadi ditanda <span class="pill p-info">Perlu disemak</span> dan tidak menjejaskan skor.</p>
+  <h3>Sumber data</h3>
+  <p class="small">${esc(D.sumber)}. Profil 45 syarikat tempatan dan 20 MNC (jawapan beberapa responden MNC yang sama disatukan). Nama, emel dan telefon responden <b>tidak</b> dimasukkan. Kategori bekalan pembekal dipetakan secara manual daripada produk/perkhidmatan yang dilaporkan (A15) dan perlu disahkan oleh syarikat semasa perintis.</p>
+  <h3>Had prototaip</h3>
+  <ul class="small">
+   <li>Semua maklumat dilaporkan sendiri; tahap pengesahan disimpan dalam pelayar ini sahaja.</li>
+   <li>Keperluan MNC ialah keperluan umum daripada soal selidik, bukan RFQ sebenar. Spesifikasi, kuantiti dan harga belum diambil kira (FR-06, Fasa 2).</li>
+   <li>Tiada log masuk; prototaip ini untuk kegunaan dalaman BPENJ dan pasukan kajian sahaja.</li>
+   <li>8 responden syarikat tempatan tidak merekodkan persetujuan; gunakan penapis "Hanya yang memberi persetujuan" sebelum berkongsi senarai dengan MNC.</li>
+  </ul></div>`;
+}
+$('#src').textContent = D.sumber;
+render();
+</script>
+</body>
+</html>

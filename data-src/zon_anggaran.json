@@ -1,0 +1,19 @@
+{
+  "_nota": "SEMPADAN ANGGARAN. Poligon dilukis secara kasar mengelilingi kawasan bandar/perindustrian utama bagi setiap kumpulan zon dalam Master List, kemudian dipotong mengikut sempadan negeri Johor (DOSM). Bukan sempadan rasmi. Rujukan nama zon: MIDA, 'Everything you need to know about the JS-SEZ' (Jan 2025) - 9 zon utama. Sahkan dengan peta rasmi IRDA/JS-SEZ sebelum digunakan sebagai rujukan.",
+  "zon": [
+    {"key":"jb","nama":"Johor Bahru (pusat bandar dan Waterfront)","zonRasmi":["Johor Bahru City Centre"],
+     "koord":[[103.69,1.53],[103.80,1.545],[103.835,1.50],[103.80,1.43],[103.72,1.43],[103.685,1.48]]},
+    {"key":"ip","nama":"Iskandar Puteri–Tanjung Pelepas–Forest City","zonRasmi":["Iskandar Puteri","Tanjung Pelepas–Tanjung Bin","Forest City"],
+     "koord":[[103.50,1.47],[103.61,1.505],[103.685,1.48],[103.72,1.43],[103.63,1.25],[103.48,1.27]]},
+    {"key":"ss","nama":"Senai–Skudai","zonRasmi":["Senai–Skudai"],
+     "koord":[[103.585,1.585],[103.61,1.505],[103.69,1.53],[103.725,1.56],[103.70,1.655],[103.62,1.665]]},
+    {"key":"pg","nama":"Pasir Gudang–Tanjung Langsat–Kong Kong","zonRasmi":["Pasir Gudang"],
+     "koord":[[103.835,1.50],[103.80,1.545],[103.835,1.635],[103.95,1.625],[104.06,1.52],[104.05,1.40],[103.86,1.40]]},
+    {"key":"ks","nama":"Kulai–Sedenak","zonRasmi":["Sedenak"],
+     "koord":[[103.45,1.66],[103.585,1.585],[103.62,1.665],[103.62,1.765],[103.54,1.81],[103.44,1.75]]},
+    {"key":"pe","nama":"Pengerang","zonRasmi":["Pengerang Integrated Petroleum Complex (PIPC)"],
+     "koord":[[104.05,1.40],[104.06,1.46],[104.30,1.46],[104.36,1.38],[104.28,1.24],[104.08,1.28]]},
+    {"key":"dp","nama":"Desaru–Penawar","zonRasmi":["Desaru"],
+     "koord":[[104.06,1.46],[104.06,1.52],[104.10,1.63],[104.24,1.67],[104.33,1.58],[104.30,1.46]]}
+  ]
+}

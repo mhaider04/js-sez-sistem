@@ -1,0 +1,56 @@
+{
+ "nota": "SEMPADAN ANGGARAN. Poligon dilukis secara kasar mengelilingi kawasan bandar/perindustrian utama bagi setiap kumpulan zon dalam Master List, kemudian dipotong mengikut sempadan negeri Johor (DOSM). Bukan sempadan rasmi. Rujukan nama zon: MIDA, 'Everything you need to know about the JS-SEZ' (Jan 2025) - 9 zon utama. Sahkan dengan peta rasmi IRDA/JS-SEZ sebelum digunakan sebagai rujukan.",
+ "zon": [
+  {
+   "key": "jb",
+   "nama": "Johor Bahru (pusat bandar dan Waterfront)",
+   "zonRasmi": [
+    "Johor Bahru City Centre"
+   ]
+  },
+  {
+   "key": "ip",
+   "nama": "Iskandar Puteri–Tanjung Pelepas–Forest City",
+   "zonRasmi": [
+    "Iskandar Puteri",
+    "Tanjung Pelepas–Tanjung Bin",
+    "Forest City"
+   ]
+  },
+  {
+   "key": "ss",
+   "nama": "Senai–Skudai",
+   "zonRasmi": [
+    "Senai–Skudai"
+   ]
+  },
+  {
+   "key": "pg",
+   "nama": "Pasir Gudang–Tanjung Langsat–Kong Kong",
+   "zonRasmi": [
+    "Pasir Gudang"
+   ]
+  },
+  {
+   "key": "ks",
+   "nama": "Kulai–Sedenak",
+   "zonRasmi": [
+    "Sedenak"
+   ]
+  },
+  {
+   "key": "pe",
+   "nama": "Pengerang",
+   "zonRasmi": [
+    "Pengerang Integrated Petroleum Complex (PIPC)"
+   ]
+  },
+  {
+   "key": "dp",
+   "nama": "Desaru–Penawar",
+   "zonRasmi": [
+    "Desaru"
+   ]
+  }
+ ]
+}
