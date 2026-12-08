@@ -1,0 +1,217 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { perlu } from '@/lib/akses';
+import { adaPangkalanData, q } from '@/lib/db';
+import { importRekod, togolAkaun } from '@/app/tindakan';
+import { CiptaAkaun, SetSemula } from '@/components/BorangAkaun';
+import { NEGERI } from '@/lib/rujukan';
+import { Notis, Pil, TAHAP, cls, masaMs, nadaKelas } from '@/components/ui';
+
+export const metadata: Metadata = { title: 'Pendaftaran Syarikat · Sistem Rantaian Bekalan JS-SEZ' };
+export const dynamic = 'force-dynamic';
+
+const SAIZ_HALAMAN = 50;
+type Cari = { tab?: string; cari?: string; jenis?: string; negeri?: string; sektor?: string; sumber?: string; akaun?: string; profil?: string; hal?: string };
+
+function TiadaPangkalanData() {
+  return (
+    <main className={cls.halaman}>
+      <h1 className={cls.h1}>Pendaftaran Syarikat</h1>
+      <div className="mt-4"><Notis nada="amaran">Pangkalan data belum disambungkan. Tetapkan <code>DATABASE_URL</code> (Neon Postgres melalui Vercel Marketplace) dan deploy semula.</Notis></div>
+    </main>
+  );
+}
+
+export default async function Pentadbir({ searchParams }: { searchParams: Promise<Cari> }) {
+  await perlu('pentadbir');
+  if (!adaPangkalanData()) return <TiadaPangkalanData />;
+  const c = await searchParams;
+  const tab = c.tab === 'akaun' || c.tab === 'log' ? c.tab : 'syarikat';
+
+  const [kpi] = await q<{ jumlah: number; pembekal: number; mnc: number; berakaun: number; dikemaskini: number; keperluan: number }>(`
+    SELECT count(*)::int AS jumlah, count(*) FILTER (WHERE jenis='pembekal')::int AS pembekal, count(*) FILTER (WHERE jenis='mnc')::int AS mnc,
+      (SELECT count(DISTINCT syarikat_id)::int FROM akaun WHERE syarikat_id IS NOT NULL AND aktif) AS berakaun,
+      count(*) FILTER (WHERE dikemaskini IS NOT NULL)::int AS dikemaskini,
+      (SELECT count(*)::int FROM keperluan WHERE status='Dibuka') AS keperluan
+    FROM syarikat`);
+
+  const Tab = ({ k, l }: { k: string; l: string }) => (
+    <Link href={`/pentadbir/?tab=${k}`} aria-current={tab === k ? 'page' : undefined}
+      className={`border-b-2 px-3 py-2 text-[14px] ${tab === k ? 'border-navy font-semibold text-navy' : 'border-transparent text-ink-2 hover:text-ink'}`}>{l}</Link>
+  );
+
+  return (
+    <main className={cls.halaman}>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className={cls.h1}>Pendaftaran Syarikat</h1>
+          <p className={cls.bantuan}>Rekod syarikat yang berdaftar dengan pentadbir BPENJ, akaun pengguna dan log tindakan.</p>
+        </div>
+        {kpi.jumlah > 0 && <Link href="/pentadbir/syarikat/baru/" className={cls.utama}>+ Tambah syarikat baharu</Link>}
+      </div>
+
+      {kpi.jumlah === 0 ? (
+        <div className={`${cls.kad} mt-5 max-w-2xl`}>
+          <h2 className={cls.h2}>Pangkalan data masih kosong</h2>
+          <p className="mt-2 text-[14px]">Import rekod sedia ada sebagai syarikat berdaftar: 5,359 calon pembekal daripada Master List (profil asas), 45 profil pembekal soal selidik dan 20 MNC beserta keperluan umum mereka. Maklumat peribadi responden tidak diimport.</p>
+          <form action={importRekod} className="mt-4"><button className={cls.utama}>Import rekod sedia ada</button></form>
+        </div>
+      ) : (
+        <>
+          <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-6">
+            {[[kpi.jumlah, 'syarikat berdaftar'], [kpi.pembekal, 'pembekal tempatan'], [kpi.mnc, 'MNC'], [kpi.berakaun, 'syarikat dengan akaun aktif'],
+              [kpi.dikemaskini, 'profil dikemas kini dalam sistem'], [kpi.keperluan, 'keperluan MNC dibuka']].map(([n, l]) => (
+              <div key={String(l)} className={cls.kad}><div className="tnum text-[24px] font-bold text-navy">{Number(n).toLocaleString('ms-MY')}</div><div className={cls.bantuan}>{l}</div></div>
+            ))}
+          </div>
+          <nav className="mt-5 flex gap-1 border-b border-line"><Tab k="syarikat" l="Syarikat" /><Tab k="akaun" l="Akaun pengguna" /><Tab k="log" l="Log tindakan" /></nav>
+          <div className="mt-4">
+            {tab === 'syarikat' && <SenaraiSyarikat c={c} />}
+            {tab === 'akaun' && <SenaraiAkaun />}
+            {tab === 'log' && <Log />}
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
+
+async function SenaraiSyarikat({ c }: { c: Cari }) {
+  const syarat: string[] = [];
+  const p: unknown[] = [];
+  const tambah = (s: string, v: unknown) => { p.push(v); syarat.push(s.replace('?', `$${p.length}`)); };
+  if (c.cari) tambah(`(lower(nama) LIKE ? OR lower(coalesce(bandar,'')) LIKE $${p.length + 1} OR lower(id) LIKE $${p.length + 1})`, `%${c.cari.toLowerCase()}%`);
+  if (c.jenis === 'pembekal' || c.jenis === 'mnc') tambah('jenis = ?', c.jenis);
+  if (c.negeri) tambah('negeri = ?', c.negeri);
+  if (c.sektor) tambah('sektor = ?', c.sektor);
+  if (c.sumber) tambah('sumber = ?', c.sumber);
+  if (c.akaun === 'ada') syarat.push('EXISTS (SELECT 1 FROM akaun a WHERE a.syarikat_id = s.id)');
+  if (c.akaun === 'tiada') syarat.push('NOT EXISTS (SELECT 1 FROM akaun a WHERE a.syarikat_id = s.id)');
+  if (c.profil === 'dikemaskini') syarat.push('dikemaskini IS NOT NULL');
+  if (c.profil === 'berkategori') syarat.push("cardinality(kategori) > 0");
+  const where = syarat.length ? `WHERE ${syarat.join(' AND ')}` : '';
+  const hal = Math.max(0, Number(c.hal ?? 0) || 0);
+
+  const [[{ n }], baris, sektor] = await Promise.all([
+    q<{ n: number }>(`SELECT count(*)::int AS n FROM syarikat s ${where}`, p),
+    q<{ id: string; nama: string; jenis: string; negeri: string | null; bandar: string | null; sektor: string | null; sumber: string; kategori: string[];
+      kelas_kesediaan: string | null; tahap_pengesahan: number; status: string; akaun: number; dikemaskini: string | null }>(
+      `SELECT id, nama, jenis, negeri, bandar, sektor, sumber, kategori, kelas_kesediaan, tahap_pengesahan, status, dikemaskini,
+        (SELECT count(*)::int FROM akaun a WHERE a.syarikat_id = s.id) AS akaun
+       FROM syarikat s ${where} ORDER BY (dikemaskini IS NULL), (sumber = 'Master List'), lower(nama) LIMIT ${SAIZ_HALAMAN} OFFSET ${hal * SAIZ_HALAMAN}`, p),
+    q<{ sektor: string }>(`SELECT DISTINCT sektor FROM syarikat WHERE sektor IS NOT NULL ORDER BY sektor`),
+  ]);
+  const bilHal = Math.max(1, Math.ceil(n / SAIZ_HALAMAN));
+  const url = (h: number) => `/pentadbir/?${new URLSearchParams({ ...Object.fromEntries(Object.entries(c).filter(([, v]) => v)), hal: String(h) })}`;
+
+  return (
+    <div className="space-y-3">
+      <form className={`${cls.kad} grid gap-2 md:grid-cols-4 lg:grid-cols-8`} method="get">
+        <input name="cari" defaultValue={c.cari ?? ''} placeholder="Cari nama, bandar atau ID…" aria-label="Cari syarikat" className={`${cls.input} md:col-span-2`} />
+        <select name="jenis" defaultValue={c.jenis ?? ''} aria-label="Jenis" className={cls.input}><option value="">Semua jenis</option><option value="pembekal">Pembekal tempatan</option><option value="mnc">MNC</option></select>
+        <select name="negeri" defaultValue={c.negeri ?? ''} aria-label="Negeri" className={cls.input}><option value="">Semua negeri</option>{NEGERI.map((x) => <option key={x}>{x}</option>)}</select>
+        <select name="sektor" defaultValue={c.sektor ?? ''} aria-label="Sektor" className={cls.input}><option value="">Semua sektor</option>{sektor.map((x) => <option key={x.sektor}>{x.sektor}</option>)}</select>
+        <select name="sumber" defaultValue={c.sumber ?? ''} aria-label="Sumber rekod" className={cls.input}><option value="">Semua sumber</option><option>Master List</option><option>Soal selidik</option><option>Didaftar pentadbir</option></select>
+        <select name="akaun" defaultValue={c.akaun ?? ''} aria-label="Akaun" className={cls.input}><option value="">Akaun: semua</option><option value="ada">Ada akaun</option><option value="tiada">Tiada akaun</option></select>
+        <select name="profil" defaultValue={c.profil ?? ''} aria-label="Profil" className={cls.input}><option value="">Profil: semua</option><option value="berkategori">Ada kategori bekalan</option><option value="dikemaskini">Dikemas kini dalam sistem</option></select>
+        <div className="flex items-center gap-2 md:col-span-4 lg:col-span-8">
+          <button className={cls.utama}>Tapis</button>
+          <Link href="/pentadbir/" className={cls.butang}>Kosongkan</Link>
+          <span className="tnum ml-auto text-[13px] text-ink-2">{n.toLocaleString('ms-MY')} syarikat</span>
+        </div>
+      </form>
+
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+        <table className="w-full">
+          <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Syarikat</th><th className={cls.th}>Lokasi</th><th className={cls.th}>Sektor</th><th className={cls.th}>Sumber</th><th className={cls.th}>Profil</th><th className={cls.th}>Akaun</th></tr></thead>
+          <tbody>
+            {baris.map((r) => (
+              <tr key={r.id} className="border-t border-line hover:bg-[#f7f9fb]">
+                <td className={cls.td}>
+                  <Link href={`/pentadbir/syarikat/${encodeURIComponent(r.id)}/`} className={`${cls.pautan} font-medium`}>{r.nama}</Link>
+                  <div className="text-[11px] text-ink-2">{r.id} · {r.jenis === 'mnc' ? 'MNC' : 'Pembekal'}{r.status === 'digantung' ? ' · DIGANTUNG' : ''}</div>
+                </td>
+                <td className={cls.td}>{r.bandar ?? ''}{r.bandar && r.negeri ? ', ' : ''}{r.negeri ?? <span className="text-ink-2">–</span>}</td>
+                <td className={cls.td}>{r.sektor ?? '–'}</td>
+                <td className={cls.td}><Pil>{r.sumber}</Pil></td>
+                <td className={cls.td}>
+                  {r.kelas_kesediaan && <Pil nada={nadaKelas(r.kelas_kesediaan)}>{r.kelas_kesediaan}</Pil>}
+                  {r.tahap_pengesahan > 0 && <Pil nada="info">{TAHAP[r.tahap_pengesahan]}</Pil>}
+                  {r.kategori.length > 0 && <span className="text-[11px] text-ink-2">{r.kategori.length} kategori</span>}
+                  {r.dikemaskini && <div className="text-[11px] text-ink-2">Dikemas kini {new Date(r.dikemaskini).toLocaleDateString('ms-MY')}</div>}
+                </td>
+                <td className={cls.td}>{r.akaun ? <Pil nada="ok">{r.akaun} akaun</Pil> : <span className="text-ink-2">–</span>}</td>
+              </tr>
+            ))}
+            {!baris.length && <tr><td colSpan={6} className="p-6 text-center text-[13px] text-ink-2">Tiada syarikat sepadan dengan tapisan ini.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-center justify-between text-[13px]">
+        {hal > 0 ? <Link href={url(hal - 1)} className={cls.butang}>‹ Sebelumnya</Link> : <span />}
+        <span className="tnum text-ink-2">Halaman {hal + 1} / {bilHal}</span>
+        {hal < bilHal - 1 ? <Link href={url(hal + 1)} className={cls.butang}>Seterusnya ›</Link> : <span />}
+      </div>
+    </div>
+  );
+}
+
+async function SenaraiAkaun() {
+  const akaun = await q<{ id: number; nama_pengguna: string; peranan: string; aktif: boolean; syarikat_id: string | null; nama: string | null; log_masuk_akhir: string | null; dicipta: string }>(
+    `SELECT a.id, a.nama_pengguna, a.peranan, a.aktif, a.syarikat_id, s.nama, a.log_masuk_akhir, a.dicipta
+     FROM akaun a LEFT JOIN syarikat s ON s.id = a.syarikat_id ORDER BY a.dicipta DESC`);
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+        <table className="w-full">
+          <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Nama pengguna</th><th className={cls.th}>Peranan</th><th className={cls.th}>Syarikat</th><th className={cls.th}>Log masuk terakhir</th><th className={cls.th}>Tindakan</th></tr></thead>
+          <tbody>
+            {akaun.map((a) => (
+              <tr key={a.id} className="border-t border-line">
+                <td className={cls.td}><span className="font-mono">{a.nama_pengguna}</span>{!a.aktif && <Pil nada="bahaya">tidak aktif</Pil>}</td>
+                <td className={cls.td}>{a.peranan === 'mnc' ? 'MNC' : a.peranan === 'syarikat' ? 'Syarikat' : 'Pentadbir'}</td>
+                <td className={cls.td}>{a.syarikat_id ? <Link className={cls.pautan} href={`/pentadbir/syarikat/${encodeURIComponent(a.syarikat_id)}/`}>{a.nama}</Link> : '–'}</td>
+                <td className={cls.td}>{masaMs(a.log_masuk_akhir)}</td>
+                <td className={`${cls.td} space-y-1`}>
+                  <form action={togolAkaun} className="inline"><input type="hidden" name="akaunId" value={a.id} /><button className={`${cls.butang} mr-1`}>{a.aktif ? 'Nyahaktifkan' : 'Aktifkan'}</button></form>
+                  <SetSemula akaunId={a.id} />
+                </td>
+              </tr>
+            ))}
+            {!akaun.length && <tr><td colSpan={5} className="p-6 text-center text-[13px] text-ink-2">Belum ada akaun. Cipta akaun MNC atau syarikat dari halaman profil syarikat.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className={cls.kad}>
+        <h2 className={cls.h2}>Akaun pentadbir tambahan</h2>
+        <p className={`${cls.bantuan} mt-1 mb-3`}>Untuk pegawai BPENJ yang memerlukan log masuk sendiri. Akaun MNC dan syarikat dicipta dari halaman profil setiap syarikat.</p>
+        <CiptaAkaun syarikatId={null} cadangan="" />
+      </div>
+    </div>
+  );
+}
+
+async function Log() {
+  const log = await q<{ id: number; masa: string; pengguna: string; peranan: string; tindakan: string; butiran: string | null }>(
+    'SELECT * FROM log_tindakan ORDER BY masa DESC LIMIT 300');
+  return (
+    <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <table className="w-full">
+        <thead className="bg-[#f7f9fb]"><tr><th className={cls.th}>Masa</th><th className={cls.th}>Pengguna</th><th className={cls.th}>Tindakan</th><th className={cls.th}>Butiran</th></tr></thead>
+        <tbody>
+          {log.map((l) => (
+            <tr key={l.id} className="border-t border-line">
+              <td className={`${cls.td} whitespace-nowrap`}>{masaMs(l.masa)}</td>
+              <td className={cls.td}><span className="font-mono">{l.pengguna}</span> <span className="text-[11px] text-ink-2">({l.peranan})</span></td>
+              <td className={cls.td}>{l.tindakan}</td>
+              <td className={cls.td}>{l.butiran}</td>
+            </tr>
+          ))}
+          {!log.length && <tr><td colSpan={4} className="p-6 text-center text-[13px] text-ink-2">Belum ada tindakan direkodkan.</td></tr>}
+        </tbody>
+      </table>
+      <p className="border-t border-line px-3 py-2 text-[12px] text-ink-2">300 rekod terkini. Log disimpan dalam pangkalan data dan tidak boleh disunting melalui sistem (NFR-06).</p>
+    </div>
+  );
+}
+

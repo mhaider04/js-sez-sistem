@@ -3,13 +3,15 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = { title: 'Log masuk · Sistem Rantaian Bekalan JS-SEZ' };
 
 const RALAT: Record<string, string> = {
-  '1': 'Kata laluan tidak tepat. Sila cuba lagi.',
+  '1': 'Nama pengguna atau kata laluan tidak tepat. Sila cuba lagi.',
   '2': 'Akses belum dikonfigurasi pada pelayan. Hubungi pentadbir sistem.',
 };
 
 const MODUL = [
   { tajuk: 'Dashboard Pemain Industri', teks: 'Peta 5,359 calon pembekal tempatan mengikut negeri, daerah Johor, zon JS-SEZ dan sektor, dengan direktori boleh tapis.' },
-  { tajuk: 'Padanan PKS–MNC', teks: 'Prototaip Fasa 1: padanan pembekal tempatan dengan keperluan MNC berdasarkan kategori, pensijilan, lokasi dan kesediaan.' },
+  { tajuk: 'Padanan PKS–MNC', teks: 'Padanan pembekal tempatan dengan keperluan MNC berdasarkan kategori, pensijilan, lokasi dan kesediaan.' },
+  { tajuk: 'Keperluan MNC', teks: 'MNC menerbitkan keperluan perolehan; syarikat tempatan melihat keperluan yang sepadan dan menyatakan minat.' },
+  { tajuk: 'Profil syarikat', teks: 'Syarikat tempatan mengemas kini profil keupayaan, kategori bekalan dan pensijilan mereka.' },
 ];
 
 export default async function Masuk({ searchParams }: { searchParams: Promise<{ ralat?: string }> }) {
@@ -39,11 +41,17 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
 
         <section className="rounded-2xl bg-white p-7 text-ink shadow-xl">
           <h2 className="text-[20px] font-semibold text-navy">Log masuk</h2>
-          <p className="mt-1 text-[13px] text-ink-2">Akses terhad kepada pasukan projek dan pihak berkepentingan yang dibenarkan.</p>
+          <p className="mt-1 text-[13px] text-ink-2">Akses terhad kepada BPENJ, pasukan projek, MNC dan syarikat yang didaftarkan oleh pentadbir.</p>
           <form method="post" action="/api/masuk/" className="mt-5 space-y-3">
+            <label htmlFor="namaPengguna" className="block text-[13px] font-medium">Nama pengguna</label>
+            <input
+              id="namaPengguna" name="namaPengguna" type="text" autoFocus autoComplete="username" autoCapitalize="none" spellCheck={false}
+              placeholder="Kosongkan untuk pentadbir BPENJ"
+              className="w-full rounded-lg border border-line px-3 py-2.5 text-[15px] outline-none focus:border-[#257de0] focus:ring-2 focus:ring-[#257de0]/25"
+            />
             <label htmlFor="kataLaluan" className="block text-[13px] font-medium">Kata laluan</label>
             <input
-              id="kataLaluan" name="kataLaluan" type="password" required autoFocus autoComplete="current-password"
+              id="kataLaluan" name="kataLaluan" type="password" required autoComplete="current-password"
               className="w-full rounded-lg border border-line px-3 py-2.5 text-[15px] outline-none focus:border-[#257de0] focus:ring-2 focus:ring-[#257de0]/25"
             />
             {ralat && RALAT[ralat] && <p role="alert" className="text-[13px] text-[#a33a2b]">{RALAT[ralat]}</p>}
