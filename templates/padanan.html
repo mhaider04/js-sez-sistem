@@ -5,67 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototaip Platform Padanan PKS–MNC JS-SEZ</title>
 <style>
-:root{--ink:#14213d;--muted:#5c6577;--line:#e3e6ec;--bg:#f5f6f9;--card:#fff;--brand:#0b5d6b;--brand2:#e6f2f3;
---ok:#1f7a4d;--okbg:#e5f4ec;--warn:#9a6200;--warnbg:#fdf2dc;--bad:#a33a2b;--badbg:#fbe9e6;--info:#3d5a99;--infobg:#e8eefa}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url("/fonts/plus-jakarta-sans.woff2") format("woff2-variations")}
+:root{--ink:#0f1b2d;--muted:#5b6779;--line:#e4e9f1;--bg:#f3f6fb;--card:#fff;--brand:#1d6fe0;--brand2:#eaf2fe;--navy:#0b2545;
+--ok:#157347;--okbg:#e7f7ef;--warn:#94600a;--warnbg:#fff4dc;--bad:#b2382a;--badbg:#fdecea;--info:#1d5bbf;--infobg:#eaf2fe;
+--shadow:0 1px 2px rgb(15 27 45/.04),0 2px 8px -2px rgb(15 27 45/.06)}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;font-weight:600}
-header .sub{font-size:12px;opacity:.75}
-header .badge{margin-left:auto;background:#ffffff1f;border-radius:4px;padding:3px 8px;font-size:12px}
-nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 16px;overflow-x:auto}
-nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
-main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+body{margin:0;font:14px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{color:#fff;padding:22px 28px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+background-color:#0b2545;background-image:radial-gradient(circle at 1px 1px,rgb(255 255 255/.07) 1px,transparent 0),radial-gradient(1200px 400px at 85% -20%,rgb(29 111 224/.45),transparent 60%),radial-gradient(800px 300px at 0% 120%,rgb(14 147 132/.28),transparent 60%),linear-gradient(135deg,#081a33 0%,#0b2545 55%,#13396b 100%);background-size:22px 22px,auto,auto,auto}
+header h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+header .sub{font-size:12.5px;color:#c9d6e8;margin-top:2px}
+header .badge{margin-left:auto;background:#ffffff1a;border:1px solid #ffffff26;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px;overflow-x:auto;box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
+nav button{border:0;background:none;padding:8px 14px;font:inherit;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{background:#f3f6fb;color:var(--ink)}
+nav button.on{color:#fff;background:var(--brand);font-weight:700;box-shadow:0 1px 2px rgb(29 111 224/.3)}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
 .grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .g2{grid-template-columns:minmax(300px,380px) 1fr}
 @media(max-width:900px){.g2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
-.card h2{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
 .card h3{font-size:13px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.kpi .n{font-size:28px;font-weight:700;color:var(--brand);line-height:1.1}
+.kpi .n{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1;letter-spacing:-.02em}
 .kpi .l{color:var(--muted);font-size:12.5px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
-select,input[type=search]{font:inherit;padding:7px 9px;border:1px solid #c9ced8;border-radius:6px;background:#fff;max-width:100%}
+select,input[type=search]{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%;outline:none}select:focus,input[type=search]:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgb(29 111 224/.15)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;margin:1px 3px 1px 0;background:#eef0f4;color:var(--ink);white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;margin:1px 3px 1px 0;background:#eef2f7;color:#3b4757;white-space:nowrap}
 .p-ok{background:var(--okbg);color:var(--ok)} .p-warn{background:var(--warnbg);color:var(--warn)}
 .p-bad{background:var(--badbg);color:var(--bad)} .p-info{background:var(--infobg);color:var(--info)}
 .p-brand{background:var(--brand2);color:var(--brand)}
 table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc;position:sticky;top:0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{vertical-align:bottom}
+td{overflow-wrap:anywhere}
+th{font-size:11.5px;color:var(--muted);font-weight:600;background:#f8fafd;position:sticky;top:0;text-transform:uppercase;letter-spacing:.03em}
 tr.click{cursor:pointer} tr.click:hover{background:#f7fafb}
-.bar{height:8px;background:#edf0f3;border-radius:4px;overflow:hidden;min-width:70px}
+.bar{height:8px;background:#edf1f6;border-radius:99px;overflow:hidden;min-width:70px}
 .bar>i{display:block;height:100%;background:var(--brand)}
-.score{font-weight:700;font-size:15px}
-.match{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fff}
-.match .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.match .name{font-weight:600;font-size:14.5px}
+.score{font-weight:800;font-size:16px;color:var(--navy)}
+.match{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;box-shadow:var(--shadow);transition:border-color .15s}.match:hover{border-color:#c7d6ea}
+.match .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.match .sc{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px}
+.match .sc .bar{width:100%;min-width:0}
+.match .hd{min-width:0}
+.match .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.match .pl{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.match .pl .pill{margin:0}
+@media(max-width:700px){.match .top{grid-template-columns:auto minmax(0,1fr)}.match .top>.sw{grid-column:1/-1}}
+.match .name{font-weight:700;font-size:14.5px;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
 .match .why{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;font-size:12.5px}
 .comp{display:flex;align-items:center;gap:6px}
 .comp b{min-width:88px;font-weight:500;color:var(--muted)}
-.comp .bar{flex:1}
-.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:13px}
-.kv dt{color:var(--muted)} .kv dd{margin:0}
-.matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+.comp .bar{flex:1;min-width:0}
+.comp span{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:minmax(96px,130px) minmax(0,1fr);gap:7px 12px;font-size:13px;align-content:start;align-items:baseline;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.kv .pill{white-space:normal;max-width:100%}
+.matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
 .matrix table{width:auto}
 .matrix th.rot{height:150px;white-space:nowrap;vertical-align:bottom;padding:4px}
 .matrix th.rot div{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--ink);font-size:12px;max-height:145px;overflow:hidden}
-.matrix td.c{width:30px;height:24px;padding:0;text-align:center;font-size:10.5px;border:1px solid #fff;cursor:pointer}
-.matrix td.n{white-space:nowrap;font-size:12.5px;position:sticky;left:0;background:#fff;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.matrix td.c{width:30px;min-width:30px;height:26px;padding:0;text-align:center;vertical-align:middle;line-height:26px;font-size:10.5px;font-variant-numeric:tabular-nums;border:1px solid #fff;cursor:pointer}
+.matrix td.n{vertical-align:middle;overflow-wrap:normal;white-space:nowrap;font-size:12.5px;position:sticky;left:0;background:#fff;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:8px 0}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.gapbar{display:grid;grid-template-columns:170px 1fr 1fr;gap:6px 12px;align-items:center;font-size:12.5px}
-.hb{display:flex;align-items:center;gap:6px}.hb .bar{flex:1;height:12px}.hb .bar>i.alt{background:#d98b2b}
-.note{background:var(--infobg);border-radius:6px;padding:10px 12px;font-size:12.5px;color:#2b3f6b}
-.adm{border:1px dashed #b9c2d3;border-radius:8px;padding:10px 12px;margin-top:12px;background:#fbfcfe}
-.adm button{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid #c9ced8;background:#fff;border-radius:5px;cursor:pointer;margin:3px 4px 0 0}
+.gapbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center;font-size:12.5px}
+.gapbar>*{min-width:0}
+.gapbar>span{line-height:1.3}
+.hb{display:flex;align-items:center;gap:6px;min-width:0}.hb .bar{flex:1;height:10px;min-width:0}.hb>span{min-width:22px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hb .bar>i.alt{background:#d98b2b}
+.note{background:var(--infobg);border-radius:12px;padding:11px 14px;font-size:12.5px;color:#1d3f7a;border:1px solid #cfe0fb}
+.adm{border:1px dashed #c7d2e2;border-radius:12px;padding:12px 14px;margin-top:12px;background:#fafcff}
+.adm button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;margin:3px 4px 0 0}
 .adm button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .list-s{max-height:62vh;overflow:auto}
 .hide{display:none}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--brand)}
 a{color:var(--brand)}
+.btn{font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink);box-shadow:0 1px 1px rgb(15 27 45/.04)}
+.btn:hover{background:#f3f5f8}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.star{border:0;background:none;cursor:pointer;font-size:17px;line-height:1;color:#c3c8d1;padding:0 2px}.star.on{color:#e0a106}
+.sal{font-size:12px;padding:3px 6px}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;font-size:13px}.chk label{display:flex;gap:7px;align-items:flex-start;line-height:1.35;min-width:0}.chk input{margin:2px 0 0;flex:none}
+.wrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.wrow input{width:100%}
+.heat td.h{vertical-align:middle;font-variant-numeric:tabular-nums;text-align:center;font-size:12px;font-weight:600;min-width:90px}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.funnel div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8fafd}
+.funnel b{display:block;font-size:22px;font-weight:800;color:var(--navy)}
+.logbox{max-height:50vh;overflow:auto;font-size:12.5px}
+#cetak{display:none}
+@media print{body>*:not(#cetak){display:none!important}#cetak{display:block;padding:0 6mm;font-size:12px}#cetak h1{font-size:18px}#cetak table{margin:6px 0}}
 footer{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
 </style>
 </head>
@@ -80,6 +112,9 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--muted);fon
  <button data-t="mnc">Padanan untuk MNC</button>
  <button data-t="pembekal">Profil pembekal</button>
  <button data-t="matriks">Matriks padanan</button>
+ <button data-t="simulasi">Simulasi keperluan</button>
+ <button data-t="analisis">Analisis BPENJ</button>
+ <button data-t="tetapan">Tetapan &amp; log</button>
  <button data-t="kaedah">Kaedah &amp; had</button>
 </nav>
 <main>
@@ -87,9 +122,13 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 30px;color:var(--muted);fon
  <section id="v-mnc" class="hide"></section>
  <section id="v-pembekal" class="hide"></section>
  <section id="v-matriks" class="hide"></section>
+ <section id="v-simulasi" class="hide"></section>
+ <section id="v-analisis" class="hide"></section>
+ <section id="v-tetapan" class="hide"></section>
  <section id="v-kaedah" class="hide"></section>
 </main>
-<footer>Sumber: <span id="src"></span>. Rujukan keperluan: Keperluan_Platform_Padanan_JS-SEZ v0.2 (FR-01 hingga FR-13). Maklumat dilaporkan sendiri oleh syarikat kecuali ditanda disahkan.</footer>
+<div id="cetak"></div>
+<footer>Sumber: <span id="src"></span>. Rujukan keperluan: Keperluan_Platform_Padanan_JS-SEZ v0.2 (FR-01 hingga FR-16, FR-21, NFR-06). Maklumat dilaporkan sendiri oleh syarikat kecuali ditanda disahkan.</footer>
 <script>
 const D = /*DATA*/null;
 const $ = s => document.querySelector(s);
@@ -99,12 +138,48 @@ const S = D.pembekal, M = D.mnc;
 const byId = Object.fromEntries([...S, ...M].map(x => [x.id, x]));
 
 /* ---------- Pengesahan (FR-02) disimpan dalam pelayar ---------- */
+const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch (e) { return def; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const VKEY = 'jssez-pengesahan-v1';
-let VER = {}; try { VER = JSON.parse(localStorage.getItem(VKEY) || '{}'); } catch (e) {}
+let VER = load(VKEY, {});
+
+/* ---------- Log tindakan pentadbir (NFR-06) disimpan dalam pelayar ---------- */
+const LKEY = 'jssez-log-v1';
+let LOG = load(LKEY, []);
+function addLog(tindakan, butiran) {
+  LOG.unshift({masa: new Date().toISOString(), tindakan, butiran});
+  if (LOG.length > 1000) LOG.length = 1000;
+  save(LKEY, LOG);
+}
+
+/* ---------- Status saluran padanan & senarai pantau (FR-16) ---------- */
+const SKEY = 'jssez-saluran-v1', PKEY = 'jssez-pantau-v1';
+let SAL = load(SKEY, {}), PANTAU = load(PKEY, []);
+const SLAB = ['Dipadankan', 'Disenarai pendek', 'Dihubungi', 'Dalam rundingan', 'Tidak diteruskan'];
+const SCLS = ['', 'p-info', 'p-brand', 'p-ok', 'p-bad'];
+const sal = (sid, mid) => SAL[sid + '|' + mid] || 0;
+function setSal(sid, mid, v) {
+  const k = sid + '|' + mid; if (v) SAL[k] = v; else delete SAL[k]; save(SKEY, SAL);
+  addLog('Status saluran', `${byId[sid].nama} → ${byId[mid].nama}: ${SLAB[v]}`); render();
+}
+const dipantau = id => PANTAU.includes(id);
+function togglePantau(id) {
+  PANTAU = dipantau(id) ? PANTAU.filter(x => x !== id) : [...PANTAU, id]; save(PKEY, PANTAU);
+  addLog(dipantau(id) ? 'Tambah ke senarai pantau' : 'Buang dari senarai pantau', byId[id].nama); render();
+}
+
+/* ---------- Pemberat padanan boleh laras (FR-08) ---------- */
+const WKEY = 'jssez-pemberat-v1';
+const WLAB = {kategori:'Kesesuaian kategori', sijil:'Sijil berkaitan', lokasi:'Lokasi', kapasiti:'Kapasiti terbiar', kesediaan:'Skor kesediaan', pengesahan:'Tahap pengesahan'};
+const DEFW = {kategori:40, sijil:25, lokasi:10, kapasiti:10, kesediaan:10, pengesahan:5};
+let W = {...DEFW, ...load(WKEY, {})};
+const wSum = w => Object.values(w).reduce((a,b) => a + (+b||0), 0);
+if (wSum(W) !== 100) W = {...DEFW};
+const wIsDef = () => Object.keys(DEFW).every(k => W[k] === DEFW[k]);
 const VLAB = ['Dilaporkan sendiri', 'Dokumen disemak', 'Disahkan melalui lawatan'];
 const VCLS = ['', 'p-info', 'p-ok'];
 const ver = id => VER[id] || 0;
-function setVer(id, lv) { VER[id] = lv; try { localStorage.setItem(VKEY, JSON.stringify(VER)); } catch (e) {} render(); }
+function setVer(id, lv) { VER[id] = lv; save(VKEY, VER); addLog('Tahap pengesahan', `${byId[id].nama}: ${VLAB[lv]}`); render(); }
 
 /* ---------- Peraturan padanan (FR-08, FR-09) ---------- */
 const PHYS = ['RAW','PACK','MACH','LOG','FAC','LEASE','FNB','STAFF'];
@@ -127,14 +202,16 @@ function match(s, m) {
   const held = req.filter(c => s.sijil.includes(c));
   const missing = req.filter(c => !s.sijil.includes(c));
   const review = m.sijilWajib.filter(c => !CHECKABLE.includes(c));
-  const comp = {
-    kategori: cats.length > 1 ? 40 : 35,
-    sijil: req.length ? Math.round(25 * held.length / req.length) : 25,
-    lokasi: s.negeri === 'Johor' ? 10 : s.negeri ? 5 : 3,
-    kapasiti: CAPSC[s.kapasiti] ?? 5,
-    kesediaan: Math.round(10 * (s.skorKesediaan ?? 0) / 8),
-    pengesahan: [0,3,5][ver(s.id)]
+  // Setiap komponen dikira sebagai pecahan 0–1, kemudian didarab dengan pemberat (jumlah pemberat = 100).
+  const frac = {
+    kategori: cats.length > 1 ? 1 : 0.875,
+    sijil: req.length ? held.length / req.length : 1,
+    lokasi: s.negeri === 'Johor' ? 1 : s.negeri ? 0.5 : 0.3,
+    kapasiti: (CAPSC[s.kapasiti] ?? 5) / 10,
+    kesediaan: (s.skorKesediaan ?? 0) / 8,
+    pengesahan: [0, 0.6, 1][ver(s.id)]
   };
+  const comp = Object.fromEntries(Object.keys(DEFW).map(k => [k, Math.round(W[k] * frac[k])]));
   const score = Object.values(comp).reduce((a,b) => a+b, 0);
   const status = missing.length === 0 ? 'Layak' : missing.length <= 2 ? 'Hampir layak' : 'Jurang besar';
   let model = null;
@@ -150,18 +227,49 @@ const kelasCls = k => k === 'Sedia' ? 'p-ok' : k === 'Hampir Sedia' ? 'p-warn' :
 const pills = (arr, map, cls='') => arr.map(x => `<span class="pill ${cls}">${esc(map ? map[x] || x : x)}</span>`).join('');
 const bar = (v, max, cls='') => `<div class="bar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,100*v/max))}%"></i></div>`;
 
+function csv(name, head, rows) {
+  const q = v => { const x = String(v ?? ''); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const txt = '\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/csv;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const tarikh = () => new Date().toISOString().slice(0,10);
+const matchHead = ['MNC','Pembekal','Skor','Status kelayakan','Status saluran','Kategori sepadan','Sijil dipegang','Jurang sijil','Perlu disemak','Negeri','Saiz','Kelas kesediaan','Skor kesediaan (/8)','Tahap pengesahan','Persetujuan direkod'];
+const matchRow = r => [r.m.nama, r.s.nama, r.score, r.status, r.m.id === 'SIM' ? '' : SLAB[sal(r.s.id, r.m.id)], r.cats.map(c => CAT[c]).join('; '), r.held.map(c => CERT[c]).join('; '),
+  r.missing.map(c => CERT[c]).join('; '), r.review.map(c => CERT[c]).join('; '), r.s.negeri || '', r.s.saiz || '', r.s.kelasKesediaan || '', r.s.skorKesediaan ?? '', VLAB[ver(r.s.id)], r.s.persetujuan === 'Ya' ? 'Ya' : 'Tidak'];
+const starBtn = id => `<button class="star ${dipantau(id)?'on':''}" data-star="${id}" title="${dipantau(id)?'Buang dari senarai pantau':'Tambah ke senarai pantau'}" aria-label="Senarai pantau">${dipantau(id)?'★':'☆'}</button>`;
+const salSelect = r => `<select class="sal" data-s="${r.s.id}" data-m="${r.m.id}" title="Status saluran padanan" aria-label="Status saluran padanan">${SLAB.map((l,i) => `<option value="${i}" ${sal(r.s.id,r.m.id)===i?'selected':''}>${l}</option>`).join('')}</select>`;
+function bindCards(root) {
+  root.querySelectorAll('[data-star]').forEach(b => b.onclick = e => { e.stopPropagation(); togglePantau(b.dataset.star); });
+  root.querySelectorAll('select.sal').forEach(sel => { sel.onclick = e => e.stopPropagation(); sel.onchange = e => setSal(sel.dataset.s, sel.dataset.m, +e.target.value); });
+}
+
+/* ---------- Program sokongan (FR-14): direktori agensi, perlu disemak BPENJ sebelum digunakan ---------- */
+const PROG = {
+  ISO9001: [['SIRIM QAS International','Pensijilan sistem pengurusan ISO 9001','https://www.sirim-qas.com.my'],['SME Corp Malaysia','Program peningkatan keupayaan dan pensijilan PKS','https://www.smecorp.gov.my']],
+  ISO14001: [['SIRIM QAS International','Pensijilan ISO 14001 (alam sekitar)','https://www.sirim-qas.com.my']],
+  ISO45001: [['SIRIM QAS International','Pensijilan ISO 45001 (keselamatan dan kesihatan pekerjaan)','https://www.sirim-qas.com.my'],['NIOSH Malaysia','Latihan dan khidmat nasihat KKP','https://www.niosh.com.my']],
+  ISO27001: [['CyberSecurity Malaysia','Skim pensijilan ISMS (ISO/IEC 27001)','https://www.cybersecurity.my']],
+  IATF: [['SIRIM QAS International','Pensijilan IATF 16949 (automotif)','https://www.sirim-qas.com.my'],['MARii','Program pembangunan pembekal automotif','https://www.marii.my']],
+  HACCP: [['KKM – Bahagian Keselamatan dan Kualiti Makanan','Skim MeSTI, GMP dan HACCP','https://www.moh.gov.my']],
+  HALAL: [['JAKIM – Bahagian Pengurusan Halal','Permohonan sijil Halal Malaysia','https://www.halal.gov.my'],['SME Corp Malaysia','Bantuan pembiayaan pensijilan Halal','https://www.smecorp.gov.my']]
+};
+const UMUM = [['MIDA','Insentif dan dana pelaburan domestik (contoh: DISF)','https://www.mida.gov.my'],['SME Bank','Pembiayaan PKS','https://www.smebank.com.my']];
+
 /* ---------- Keadaan & navigasi ---------- */
-const st = { tab:'ringkasan', mnc:M[0].id, sup:S[0].id, fStatus:'', fSaiz:'', fNeg:'', fConsent:false, q:'' };
+const st = { tab:'ringkasan', mnc:M[0].id, sup:S[0].id, fStatus:'', fSaiz:'', fNeg:'', fConsent:false, fSal:'', fPantau:false, q:'',
+  sim: load('jssez-simulasi-v1', {kategori:[], sijil:['ISO9001'], bahan:'industri', nama:''}), wDraft:null };
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.t));
 function go(t, extra) { Object.assign(st, extra || {}); st.tab = t; render(); window.scrollTo(0,0); }
 function render() {
   recompute();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === st.tab));
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + st.tab));
-  ({ringkasan, mnc: vMnc, pembekal: vSup, matriks, kaedah})[st.tab]();
+  ({ringkasan, mnc: vMnc, pembekal: vSup, matriks, simulasi, analisis, tetapan, kaedah})[st.tab]();
 }
 const pass = r => (!st.fStatus || r.status === st.fStatus) && (!st.fSaiz || r.s.kumpulanSaiz === st.fSaiz)
-  && (!st.fNeg || (st.fNeg === 'Johor' ? r.s.negeri === 'Johor' : r.s.negeri !== 'Johor')) && (!st.fConsent || r.s.persetujuan === 'Ya');
+  && (!st.fNeg || (st.fNeg === 'Johor' ? r.s.negeri === 'Johor' : r.s.negeri !== 'Johor')) && (!st.fConsent || r.s.persetujuan === 'Ya')
+  && (st.fSal === '' || sal(r.s.id, r.m.id) === +st.fSal) && (!st.fPantau || dipantau(r.s.id));
 
 /* ---------- Paparan: Ringkasan ---------- */
 function ringkasan() {
@@ -182,6 +290,11 @@ function ringkasan() {
    <div class="card kpi"><div class="n">${nLayak}</div><div class="l">pasangan <b>layak</b> (semua sijil berkaitan dipegang); ${nHampir} lagi hampir layak</div></div>
    <div class="card kpi"><div class="n">${supWithLayak.size}</div><div class="l">pembekal dengan sekurang-kurangnya satu padanan layak</div></div>
   </div>
+  <div class="card" style="margin-top:16px">
+   <h2>Saluran padanan (FR-16)</h2>
+   <div class="funnel">${SLAB.map((l,i) => `<div><b>${i ? Object.values(SAL).filter(v => v === i).length : ALL.length - Object.keys(SAL).filter(k => ALL.some(r => r.s.id + '|' + r.m.id === k)).length}</b><span class="small muted">${l}</span></div>`).join('')}<div><b>${PANTAU.length}</b><span class="small muted">pembekal dalam senarai pantau ★</span></div></div>
+   <p class="small muted" style="margin:8px 0 0">Kemas kini status di tab Padanan untuk MNC atau Profil pembekal. Disimpan dalam pelayar ini sahaja.${wIsDef() ? '' : ' <b>Pemberat padanan telah diubah suai</b> (lihat Tetapan &amp; log).'}</p>
+  </div>
   <div class="grid g2" style="margin-top:16px">
    <div class="card">
     <h2>Jurang pensijilan</h2>
@@ -195,7 +308,7 @@ function ringkasan() {
     <h2>Cadangan kumpulan perintis (Seksyen 7 laporan)</h2>
     <p class="small muted">Syarikat Sedia dan Hampir Sedia, disusun mengikut skor kesediaan. Sahkan melalui lawatan atau semakan dokumen sebelum sesi padanan.</p>
     <div class="list-s"><table><thead><tr><th>Pembekal</th><th>Kesediaan</th><th>Padanan (layak + hampir)</th><th>Padanan terbaik</th></tr></thead><tbody>
-    ${pilot.map(p => `<tr class="click" data-sup="${p.s.id}"><td><b>${esc(p.s.nama)}</b><div class="small muted">${esc(p.s.saiz||'')} · ${esc(p.s.negeri||'negeri tidak dinyatakan')}</div></td>
+    ${pilot.map(p => `<tr class="click" data-sup="${p.s.id}"><td>${starBtn(p.s.id)}<b>${esc(p.s.nama)}</b><div class="small muted">${esc(p.s.saiz||'')} · ${esc(p.s.negeri||'negeri tidak dinyatakan')}</div></td>
       <td><span class="pill ${kelasCls(p.s.kelasKesediaan)}">${esc(p.s.kelasKesediaan)} ${p.s.skorKesediaan}/8</span></td>
       <td>${p.n}</td><td class="small">${p.top ? esc(p.top.m.nama) + ` <span class="pill ${stCls(p.top.status)}">${p.top.score}</span>` : '<span class="muted">tiada</span>'}</td></tr>`).join('')}
     </tbody></table></div>
@@ -203,20 +316,24 @@ function ringkasan() {
    </div>
   </div>`;
   document.querySelectorAll('#v-ringkasan tr[data-sup]').forEach(tr => tr.onclick = () => go('pembekal', {sup: tr.dataset.sup}));
+  bindCards($('#v-ringkasan'));
 }
 
 /* ---------- Paparan: MNC ---------- */
 function compRows(r) {
-  const L = {kategori:['Kategori',40], sijil:['Sijil',25], lokasi:['Lokasi',10], kapasiti:['Kapasiti',10], kesediaan:['Kesediaan',10], pengesahan:['Pengesahan',5]};
-  return Object.entries(L).map(([k,[lab,max]]) => `<div class="comp"><b>${lab}</b>${bar(r.comp[k], max)}<span>${r.comp[k]}/${max}</span></div>`).join('');
+  const L = {kategori:'Kategori', sijil:'Sijil', lokasi:'Lokasi', kapasiti:'Kapasiti', kesediaan:'Kesediaan', pengesahan:'Pengesahan'};
+  return Object.entries(L).filter(([k]) => W[k] > 0).map(([k,lab]) => `<div class="comp"><b>${lab}</b>${bar(r.comp[k], W[k])}<span>${r.comp[k]}/${W[k]}</span></div>`).join('');
 }
 function matchCard(r, side) {
   const o = side === 'mnc' ? r.s : r.m;
-  const head = side === 'mnc'
-    ? `<span class="name">${esc(o.nama)}</span><span class="pill">${esc(o.saiz||'')}</span><span class="pill">${esc(o.negeri||'negeri ?')}</span><span class="pill ${kelasCls(o.kelasKesediaan)}">${esc(o.kelasKesediaan)}</span><span class="pill ${VCLS[ver(o.id)]}">${VLAB[ver(o.id)]}</span>${o.persetujuan==='Ya'?'':'<span class="pill p-bad">persetujuan tidak direkod</span>'}`
-    : `<span class="name">${esc(o.nama)}</span>${pills(o.zon,null,'p-brand')}`;
+  const nm = side === 'mnc'
+    ? `${r.m.id === 'SIM' ? '' : starBtn(o.id)}<span class="name">${esc(o.nama)}</span>`
+    : `<span class="name">${esc(o.nama)}</span>`;
+  const pl = side === 'mnc'
+    ? `${o.saiz ? `<span class="pill">${esc(o.saiz)}</span>` : ''}<span class="pill">${esc(o.negeri||'negeri ?')}</span><span class="pill ${kelasCls(o.kelasKesediaan)}">${esc(o.kelasKesediaan)}</span><span class="pill ${VCLS[ver(o.id)]}">${VLAB[ver(o.id)]}</span>${o.persetujuan==='Ya'?'':'<span class="pill p-bad">persetujuan tidak direkod</span>'}`
+    : pills(o.zon,null,'p-brand');
   return `<div class="match" data-${side==='mnc'?'sup':'mnc'}="${o.id}">
-   <div class="top"><span class="score">${r.score}</span><div style="width:90px">${bar(r.score,100)}</div><span class="pill ${stCls(r.status)}">${r.status}</span>${head}</div>
+   <div class="top"><div class="sc"><span class="score">${r.score}</span>${bar(r.score,100)}</div><div class="hd"><div class="nm">${nm}</div><div class="pl"><span class="pill ${stCls(r.status)}">${r.status}</span>${pl}</div></div>${r.m.id === 'SIM' ? '' : `<span class="sw">${salSelect(r)}</span>`}</div>
    <div class="why">
     <div>${compRows(r)}</div>
     <div>
@@ -267,15 +384,21 @@ function vMnc() {
       <select id="fStatus"><option value="">Semua status</option>${['Layak','Hampir layak','Jurang besar'].map(x=>`<option ${st.fStatus===x?'selected':''}>${x}</option>`).join('')}</select>
       <select id="fSaiz"><option value="">Semua saiz</option>${['Mikro/Kecil','Sederhana/Besar'].map(x=>`<option ${st.fSaiz===x?'selected':''}>${x}</option>`).join('')}</select>
       <select id="fNeg"><option value="">Semua lokasi</option><option ${st.fNeg==='Johor'?'selected':''}>Johor</option><option value="Luar" ${st.fNeg==='Luar'?'selected':''}>Luar Johor / tidak dinyatakan</option></select>
+      <select id="fSal"><option value="">Semua status saluran</option>${SLAB.map((l,i)=>`<option value="${i}" ${st.fSal===String(i)?'selected':''}>${l}</option>`).join('')}</select>
       <label class="small"><input type="checkbox" id="fConsent" ${st.fConsent?'checked':''}> Hanya yang memberi persetujuan</label>
+      <label class="small"><input type="checkbox" id="fPantau" ${st.fPantau?'checked':''}> Hanya dalam senarai pantau ★</label>
+      <button class="btn" id="csvM" style="margin-left:auto">Eksport CSV (${rs.length})</button>
      </div>
     </div>
     ${rs.map(r => matchCard(r,'mnc')).join('') || '<div class="card muted">Tiada pembekal memenuhi penapis ini.</div>'}
    </div>
   </div>`;
   $('#selM').onchange = e => { st.mnc = e.target.value; render(); };
-  ['fStatus','fSaiz','fNeg'].forEach(k => $('#'+k).onchange = e => { st[k] = e.target.value; render(); });
+  ['fStatus','fSaiz','fNeg','fSal'].forEach(k => $('#'+k).onchange = e => { st[k] = e.target.value; render(); });
   $('#fConsent').onchange = e => { st.fConsent = e.target.checked; render(); };
+  $('#fPantau').onchange = e => { st.fPantau = e.target.checked; render(); };
+  $('#csvM').onclick = () => csv(`padanan_${m.nama.replace(/[^\w]+/g,'_')}_${tarikh()}.csv`, matchHead, rs.map(matchRow));
+  bindCards($('#v-mnc'));
   document.querySelectorAll('#v-mnc .match[data-sup]').forEach(el => el.onclick = () => go('pembekal', {sup: el.dataset.sup}));
 }
 
@@ -295,12 +418,13 @@ function vSup() {
    <div class="card">
     <input type="search" id="q" placeholder="Cari pembekal atau produk…" value="${esc(st.q)}" style="width:100%;margin-bottom:8px">
     <div class="list-s"><table><tbody>
-     ${list.map(x => `<tr class="click" data-sup="${x.id}" style="${x.id===s.id?'background:var(--brand2)':''}"><td><b>${esc(x.nama)}</b><div class="small muted">${pills(x.kategori, CAT)}</div></td><td><span class="pill ${kelasCls(x.kelasKesediaan)}">${x.skorKesediaan ?? '–'}/8</span></td></tr>`).join('')}
+     ${list.map(x => `<tr class="click" data-sup="${x.id}" style="${x.id===s.id?'background:var(--brand2)':''}"><td>${starBtn(x.id)}<b>${esc(x.nama)}</b><div class="small muted">${pills(x.kategori, CAT)}</div></td><td><span class="pill ${kelasCls(x.kelasKesediaan)}">${x.skorKesediaan ?? '–'}/8</span></td></tr>`).join('')}
     </tbody></table></div>
    </div>
    <div>
     <div class="card" style="margin-bottom:12px">
-     <h2>${esc(s.nama)} <span class="pill ${VCLS[ver(s.id)]}">${VLAB[ver(s.id)]}</span>${s.persetujuan==='Ya'?'<span class="pill p-ok">persetujuan direkod</span>':'<span class="pill p-bad">persetujuan tidak direkod</span>'}</h2>
+     <div style="float:right;display:flex;gap:6px"><button class="btn" id="csvS">Eksport CSV</button><button class="btn pri" id="cetakS">Cetak laporan jurang (PDF)</button></div>
+     <h2>${starBtn(s.id)}${esc(s.nama)} <span class="pill ${VCLS[ver(s.id)]}">${VLAB[ver(s.id)]}</span>${s.persetujuan==='Ya'?'<span class="pill p-ok">persetujuan direkod</span>':'<span class="pill p-bad">persetujuan tidak direkod</span>'}</h2>
      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
       <dl class="kv">
        <dt>Sektor</dt><dd>${pills(s.sektor)}</dd>
@@ -323,6 +447,7 @@ function vSup() {
        ${Object.keys(unlock).length ? Object.entries(unlock).sort((a,b)=>b[1].n-a[1].n).map(([c,u]) =>
          `<div class="small">Mendapatkan <b>${esc(CERT[c])}</b> menutup jurang dengan ${u.n} MNC${u.full?`, dan menjadikan pembekal <b>layak penuh</b> untuk ${u.full} daripadanya`:''}.</div>`).join('')
          : '<div class="small muted">Tiada jurang sijil yang boleh disemak bagi MNC yang sepadan.</div>'}
+       ${progHtml(Object.keys(unlock))}
        <div class="adm">
         <div class="small"><b>Tindakan pentadbir BPENJ: tahap pengesahan profil (FR-02)</b></div>
         ${VLAB.map((l,i) => `<button data-lv="${i}" class="${ver(s.id)===i?'on':''}">${l}</button>`).join('')}
@@ -339,6 +464,9 @@ function vSup() {
   document.querySelectorAll('#v-pembekal tr[data-sup]').forEach(tr => tr.onclick = () => { st.sup = tr.dataset.sup; render(); });
   document.querySelectorAll('#v-pembekal .adm button').forEach(b => b.onclick = () => setVer(s.id, +b.dataset.lv));
   document.querySelectorAll('#v-pembekal .match[data-mnc]').forEach(el => el.onclick = () => go('mnc', {mnc: el.dataset.mnc}));
+  $('#csvS').onclick = () => csv(`padanan_${s.nama.replace(/[^\w]+/g,'_')}_${tarikh()}.csv`, matchHead, rs.map(matchRow));
+  $('#cetakS').onclick = () => cetakLaporan(s, rs, unlock);
+  bindCards($('#v-pembekal'));
 }
 
 /* ---------- Paparan: Matriks ---------- */
@@ -355,12 +483,147 @@ function matriks() {
   document.querySelectorAll('#v-matriks td.c').forEach(td => td.onclick = () => { if (td.textContent) go('mnc', {mnc: td.dataset.m}); });
 }
 
+/* ---------- Program sokongan dan laporan jurang (FR-13, FR-14) ---------- */
+function progHtml(certs) {
+  const items = certs.filter(c => PROG[c]).flatMap(c => PROG[c].map(p => [CERT[c], ...p]));
+  return `<h3>Program sokongan berkaitan (FR-14)</h3>
+   ${items.length ? items.map(([c,ag,ket,url]) => `<div class="small"><span class="pill p-bad">${esc(c)}</span> <b>${esc(ag)}</b>: ${esc(ket)} · <a href="${url}" target="_blank" rel="noopener">${esc(url.replace('https://',''))}</a></div>`).join('') : '<div class="small muted">Tiada jurang sijil, jadi tiada program pensijilan dicadangkan.</div>'}
+   <div class="small" style="margin-top:4px">${UMUM.map(([ag,ket,url]) => `<b>${esc(ag)}</b>: ${esc(ket)} · <a href="${url}" target="_blank" rel="noopener">${esc(url.replace('https://',''))}</a>`).join('<br>')}</div>
+   <div class="small muted" style="margin-top:4px">Senarai agensi sahaja. Sahkan program dan syarat kelayakan semasa dengan agensi sebelum dikongsi dengan syarikat.</div>`;
+}
+function cetakLaporan(s, rs, unlock) {
+  const k = s.kesediaan;
+  $('#cetak').innerHTML = `
+  <h1>Laporan Jurang Pembekal: ${esc(s.nama)}</h1>
+  <div class="small muted">Platform Padanan PKS–MNC JS-SEZ · Dijana ${new Date().toLocaleString('ms-MY')} · Tahap pengesahan: ${VLAB[ver(s.id)]} · Maklumat dilaporkan sendiri kecuali ditanda disahkan</div>
+  <h3>Profil</h3>
+  <dl class="kv"><dt>Kategori bekalan</dt><dd>${s.kategori.map(c => esc(CAT[c])).join(', ')}</dd><dt>Negeri</dt><dd>${esc(s.negeri||'tidak dinyatakan')}</dd><dt>Saiz</dt><dd>${esc(s.saiz||'–')}</dd><dt>Kapasiti digunakan</dt><dd>${esc(s.kapasiti||'–')}</dd><dt>Sijil dipegang</dt><dd>${s.sijil.length ? s.sijil.map(c => esc(CERT[c])).join(', ') : 'tiada daripada senarai piawai'}</dd></dl>
+  <h3>Penilaian kesediaan: ${s.skorKesediaan ?? '–'}/8 (${esc(s.kelasKesediaan)})</h3>
+  <table><tbody><tr><td>Pensijilan</td><td>${k.pensijilan}/2</td><td>Keupayaan standard antarabangsa</td><td>${k.keupayaan}/2</td></tr><tr><td>Pengalaman membekal kepada MNC</td><td>${k.pengalamanMNC}/2</td><td>Hubungan dengan pelabur JS-SEZ</td><td>${k.hubunganJSSEZ}/2</td></tr></tbody></table>
+  <h3>Sijil yang perlu diperoleh</h3>
+  ${Object.keys(unlock).length ? `<table><thead><tr><th>Sijil</th><th>MNC yang mensyaratkannya</th><th>Menjadi layak penuh untuk</th></tr></thead><tbody>${Object.entries(unlock).sort((a,b)=>b[1].n-a[1].n).map(([c,u]) => `<tr><td>${esc(CERT[c])}</td><td>${u.n}</td><td>${u.full} MNC</td></tr>`).join('')}</tbody></table>` : '<p>Tiada jurang sijil bagi MNC yang sepadan.</p>'}
+  <h3>MNC yang sepadan (${rs.length})</h3>
+  <table><thead><tr><th>MNC</th><th>Skor</th><th>Status</th><th>Jurang</th><th>Perlu disemak</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(r.m.nama)}</td><td>${r.score}</td><td>${r.status}</td><td>${r.missing.map(c => esc(CERT[c])).join(', ') || '–'}</td><td>${r.review.map(c => esc(CERT[c])).join(', ') || '–'}</td></tr>`).join('')}</tbody></table>
+  ${progHtml(Object.keys(unlock))}`;
+  addLog('Cetak laporan jurang', s.nama);
+  window.print();
+}
+
+/* ---------- Paparan: Simulasi keperluan MNC (FR-06, versi ringan) ---------- */
+function simulasi() {
+  const q = st.sim;
+  const m = {id:'SIM', nama: q.nama || 'Keperluan simulasi', zon:[], kategori:q.kategori, jenisBahan: q.bahan ? [q.bahan] : ['industri','makanan','perubatan'], sijilWajib:q.sijil, model:{}};
+  const rs = q.kategori.length ? S.map(s => match(s, m)).filter(Boolean).filter(r => (!st.fStatus || r.status === st.fStatus) && (!st.fConsent || r.s.persetujuan === 'Ya')).sort((a,b) => b.score - a.score) : [];
+  const cnt = x => rs.filter(r => r.status === x).length;
+  $('#v-simulasi').innerHTML = `
+  <div class="grid g2">
+   <div class="card">
+    <h2>Simulasi keperluan MNC</h2>
+    <p class="small muted">Masukkan keperluan pelabur yang baru diterima (contohnya semasa sesi taklimat) untuk melihat serta-merta pembekal yang layak dan hampir layak. Pengiraan sama seperti padanan MNC, menggunakan pemberat semasa. Tidak disimpan sebagai keperluan MNC sebenar.</p>
+    <h3>Nama keperluan (pilihan)</h3>
+    <input type="search" id="simNama" value="${esc(q.nama)}" placeholder="cth. Komponen logam untuk kilang di Sedenak" style="width:100%">
+    <h3>Kategori bekalan</h3>
+    <div class="chk">${Object.entries(CAT).map(([c,l]) => `<label><input type="checkbox" data-kat="${c}" ${q.kategori.includes(c)?'checked':''}>${esc(l)}</label>`).join('')}</div>
+    ${q.kategori.includes('RAW') ? `<h3>Jenis bahan mentah</h3><select id="simBahan"><option value="">Semua jenis</option>${['industri','makanan','perubatan'].map(b => `<option ${q.bahan===b?'selected':''}>${b}</option>`).join('')}</select>` : ''}
+    <h3>Sijil wajib</h3>
+    <div class="chk">${Object.entries(CERT).map(([c,l]) => `<label><input type="checkbox" data-sij="${c}" ${q.sijil.includes(c)?'checked':''}>${esc(l)}</label>`).join('')}</div>
+    <p class="small muted" style="margin-top:8px">Sijil disemak hanya jika berkaitan dengan kategori (lihat Kaedah &amp; had). ESG, buruh, mineral konflik, PDPA dan lain-lain ditanda "Perlu disemak".</p>
+   </div>
+   <div>
+    <div class="card" style="margin-bottom:12px">
+     <h2>Pembekal yang sepadan</h2>
+     ${q.kategori.length ? `<div class="small muted">${rs.length} pembekal: <span class="pill p-ok">${cnt('Layak')} layak</span><span class="pill p-warn">${cnt('Hampir layak')} hampir layak</span><span class="pill p-bad">${cnt('Jurang besar')} jurang besar</span></div>` : '<div class="small muted">Pilih sekurang-kurangnya satu kategori bekalan.</div>'}
+     <div class="toolbar" style="margin:10px 0 0">
+      <select id="sfStatus"><option value="">Semua status</option>${['Layak','Hampir layak','Jurang besar'].map(x=>`<option ${st.fStatus===x?'selected':''}>${x}</option>`).join('')}</select>
+      <label class="small"><input type="checkbox" id="sfConsent" ${st.fConsent?'checked':''}> Hanya yang memberi persetujuan</label>
+      <button class="btn" id="csvSim" style="margin-left:auto" ${rs.length?'':'disabled'}>Eksport CSV (${rs.length})</button>
+     </div>
+    </div>
+    ${rs.map(r => matchCard(r,'mnc')).join('')}
+   </div>
+  </div>`;
+  const upd = () => { save('jssez-simulasi-v1', st.sim); render(); };
+  document.querySelectorAll('#v-simulasi [data-kat]').forEach(c => c.onchange = () => { q.kategori = c.checked ? [...q.kategori, c.dataset.kat] : q.kategori.filter(x => x !== c.dataset.kat); upd(); });
+  document.querySelectorAll('#v-simulasi [data-sij]').forEach(c => c.onchange = () => { q.sijil = c.checked ? [...q.sijil, c.dataset.sij] : q.sijil.filter(x => x !== c.dataset.sij); upd(); });
+  if ($('#simBahan')) $('#simBahan').onchange = e => { q.bahan = e.target.value; upd(); };
+  $('#simNama').onchange = e => { q.nama = e.target.value; upd(); };
+  $('#sfStatus').onchange = e => { st.fStatus = e.target.value; render(); };
+  $('#sfConsent').onchange = e => { st.fConsent = e.target.checked; render(); };
+  $('#csvSim').onclick = () => csv(`simulasi_keperluan_${tarikh()}.csv`, matchHead, rs.map(matchRow));
+  document.querySelectorAll('#v-simulasi .match[data-sup]').forEach(el => el.onclick = () => go('pembekal', {sup: el.dataset.sup}));
+}
+
+/* ---------- Paparan: Analisis BPENJ (FR-21) ---------- */
+function analisis() {
+  const kat = Object.keys(CAT).map(c => {
+    const sup = S.filter(s => s.kategori.includes(c)).length, dem = M.filter(m => m.kategori.includes(c)).length;
+    const layak = new Set(ALL.filter(r => r.cats.includes(c) && r.status === 'Layak').map(r => r.s.id)).size;
+    return {c, sup, dem, layak};
+  }).filter(x => x.sup || x.dem).sort((a,b) => b.dem - a.dem || b.sup - a.sup);
+  const maxN = Math.max(S.length, M.length);
+  const flag = x => x.dem && !x.layak ? '<span class="pill p-bad">tiada pembekal layak</span>' : x.dem && x.layak < x.dem / 2 ? '<span class="pill p-warn">pembekal layak terhad</span>' : x.dem ? '<span class="pill p-ok">ada pembekal layak</span>' : '<span class="pill">tiada permintaan</span>';
+  const ASP = [['pensijilan','Pensijilan'],['keupayaan','Keupayaan standard'],['pengalamanMNC','Pengalaman MNC'],['hubunganJSSEZ','Hubungan JS-SEZ']];
+  const grp = (label, key) => { const g = {}; S.forEach(s => [].concat(key(s) || 'Tidak dinyatakan').forEach(v => (g[v] = g[v] || []).push(s))); return Object.entries(g).map(([n, arr]) => ({label, n, arr})).sort((a,b) => b.arr.length - a.arr.length); };
+  const rows = [...grp('Sektor', s => s.sektor), ...grp('Saiz', s => s.kumpulanSaiz), ...grp('Lokasi', s => s.negeri === 'Johor' ? 'Johor' : 'Luar Johor / tidak dinyatakan')];
+  const avg = (arr, k) => arr.reduce((a, s) => a + (s.kesediaan?.[k] ?? 0), 0) / arr.length / 2 * 100;
+  const hc = v => `hsl(${Math.round(v * 1.2)},55%,${88 - v * 0.25}%)`;
+  $('#v-analisis').innerHTML = `
+  <div class="card" style="margin-bottom:16px">
+   <div style="float:right"><button class="btn" id="csvKat">Eksport CSV</button></div>
+   <h2>Jurang penawaran–permintaan mengikut kategori bekalan</h2>
+   <p class="small muted">Permintaan: bilangan MNC (daripada ${M.length}) yang memperoleh kategori ini secara tempatan. Penawaran: bilangan pembekal (daripada ${S.length}) yang membekalkannya, dan berapa yang <b>layak</b> untuk sekurang-kurangnya satu MNC dalam kategori itu.</p>
+   <table><thead><tr><th>Kategori</th><th style="width:22%">Permintaan MNC</th><th style="width:22%">Pembekal</th><th style="width:22%">Pembekal layak</th><th>Penilaian</th></tr></thead><tbody>
+   ${kat.map(x => `<tr><td>${esc(CAT[x.c])}</td><td><div class="hb">${bar(x.dem, M.length)}<span>${x.dem}</span></div></td><td><div class="hb">${bar(x.sup, S.length, 'alt')}<span>${x.sup}</span></div></td><td><div class="hb">${bar(x.layak, S.length)}<span>${x.layak}</span></div></td><td>${flag(x)}</td></tr>`).join('')}
+   </tbody></table>
+  </div>
+  <div class="card heat">
+   <h2>Peta haba kesediaan pembekal</h2>
+   <p class="small muted">Purata skor setiap aspek kesediaan (0–2 mata, ditunjukkan sebagai %) mengikut kumpulan. Warna lebih merah menunjukkan aspek paling lemah, iaitu sasaran program pembangunan.</p>
+   <table><thead><tr><th>Kumpulan</th><th>Pembekal</th>${ASP.map(([,l]) => `<th style="text-align:center">${l}</th>`).join('')}<th style="text-align:center">Sedia / Hampir Sedia</th></tr></thead><tbody>
+   ${rows.map(r => `<tr><td><span class="muted small">${r.label}:</span> ${esc(r.n)}</td><td>${r.arr.length}</td>${ASP.map(([k]) => { const v = avg(r.arr, k); return `<td class="h" style="background:${hc(v)}">${Math.round(v)}%</td>`; }).join('')}<td style="text-align:center">${r.arr.filter(s => s.kelasKesediaan === 'Sedia' || s.kelasKesediaan === 'Hampir Sedia').length}</td></tr>`).join('')}
+   </tbody></table>
+   <p class="small muted">Seorang pembekal boleh berada dalam lebih daripada satu sektor.</p>
+  </div>`;
+  $('#csvKat').onclick = () => csv(`jurang_kategori_${tarikh()}.csv`, ['Kategori','Permintaan MNC','Pembekal','Pembekal layak'], kat.map(x => [CAT[x.c], x.dem, x.sup, x.layak]));
+}
+
+/* ---------- Paparan: Tetapan pemberat & log (FR-08, NFR-06) ---------- */
+function tetapan() {
+  const d = st.wDraft || (st.wDraft = {...W});
+  const tot = wSum(d), ok = tot === 100;
+  $('#v-tetapan').innerHTML = `
+  <div class="grid g2">
+   <div class="card">
+    <h2>Pemberat padanan</h2>
+    <p class="small muted">Laraskan sumbangan setiap komponen kepada skor padanan (0–100). Jumlah mesti tepat 100. Perubahan dikira semula pada semua padanan, matriks dan simulasi.</p>
+    ${Object.entries(WLAB).map(([k,l]) => `<div class="wrow"><label for="w-${k}">${l}</label><input type="range" id="w-${k}" data-w="${k}" min="0" max="100" step="5" value="${d[k]}"><b>${d[k]}</b></div>`).join('')}
+    <div class="wrow" style="margin-top:10px"><b>Jumlah</b><span class="pill ${ok?'p-ok':'p-bad'}" style="justify-self:start">${ok ? 'Sah' : 'Mesti berjumlah 100'}</span><b>${tot}</b></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+     <button class="btn pri" id="wApply" ${ok?'':'disabled'}>Terapkan pemberat</button>
+     <button class="btn" id="wReset">Set semula kepada lalai</button>
+    </div>
+    <p class="small muted" style="margin-top:8px">Lalai: ${Object.entries(DEFW).map(([k,v]) => `${WLAB[k]} ${v}`).join(', ')}. Pemberat sedang digunakan: ${wIsDef() ? 'lalai' : Object.entries(W).map(([k,v]) => `${WLAB[k]} ${v}`).join(', ')}. Disimpan dalam pelayar ini sahaja.</p>
+   </div>
+   <div class="card">
+    <div style="float:right"><button class="btn" id="csvLog" ${LOG.length?'':'disabled'}>Eksport CSV</button></div>
+    <h2>Log tindakan pentadbir</h2>
+    <p class="small muted">Rekod perubahan pengesahan, status saluran, senarai pantau, pemberat dan laporan yang dicetak. Disimpan dalam pelayar ini sahaja (prototaip); log kalis ubah bersama memerlukan pangkalan data (Fasa 2).</p>
+    <div class="logbox">${LOG.length ? `<table><thead><tr><th>Masa</th><th>Tindakan</th><th>Butiran</th></tr></thead><tbody>${LOG.map(l => `<tr><td class="small" style="white-space:nowrap">${new Date(l.masa).toLocaleString('ms-MY')}</td><td class="small">${esc(l.tindakan)}</td><td class="small">${esc(l.butiran)}</td></tr>`).join('')}</tbody></table>` : '<div class="small muted">Belum ada tindakan direkodkan.</div>'}</div>
+   </div>
+  </div>`;
+  document.querySelectorAll('#v-tetapan [data-w]').forEach(i => i.oninput = e => { d[i.dataset.w] = +e.target.value; const y = window.scrollY; tetapan(); window.scrollTo(0, y); $('#w-' + i.dataset.w).focus(); });
+  $('#wApply').onclick = () => { W = {...d}; save(WKEY, W); addLog('Ubah pemberat padanan', Object.entries(W).map(([k,v]) => `${WLAB[k]} ${v}`).join(', ')); st.wDraft = null; render(); };
+  $('#wReset').onclick = () => { W = {...DEFW}; save(WKEY, W); addLog('Set semula pemberat padanan', 'Kembali kepada pemberat lalai'); st.wDraft = null; render(); };
+  $('#csvLog').onclick = () => csv(`log_tindakan_${tarikh()}.csv`, ['Masa','Tindakan','Butiran'], LOG.map(l => [l.masa, l.tindakan, l.butiran]));
+}
+
 /* ---------- Paparan: Kaedah ---------- */
 function kaedah() {
   $('#v-kaedah').innerHTML = `<div class="card" style="max-width:900px">
   <h2>Cara padanan dikira</h2>
   <p>Setiap pasangan pembekal–MNC dinilai hanya jika sekurang-kurangnya satu <b>kategori bekalan</b> pembekal sama dengan kategori yang diperoleh MNC secara tempatan (soalan B2 MNC). Bagi bahan mentah, jenis bahan juga mesti sepadan (makanan, industri atau perubatan).</p>
-  <table><thead><tr><th>Komponen</th><th>Mata</th><th>Peraturan</th></tr></thead><tbody>
+  <p class="small">Jadual di bawah menunjukkan pemberat lalai. BPENJ boleh melaraskan pemberat di tab <b>Tetapan &amp; log</b>; setiap komponen dikira sebagai pecahan 0–1 dan didarab dengan pemberatnya.${wIsDef() ? '' : ' <b>Pemberat semasa telah diubah suai.</b>'}</p>
+  <table><thead><tr><th>Komponen</th><th>Mata (lalai)</th><th>Peraturan</th></tr></thead><tbody>
    <tr><td>Kategori</td><td>35–40</td><td>35 jika satu kategori sepadan, 40 jika dua atau lebih.</td></tr>
    <tr><td>Sijil</td><td>0–25</td><td>Peratus sijil berkaitan yang disyaratkan MNC (C1) dan dipegang pembekal. Jika tiada sijil berkaitan disyaratkan, 25.</td></tr>
    <tr><td>Lokasi</td><td>3–10</td><td>Johor 10; negeri lain 5; tidak dinyatakan 3.</td></tr>
@@ -375,9 +638,9 @@ function kaedah() {
   <p class="small">${esc(D.sumber)}. Profil ${S.length} syarikat tempatan dan ${M.length} MNC (jawapan beberapa responden MNC yang sama disatukan). Nama, emel dan telefon responden <b>tidak</b> dimasukkan. Kategori bekalan pembekal dipetakan secara manual daripada produk/perkhidmatan yang dilaporkan (A15) dan perlu disahkan oleh syarikat semasa perintis.</p>
   <h3>Had prototaip</h3>
   <ul class="small">
-   <li>Semua maklumat dilaporkan sendiri; tahap pengesahan disimpan dalam pelayar ini sahaja.</li>
+   <li>Semua maklumat dilaporkan sendiri. Tahap pengesahan, status saluran, senarai pantau, pemberat dan log tindakan disimpan dalam pelayar ini sahaja dan tidak dikongsi antara pengguna.</li>
    <li>Keperluan MNC ialah keperluan umum daripada soal selidik, bukan RFQ sebenar. Spesifikasi, kuantiti dan harga belum diambil kira (FR-06, Fasa 2).</li>
-   <li>Tiada log masuk; prototaip ini untuk kegunaan dalaman BPENJ dan pasukan kajian sahaja.</li>
+   <li>Akses dilindungi kata laluan bersama; belum ada log masuk mengikut peranan (NFR-02, Fasa 2).</li>
    <li>8 responden syarikat tempatan tidak merekodkan persetujuan; gunakan penapis "Hanya yang memberi persetujuan" sebelum berkongsi senarai dengan MNC.</li>
   </ul></div>`;
 }

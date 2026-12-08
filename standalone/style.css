@@ -2,9 +2,11 @@
 @source "../src";
 @theme {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --color-ink: #191919; --color-ink-2: #5c6470; --color-page: #f4f6f9; --color-line: #e3e7ed; --color-navy: #0e2a47;
-  --color-l1: #257de0; --color-l2: #f47230; --color-l3: #00b894; --color-l4: #f2a600; --color-l5: #ee7fac; --color-lx: #a3abb6;
+  --color-ink: #191919; --color-ink-2: #5c6470; --color-page: #f4f6f9; --color-line: #e3e7ed; --color-navy: #0b2545;
+  --color-l1: #257de0; --color-biru: #1d6fe0; --color-teal: #0e9384; --color-ink-3: #8a94a6;
+  --shadow-kad: 0 1px 2px rgb(15 27 45 / 0.04), 0 2px 8px -2px rgb(15 27 45 / 0.06); --color-l2: #f47230; --color-l3: #00b894; --color-l4: #f2a600; --color-l5: #ee7fac; --color-lx: #a3abb6;
 }
 html, body { background: var(--color-page); color: var(--color-ink); }
 .tnum { font-variant-numeric: tabular-nums; }
 .maplibregl-ctrl-attrib { font-size: 11px; }
+.latar-wira { background-color: #0b2545; background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0), radial-gradient(1200px 400px at 85% -20%, rgb(29 111 224 / 0.45), transparent 60%), radial-gradient(800px 300px at 0% 120%, rgb(14 147 132 / 0.28), transparent 60%), linear-gradient(135deg, #081a33 0%, #0b2545 55%, #13396b 100%); background-size: 22px 22px, auto, auto, auto; }

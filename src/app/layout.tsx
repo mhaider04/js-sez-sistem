@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import NavUtama from '@/components/NavUtama';
+import { sesiSemasa } from '@/lib/akses';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -8,11 +9,12 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const sesi = await sesiSemasa();
   return (
     <html lang="ms">
       <body className="font-sans antialiased">
-        <NavUtama />
+        <NavUtama peranan={sesi?.p ?? null} pengguna={sesi?.u ?? null} />
         {children}
       </body>
     </html>
