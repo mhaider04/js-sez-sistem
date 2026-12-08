@@ -6,10 +6,22 @@ const root = new URL('../', import.meta.url);
 const t = fs.readFileSync(new URL('templates/padanan.html', root), 'utf8');
 const d = JSON.parse(fs.readFileSync(new URL('data-src/padanan.json', root), 'utf8'));
 
-// Keluarkan pembekal/MNC atas permintaan pasukan kajian (data-src/dikecualikan.json).
-const keluar = new Set(JSON.parse(fs.readFileSync(new URL('data-src/dikecualikan.json', root), 'utf8')).padanan.map((x) => x.id));
-d.pembekal = d.pembekal.filter((x) => !keluar.has(x.id));
-d.mnc = d.mnc.filter((x) => !keluar.has(x.id));
+// Pembetulan atas permintaan pasukan kajian (data-src/pembetulan.json). Medan bermula "_" ialah nota.
+// Jika komponen kesediaan dibetulkan, skor (0-8) dan kelas kesediaan dikira semula.
+const KELAS = (n) => (n >= 6 ? 'Sedia' : n >= 4 ? 'Hampir Sedia' : n >= 2 ? 'Sedang Membangun' : 'Kesediaan Rendah');
+const pembetulan = JSON.parse(fs.readFileSync(new URL('data-src/pembetulan.json', root), 'utf8')).padanan;
+for (const x of [...d.pembekal, ...d.mnc]) {
+  const p = pembetulan[x.id];
+  if (!p) continue;
+  for (const [k, v] of Object.entries(p)) {
+    if (k.startsWith('_')) continue;
+    x[k] = v && typeof v === 'object' && !Array.isArray(v) ? { ...x[k], ...v } : v;
+  }
+  if (p.kesediaan) {
+    x.skorKesediaan = Object.values(x.kesediaan).reduce((a, b) => a + b, 0);
+    x.kelasKesediaan = KELAS(x.skorKesediaan);
+  }
+}
 
 // Semakan keselamatan: tiada emel / nombor telefon dalam data awam.
 const s = JSON.stringify(d);

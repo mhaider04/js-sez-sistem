@@ -315,7 +315,7 @@ export default function Dashboard() {
             <li>Selangor, Kuala Lumpur dan Pahang <b>bukan sebahagian geografi JS-SEZ</b>; dimasukkan sebagai hinterland bekalan dalam negara.</li>
             <li className="flex-wrap"><Tag jenis="ANDAIAN" /> Sempadan zon JS-SEZ pada peta ialah <b>anggaran</b> (tiada GeoJSON rasmi awam). Tujuh kumpulan zon dalam data dipadankan dengan sembilan zon utama JS-SEZ yang dinamakan oleh MIDA.</li>
             <li><Tag jenis="ANDAIAN" /> Daerah bagi rekod Johor diterbitkan daripada zon, bandar dan poskod. {fmt(stat.belum)} rekod Johor tanpa bandar khusus dipaparkan sebagai “zon belum ditentukan” dan tidak dimasukkan ke mana-mana daerah.</li>
-            <li>Skop: {fmt(stat.n)} syarikat Malaysia. Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara, {fmt(meta.dikecualikan['Malaysia (negeri tidak dinyatakan)'])} rekod tanpa negeri dan {fmt(meta.dikecualikan['Pulau Pinang'])} rekod Pulau Pinang (luar lingkaran){meta.dikecualikan['Atas permintaan'] ? `, serta ${fmt(meta.dikecualikan['Atas permintaan'])} syarikat yang dikeluarkan atas permintaan` : ''}. Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
+            <li>Skop: {fmt(stat.n)} syarikat Malaysia. Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara, {fmt(meta.dikecualikan['Malaysia (negeri tidak dinyatakan)'])} rekod tanpa negeri dan {fmt(meta.dikecualikan['Pulau Pinang'])} rekod Pulau Pinang (luar lingkaran). Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
           </ul>
         </Kad>
       </div>

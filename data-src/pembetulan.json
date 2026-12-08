@@ -1,0 +1,15 @@
+{
+  "nota": "Pembetulan data atas permintaan pasukan kajian. Fail xlsx sumber tidak diubah; nilai di sini menggantikan nilai sumber semasa binaan data. Medan sijil dikosongkan apabila maklumat pensijilan didapati tidak tepat.",
+  "syarikat": {
+    "JSM-00218": { "_nama": "BILLION PRIMA SDN. BHD.", "_sebab": "Maklumat pensijilan tidak tepat (8 Dis 2026)", "iso": false }
+  },
+  "padanan": {
+    "PKS-S006": {
+      "_nama": "Billion Prima Sdn Bhd",
+      "_sebab": "Maklumat pensijilan tidak tepat (8 Dis 2026)",
+      "sijil": [],
+      "sijilTeks": null,
+      "kesediaan": { "pensijilan": 0 }
+    }
+  }
+}

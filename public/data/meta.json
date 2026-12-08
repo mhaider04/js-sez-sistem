@@ -5,10 +5,9 @@
   "luarNegara": 125,
   "dikecualikan": {
     "Malaysia (negeri tidak dinyatakan)": 14,
-    "Pulau Pinang": 2,
-    "Atas permintaan": 1
+    "Pulau Pinang": 2
   },
-  "jumlahSkop": 5358,
+  "jumlahSkop": 5359,
   "sektorRasmi": [
     "Pembuatan",
     "Logistik",
