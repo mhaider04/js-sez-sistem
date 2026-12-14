@@ -49,3 +49,9 @@ Semua halaman dan fail data dilindungi oleh `src/proxy.ts`. Pengguna masuk melal
 Kata laluan TIDAK disimpan dalam kod: tetapkan pemboleh ubah persekitaran `KATA_LALUAN` di Vercel
 (Project → Settings → Environment Variables). Tukar nilai itu dan redeploy untuk menukar kata laluan;
 semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=... npm run dev`.
+
+## Profil PKS & MNC (demo)
+- `/profil/`: setiap PKS dan MNC ada profil sendiri yang boleh dikemas kini. PKS menyenaraikan sijil (dengan salinan fail pilihan); MNC menyenaraikan keperluan umum dan membuka tender (produk/barangan, kuantiti, sijil wajib, tarikh tutup).
+- `/tender/`: semua tender MNC, dengan calon PKS yang memenuhi sijil wajib (padanan potensi, bukan kelayakan).
+- Data: Neon Postgres (env `DATABASE_URL`), jadual `demo_profil`, `demo_sijil`, `demo_tender` (dicipta automatik). Fail sijil: Vercel Blob peribadi (env `BLOB_READ_WRITE_TOKEN`), dihidangkan melalui `/api/fail-sijil/<id>`.
+- Ujian tempatan tanpa Neon/Blob: `DB_PGLITE=<folder> STORAN_LOKAL=<folder> KATA_LALUAN=... npm run dev`.
