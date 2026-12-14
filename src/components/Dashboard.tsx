@@ -48,7 +48,7 @@ export default function Dashboard() {
   }, []);
 
   const namaZon = useMemo(() => Object.fromEntries((zonMeta?.zon ?? []).map((z) => [z.key, z.nama])), [zonMeta]);
-  const sektorSemua = useMemo(() => (meta ? [...meta.sektorRasmi, 'Belum dipetakan'] : []), [meta]);
+  const sektorSemua = useMemo(() => (meta && data ? [...meta.sektorRasmi, ...(data.some((d) => d.s === 'Belum dipetakan') ? ['Belum dipetakan'] : [])] : []), [meta, data]);
 
   const stat = useMemo(() => {
     if (!data || !meta) return null;
@@ -63,7 +63,7 @@ export default function Dashboard() {
       .map((s) => ({ s, p: (sekJohor.get(s) ?? 0) / sek.get(s)! }))
       .sort((a, b) => a.p - b.p).slice(0, 3);
     const negeri = [...countBy(data, (d) => d.ng)].sort((a, b) => b[1] - a[1]);
-    return { n, johor: johor.length, hinter, bilSektor, sek, rendah, negeri, l1: data.filter((d) => d.l === 'L1').length, belum: johor.filter((d) => d.l === 'Belum ditentukan').length };
+    return { n, si: data.filter((d) => d.si).length, johor: johor.length, hinter, bilSektor, sek, rendah, negeri, l1: data.filter((d) => d.l === 'L1').length, belum: johor.filter((d) => d.l === 'Belum ditentukan').length };
   }, [data, meta]);
 
   const rekodPilihan = useMemo(() => {
@@ -120,7 +120,7 @@ export default function Dashboard() {
         <Kpi label="Jumlah syarikat dalam skop" nilai={fmt(stat.n)} nota="Calon pembekal di Malaysia (lima lingkaran)" />
         <Kpi label="Syarikat di Johor" nilai={pct(stat.johor, stat.n)} nota={`${fmt(stat.johor)} syarikat · ${fmt(stat.l1)} dalam zon JS-SEZ (L1)`} />
         <Kpi label="Syarikat hinterland" nilai={fmt(stat.hinter)} nota="L3 + L4 + L5 (Melaka, N. Sembilan, Selangor, KL, Pahang)" />
-        <Kpi label="Sektor JS-SEZ diliputi" nilai={`${stat.bilSektor} / ${meta.sektorRasmi.length}`} nota={`${fmt(stat.sek.get('Belum dipetakan') ?? 0)} rekod belum dipetakan ke sektor`} />
+        <Kpi label="Sektor JS-SEZ diliputi" nilai={`${stat.bilSektor} / ${meta.sektorRasmi.length}`} nota={stat.sek.get('Belum dipetakan') ? `${fmt(stat.sek.get('Belum dipetakan')!)} rekod belum dipetakan ke sektor` : `Semua rekod dipetakan; ${fmt(stat.si)} oleh pasukan kajian (inferens)`} />
       </div>
 
       {/* Peta + panel */}
@@ -314,6 +314,7 @@ export default function Dashboard() {
             <li>Liputan sumber tidak sekata: {pct(pembuatan, stat.n)} rekod ialah Pembuatan, dan sebahagian besarnya plastik/pembungkusan kerana MPMA antara sumber terbesar. Pahang hanya diliputi MIDA dan MPMA, jadi bilangannya tidak boleh dibandingkan secara langsung dengan negeri lain.</li>
             <li>Selangor, Kuala Lumpur dan Pahang <b>bukan sebahagian geografi JS-SEZ</b>; dimasukkan sebagai hinterland bekalan dalam negara.</li>
             <li className="flex-wrap"><Tag jenis="ANDAIAN" /> Sempadan zon JS-SEZ pada peta ialah <b>anggaran</b> (tiada GeoJSON rasmi awam). Tujuh kumpulan zon dalam data dipadankan dengan sembilan zon utama JS-SEZ yang dinamakan oleh MIDA.</li>
+            {stat.si > 0 && <li><Tag jenis="INFERENS" /> {fmt(stat.si)} rekod tiada sektor JS-SEZ dalam Master List. Sektornya dipetakan oleh pasukan kajian berdasarkan kumpulan industri (dan nama syarikat bagi beberapa kes yang jelas), bukan daripada sumber asal.</li>}
             <li><Tag jenis="ANDAIAN" /> Daerah bagi rekod Johor diterbitkan daripada zon, bandar dan poskod. {fmt(stat.belum)} rekod Johor tanpa bandar khusus dipaparkan sebagai “zon belum ditentukan” dan tidak dimasukkan ke mana-mana daerah.</li>
             <li>Skop: {fmt(stat.n)} syarikat Malaysia. Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara, {fmt(meta.dikecualikan['Malaysia (negeri tidak dinyatakan)'])} rekod tanpa negeri dan {fmt(meta.dikecualikan['Pulau Pinang'])} rekod Pulau Pinang (luar lingkaran). Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
           </ul>

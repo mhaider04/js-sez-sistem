@@ -1,7 +1,791 @@
 {
   "nota": "Pembetulan data atas permintaan pasukan kajian. Fail xlsx sumber tidak diubah; nilai di sini menggantikan nilai sumber semasa binaan data. Medan sijil dikosongkan apabila maklumat pensijilan didapati tidak tepat.",
   "syarikat": {
-    "JSM-00218": { "_nama": "BILLION PRIMA SDN. BHD.", "_sebab": "Maklumat pensijilan tidak tepat (8 Dis 2026)", "iso": false }
+    "JSM-00218": {
+      "_nama": "BILLION PRIMA SDN. BHD.",
+      "_sebab": "Maklumat pensijilan tidak tepat (8 Dis 2026)",
+      "iso": false
+    },
+    "JSM-00016": {
+      "_nama": "AAM LINK SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00029": {
+      "_nama": "ACZEON PROPERTIES",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00038": {
+      "_nama": "ADVANTAGE MARINE SERVICES (MALAYSIA) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (perkhidmatan marin) (14 Dis 2026, INFERENS)",
+      "s": "Logistik",
+      "si": true
+    },
+    "JSM-00067": {
+      "_nama": "ALBATROSS SYNERGY SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-00109": {
+      "_nama": "ANGENET SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-00164": {
+      "_nama": "AZ PERMAS TYRE & RIM SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Jentera & Peralatan' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-00350": {
+      "_nama": "CLASS OPTICAL SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00376": {
+      "_nama": "COUNTRY GARDEN",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00377": {
+      "_nama": "COUNTRY GARDEN PACIFICVIEW SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00411": {
+      "_nama": "DAYA ECO TECHNO SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-00413": {
+      "_nama": "DC ARCHITECTS",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00436": {
+      "_nama": "DEWA MASTER RESOURCES",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00516": {
+      "_nama": "EMPAYAR AILYQAIRY SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00615": {
+      "_nama": "FOREST CITY",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00634": {
+      "_nama": "FULLMARK MANUFACTURING SDN BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-00647": {
+      "_nama": "GAIA CARBON SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-00670": {
+      "_nama": "GIANT LEAP CONSTRUCTION SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00760": {
+      "_nama": "HABRISALAM ARCHITECT",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00853": {
+      "_nama": "HYBRID PEST FREE SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00861": {
+      "_nama": "I UNIQUE OPTICAL SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00863": {
+      "_nama": "IBRAHIM & SONS ENGINEERING SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00890": {
+      "_nama": "INFINITY8 RESERVE",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00916": {
+      "_nama": "IOI PROPERTIES GROUP BERHAD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00924": {
+      "_nama": "ISEP (JS) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00926": {
+      "_nama": "ISKANDAR WATERFRONT",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00956": {
+      "_nama": "JEIWA GLOBAL RESOURCES",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-00967": {
+      "_nama": "JIN SHUN LEE SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01018": {
+      "_nama": "KAZAKON SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Elektrik & Elektronik' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01108": {
+      "_nama": "LAU PROJECT SERVICES SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01155": {
+      "_nama": "LINBAQ HOLDING SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01214": {
+      "_nama": "MALEE MINERAL WATER SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-01216": {
+      "_nama": "MALIK TASS ARCHITECTS SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01301": {
+      "_nama": "MHA AUTOMATION ENGINEERING SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Elektrik & Elektronik' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01304": {
+      "_nama": "MICCI",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01402": {
+      "_nama": "MYTECH & ASSEMBLY SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01403": {
+      "_nama": "NACHIABI (M) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01416": {
+      "_nama": "NB PROJECT ENGINEERING",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01454": {
+      "_nama": "NM AIRCOND SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01487": {
+      "_nama": "OLIVE TREE PROPERTY CONSULTANTS SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01543": {
+      "_nama": "PAXTON ENGINEERING SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01552": {
+      "_nama": "PENGERANG LNG (TWO) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (terminal LNG) (14 Dis 2026, INFERENS)",
+      "s": "Tenaga",
+      "si": true
+    },
+    "JSM-01604": {
+      "_nama": "POKKA (MALAYSIA) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-01610": {
+      "_nama": "PORT MARINE SAFETY SERVICES SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (perkhidmatan keselamatan pelabuhan dan marin) (14 Dis 2026, INFERENS)",
+      "s": "Logistik",
+      "si": true
+    },
+    "JSM-01615": {
+      "_nama": "POWER ROOT (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-01643": {
+      "_nama": "PROPNEX REALTY SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01672": {
+      "_nama": "R&F DEVELOPMENT SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01781": {
+      "_nama": "SELATAN JAYA ELEVATOR SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01785": {
+      "_nama": "SENAI AIRPORT CITY",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01814": {
+      "_nama": "SHIMANO COMPONENTS (M) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01827": {
+      "_nama": "SILVADOR SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01911": {
+      "_nama": "SRIMULTEC ENGINEERING SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Jentera & Peralatan' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01956": {
+      "_nama": "SUNWAY ISKANDAR SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01958": {
+      "_nama": "SUNWAY SOUTHERN MANAGEMENT SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-01966": {
+      "_nama": "SWAN MALAYSIA SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-01994": {
+      "_nama": "T & M GOLDSMITH & JEWELLER SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-02119": {
+      "_nama": "TRUE TAPE TECHNOLOGY SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-02122": {
+      "_nama": "TSH BEVERAGE INDUSTRIES SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-02142": {
+      "_nama": "UEM SUNRISE BERHAD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-02181": {
+      "_nama": "UTMOST ENGINEERING SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-02239": {
+      "_nama": "WATER REVELATION SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-02315": {
+      "_nama": "YOKE FOOD INDUSTRIES SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-02321": {
+      "_nama": "YOUBABY MILLION SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-02431": {
+      "_nama": "DURABLE MIX INDUSTRIES SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-02592": {
+      "_nama": "LATEX LEISURE SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-02703": {
+      "_nama": "PARKLAND GROUP",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-02726": {
+      "_nama": "PRYM CONSUMER MALAYSIA SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-02756": {
+      "_nama": "SECURE LOAD SYSTEMS (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03029": {
+      "_nama": "GOLDEN GLOBE CIGARETTE MFG SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (pembuatan rokok, bukan makanan) (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03033": {
+      "_nama": "GOODSCOUR PADS (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03099": {
+      "_nama": "KIAN JOO CANPAK SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (pembuatan tin dan pembungkusan logam) (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03216": {
+      "_nama": "PCA SIGN RESOURCES SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03224": {
+      "_nama": "PHILIP MORRIS (M) SDN BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (pembuatan rokok, bukan makanan) (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03227": {
+      "_nama": "POLYMER COMPOSITE ASIA SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03242": {
+      "_nama": "QUINFORM SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03303": {
+      "_nama": "STAR PLASTICS INDUSTRIAL CO. SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03414": {
+      "_nama": "AG TIMURAN SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03442": {
+      "_nama": "ALTRATEC SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-03456": {
+      "_nama": "ANFORT CORPORATION SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03490": {
+      "_nama": "ASAGRO SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-03545": {
+      "_nama": "BATTLEFRONT MINIATURES MALAYSIA SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03616": {
+      "_nama": "CALMS TECHNOLOGIES SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03624": {
+      "_nama": "CAREFEEL COTTON INDUSTRIES (M) S/B.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03626": {
+      "_nama": "CARLSBERG BREWERY (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-03667": {
+      "_nama": "CNMY INTERNATIONAL (MALAYSIA) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-03732": {
+      "_nama": "DCH CONTRACT MANUFACTURING SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-03753": {
+      "_nama": "DIALOG PROPERTIES (NZ) LTD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-03809": {
+      "_nama": "ELITE STATIONERY (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03834": {
+      "_nama": "ERP HYCHEM SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-03972": {
+      "_nama": "GRAND TEN HOLDINGS SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04009": {
+      "_nama": "HANS ADVISORY & TRUST CO. LTD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (firma nasihat dan amanah) (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Kewangan",
+      "si": true
+    },
+    "JSM-04018": {
+      "_nama": "HEINEKEN MALAYSIA BERHAD (OLD NAME - GUINNESS",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-04122": {
+      "_nama": "JINSERN MARKETING SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04146": {
+      "_nama": "KATA PAINT BRUSHES SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04388": {
+      "_nama": "NAPEX CORPORATION SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-04450": {
+      "_nama": "ORCA ASIA PACIFIC SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04502": {
+      "_nama": "PETZL MANUFACTURING MALAYSIA SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04536": {
+      "_nama": "POREX TECHNOLOGIES SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04560": {
+      "_nama": "PROGUARD SAFETY MANUFACTURING SDN. BHD. (FORM",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04583": {
+      "_nama": "QUANTIGE INDUSTRY SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04584": {
+      "_nama": "R O WATER SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-04617": {
+      "_nama": "RUBY TWO SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04696": {
+      "_nama": "SINORITA SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04744": {
+      "_nama": "SRI CINMAL SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04824": {
+      "_nama": "TAISHO PHARMACEUTICAL (M) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (farmaseutikal) (14 Dis 2026, INFERENS)",
+      "s": "Kesihatan",
+      "si": true
+    },
+    "JSM-04827": {
+      "_nama": "TAMAN BUAYA LANGKAWI SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut nama syarikat (taman tarikan pelancong) (14 Dis 2026, INFERENS)",
+      "s": "Pelancongan",
+      "si": true
+    },
+    "JSM-04857": {
+      "_nama": "TEX CYCLE SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-04969": {
+      "_nama": "VACUUM TECH MANUFACTURING (MALAYSIA) SDN.BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05013": {
+      "_nama": "WINEPAK CORPORATION (M) SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    },
+    "JSM-05024": {
+      "_nama": "WRITEBEST MANUFACTURING S.B.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05056": {
+      "_nama": "ZEITO PLASTIC COMPONENTS SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05061": {
+      "_nama": "ZILIN PROPERTIES SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05068": {
+      "_nama": "A E STAMP SDN.BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05088": {
+      "_nama": "BMCC",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Perdagangan & Pengedaran' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05092": {
+      "_nama": "CCCC DREDGING (GROUP) CO., LTD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05096": {
+      "_nama": "CHINA STATE CONSTRUCTION ENGINEERING",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05100": {
+      "_nama": "COMYNS (M) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05107": {
+      "_nama": "DICKSON JEWELLERY AND GOLDSMITH S/B",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05126": {
+      "_nama": "GENTING PROPERTY SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05131": {
+      "_nama": "GUOCOLAND (MALAYSIA) BERHAD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05150": {
+      "_nama": "KAJIMA",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05162": {
+      "_nama": "MIDTOWN SANCTUARY SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05193": {
+      "_nama": "RGE SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Belum dipetakan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05204": {
+      "_nama": "SELBERAN JEWELLERY SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05209": {
+      "_nama": "SIN TER MAY SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05220": {
+      "_nama": "TAKENAKA (MALAYSIA) SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05226": {
+      "_nama": "TECH REAL ESTATE SDN BHD",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Hartanah' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05232": {
+      "_nama": "TOMEI GOLD & JEWELLERY MFG. S/B",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05234": {
+      "_nama": "TURNER & TOWNSEND",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembinaan & Kejuruteraan' (14 Dis 2026, INFERENS)",
+      "s": "Perkhidmatan Perniagaan",
+      "si": true
+    },
+    "JSM-05243": {
+      "_nama": "YI XING GOLDSMITH SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Pembuatan Am / Lain-lain' (14 Dis 2026, INFERENS)",
+      "s": "Pembuatan",
+      "si": true
+    },
+    "JSM-05388": {
+      "_nama": "MDD BEVERAGE SDN. BHD.",
+      "_sebab_sektor": "Sektor kosong dalam Master List; dipetakan ikut kumpulan industri 'Makanan & Minuman' (14 Dis 2026, INFERENS)",
+      "s": "Jaminan Makanan",
+      "si": true
+    }
   },
   "padanan": {
     "PKS-S006": {
@@ -9,7 +793,9 @@
       "_sebab": "Maklumat pensijilan tidak tepat (8 Dis 2026)",
       "sijil": [],
       "sijilTeks": null,
-      "kesediaan": { "pensijilan": 0 }
+      "kesediaan": {
+        "pensijilan": 0
+      }
     }
   }
 }

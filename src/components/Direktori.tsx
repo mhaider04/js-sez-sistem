@@ -78,7 +78,7 @@ export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; s
                 <tr key={r.id} className="border-t border-line align-top hover:bg-kabus">
                   <td className="px-3 py-1.5 font-medium">{r.n}<div className="text-[11px] font-normal text-ink-2">{r.src.join(' · ')}</div></td>
                   <td className="px-2 py-1.5 text-ink-2">{r.b ?? r.ng}{r.d && r.b !== r.d ? <div className="text-[11px]">Daerah {r.d}</div> : null}</td>
-                  <td className="px-2 py-1.5">{r.s}<div className="text-[11px] text-ink-2">{r.k}</div></td>
+                  <td className="px-2 py-1.5">{r.s}{r.si && <span title="Sektor dipetakan oleh pasukan kajian berdasarkan kumpulan industri, bukan daripada sumber" className="ml-1 text-[11px] text-[#8a5300]">(inferens)</span>}<div className="text-[11px] text-ink-2">{r.k}</div></td>
                   <td className="px-2 py-1.5 text-center whitespace-nowrap">
                     <span title={r.iso ? 'ISO 9001: Ya' : 'ISO 9001: data tidak tersedia'} className={r.iso ? 'text-selat' : 'text-[#c9cfd6]'}>{r.iso ? '●' : '○'}</span>{' '}
                     <span title={r.eks ? 'Sedia eksport: Ya' : 'Sedia eksport: data tidak tersedia'} className={r.eks ? 'text-selat' : 'text-[#c9cfd6]'}>{r.eks ? '●' : '○'}</span>

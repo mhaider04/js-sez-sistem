@@ -5,6 +5,7 @@ export type Syarikat = {
   b: string | null;   // bandar (seperti dalam sumber)
   d: string | null;   // daerah Johor (terbitan)
   z: string | null;   // kunci zon JS-SEZ (L1)
+  si?: boolean;       // sektor dipetakan oleh pasukan kajian (inferens), bukan daripada sumber
   l: string;          // lingkaran
   s: string;          // sektor JS-SEZ
   k: string;          // kumpulan industri
