@@ -50,8 +50,9 @@ Kata laluan TIDAK disimpan dalam kod: tetapkan pemboleh ubah persekitaran `KATA_
 (Project → Settings → Environment Variables). Tukar nilai itu dan redeploy untuk menukar kata laluan;
 semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=... npm run dev`.
 
-## Profil PKS & MNC (demo)
-- `/profil/`: setiap PKS dan MNC ada profil sendiri yang boleh dikemas kini. PKS menyenaraikan sijil (dengan salinan fail pilihan); MNC menyenaraikan keperluan umum dan membuka tender (produk/barangan, kuantiti, sijil wajib, tarikh tutup).
-- `/tender/`: semua tender MNC, dengan calon PKS yang memenuhi sijil wajib (padanan potensi, bukan kelayakan).
-- Data: Neon Postgres (env `DATABASE_URL`), jadual `demo_profil`, `demo_sijil`, `demo_tender` (dicipta automatik). Fail sijil: Vercel Blob peribadi (env `BLOB_READ_WRITE_TOKEN`), dihidangkan melalui `/api/fail-sijil/<id>`.
+## Padanan PKS–MNC (tab)
+- `/padanan/profil/`: profil PKS dan MNC. 45 PKS dan 20 MNC dimasukkan sekali daripada `data-src/padanan.json` (selepas `pembetulan.json`) melalui `src/lib/benih.ts`; sijil PKS daripada soal selidik ditanda "Dilapor dalam soal selidik". Pentadbir boleh menambah syarikat baharu. PKS mengurus sijil (salinan fail pilihan); MNC mengurus keperluan.
+- `/padanan/tender/`: simulasi perolehan. MNC membuka tender; paparan "Lihat sebagai PKS" menunjukkan sama ada sijil PKS memenuhi syarat. Calon PKS = padanan potensi, bukan kelayakan.
+- `/padanan/analisis/`: aplikasi analisis padanan sedia ada (`templates/padanan.html`).
+- Data: Neon Postgres (env `DATABASE_URL`), jadual `demo_profil`, `demo_sijil`, `demo_tender`, `demo_meta` (dicipta automatik). Fail sijil: Vercel Blob peribadi (env `BLOB_READ_WRITE_TOKEN`), dihidangkan melalui `/api/fail-sijil/<id>`.
 - Ujian tempatan tanpa Neon/Blob: `DB_PGLITE=<folder> STORAN_LOKAL=<folder> KATA_LALUAN=... npm run dev`.

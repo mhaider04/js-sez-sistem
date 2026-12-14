@@ -66,4 +66,14 @@ const SKEMA = [
     dikemaskini TIMESTAMPTZ NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS demo_tender_profil ON demo_tender (profil_id)`,
+  // Medan tambahan: profil benih daripada data soal selidik padanan.
+  `ALTER TABLE demo_profil ADD COLUMN IF NOT EXISTS kod TEXT`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS demo_profil_kod ON demo_profil (kod)`,
+  `ALTER TABLE demo_profil ADD COLUMN IF NOT EXISTS sumber TEXT NOT NULL DEFAULT 'Didaftar pentadbir'`,
+  `ALTER TABLE demo_profil ADD COLUMN IF NOT EXISTS kategori TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE demo_profil ADD COLUMN IF NOT EXISTS saiz TEXT`,
+  `ALTER TABLE demo_profil ALTER COLUMN eksport DROP NOT NULL`,
+  `ALTER TABLE demo_profil ALTER COLUMN eksport DROP DEFAULT`,
+  `CREATE TABLE IF NOT EXISTS demo_meta (kunci TEXT PRIMARY KEY, nilai TEXT, masa TIMESTAMPTZ NOT NULL DEFAULT now())`,
+  `ALTER TABLE demo_sijil ADD COLUMN IF NOT EXISTS sumber TEXT NOT NULL DEFAULT 'Dimasukkan syarikat'`,
 ];

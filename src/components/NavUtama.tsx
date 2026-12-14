@@ -6,8 +6,6 @@ import { usePathname } from 'next/navigation';
 const PAUTAN = [
   { href: '/', label: 'Dashboard Pemain Industri', pendek: 'Dashboard' },
   { href: '/padanan/', label: 'Padanan PKS–MNC', pendek: 'Padanan' },
-  { href: '/profil/', label: 'Profil PKS & MNC', pendek: 'Profil' },
-  { href: '/tender/', label: 'Tender MNC', pendek: 'Tender' },
 ];
 
 export default function NavUtama() {

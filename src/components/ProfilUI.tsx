@@ -66,3 +66,20 @@ export function PilihSijil({ nama, terpilih, label }: { nama: string; terpilih: 
 export function Kosong({ children }: { children: React.ReactNode }) {
   return <p className="rounded-lg border border-dashed border-line bg-[#fafbfc] px-4 py-6 text-center text-[13px] text-ink-2">{children}</p>;
 }
+
+export function PilihSenarai({ nama, pilihan, terpilih, label }: { nama: string; pilihan: string[]; terpilih: string[]; label: string }) {
+  const semua = [...pilihan, ...terpilih.filter((t) => !pilihan.includes(t))];
+  return (
+    <fieldset>
+      <legend className="mb-1.5 text-[13px] font-medium text-ink">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {semua.map((s) => (
+          <label key={s} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] has-[:checked]:border-[#257de0] has-[:checked]:bg-[#eaf3fd]">
+            <input type="checkbox" name={nama} value={s} defaultChecked={terpilih.includes(s)} className="accent-[#257de0]" />
+            {s}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}

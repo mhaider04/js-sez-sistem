@@ -1,26 +1,34 @@
 import 'server-only';
-import { q } from './db';
+import { q as dbq } from './db';
+import { KATEGORI, SIJIL_PADANAN, pastikanBenih } from './benih';
+
+export { KATEGORI };
+// Setiap bacaan memastikan profil benih (data soal selidik) sudah dimasukkan.
+async function q<T>(text: string, params: unknown[] = []) {
+  await pastikanBenih();
+  return dbq<T>(text, params);
+}
 
 export const SEKTOR = [
   'Pembuatan', 'Logistik', 'Tenaga', 'Ekonomi Digital', 'Ekonomi Hijau', 'Jaminan Makanan',
-  'Pelancongan', 'Kesihatan', 'Pendidikan', 'Perkhidmatan Perniagaan', 'Perkhidmatan Kewangan',
+  'Pelancongan', 'Kesihatan', 'Pendidikan', 'Perkhidmatan Perniagaan', 'Perkhidmatan Kewangan', 'Lain-lain',
 ];
-export const NEGERI = ['Johor', 'Melaka', 'Negeri Sembilan', 'Selangor', 'Kuala Lumpur', 'Pahang', 'Lain-lain'];
-export const JENIS_SIJIL = [
-  'ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 13485', 'IATF 16949', 'AS9100', 'ISO 22000',
-  'HACCP', 'GMP', 'Halal JAKIM', 'MeSTI', 'SIRIM', 'CIDB',
-];
+export const SAIZ = ['Mikro', 'Kecil', 'Sederhana', 'Besar'];
+export const NEGERI = ['Johor', 'Melaka', 'Negeri Sembilan', 'Selangor', 'Kuala Lumpur', 'Pahang', 'Pulau Pinang', 'Lain-lain'];
+// Label sama seperti data soal selidik padanan supaya sijil PKS dan keperluan MNC boleh dibandingkan.
+export const JENIS_SIJIL = [...SIJIL_PADANAN, 'AS9100', 'ISO 22000', 'GMP', 'SIRIM', 'CIDB'];
 
 export type Profil = {
   id: number; jenis: 'pks' | 'mnc'; nama: string;
   sektor: string | null; negeri: string | null; lokasi: string | null;
   perihal: string | null; produk: string | null; kapasiti: string | null;
-  eksport: boolean; keperluan_sijil: string[]; keperluan_lain: string | null;
+  eksport: boolean | null; keperluan_sijil: string[]; keperluan_lain: string | null;
+  kod: string | null; sumber: string; kategori: string[]; saiz: string | null;
   dikemaskini: string;
 };
 export type Sijil = {
   id: number; profil_id: number; jenis: string; no_sijil: string | null; badan: string | null;
-  tarikh_luput: string | null; fail_path: string | null; fail_nama: string | null;
+  tarikh_luput: string | null; fail_path: string | null; fail_nama: string | null; sumber: string;
 };
 export type Tender = {
   id: number; profil_id: number; tajuk: string; penerangan: string | null; kuantiti: string | null;
@@ -28,8 +36,8 @@ export type Tender = {
   dicipta: string; mnc?: string;
 };
 
-const PROFIL = `id, jenis, nama, sektor, negeri, lokasi, perihal, produk, kapasiti, eksport, keperluan_sijil, keperluan_lain, dikemaskini::text`;
-const SIJIL = `id, profil_id, jenis, no_sijil, badan, tarikh_luput::text, fail_path, fail_nama`;
+const PROFIL = `id, jenis, nama, sektor, negeri, lokasi, perihal, produk, kapasiti, eksport, keperluan_sijil, keperluan_lain, kod, sumber, kategori, saiz, dikemaskini::text`;
+const SIJIL = `id, profil_id, jenis, no_sijil, badan, tarikh_luput::text, fail_path, fail_nama, sumber`;
 const TENDER = `t.id, t.profil_id, t.tajuk, t.penerangan, t.kuantiti, t.lokasi, t.sijil_wajib, t.tarikh_tutup::text, t.status, t.dicipta::text`;
 
 export const senaraiProfil = () => q<Profil>(`SELECT ${PROFIL} FROM demo_profil ORDER BY lower(nama)`);

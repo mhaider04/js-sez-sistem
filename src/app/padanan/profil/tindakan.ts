@@ -19,36 +19,40 @@ const senarai = (f: FormData, k: string) =>
 const sijilLain = (f: FormData) =>
   String(f.get('sijil_lain') ?? '').split(',').map((s) => s.trim().slice(0, 60)).filter(Boolean);
 
+const PROFIL = '/padanan/profil';
+const TENDER = '/padanan/tender';
+
 function segar(id?: number) {
-  revalidatePath('/profil/');
-  revalidatePath('/tender/');
-  if (id) revalidatePath(`/profil/${id}/`);
+  revalidatePath(`${PROFIL}/`);
+  revalidatePath(`${TENDER}/`);
+  if (id) revalidatePath(`${PROFIL}/${id}/`);
 }
 
 export async function daftarProfil(f: FormData) {
   const jenis = f.get('jenis') === 'mnc' ? 'mnc' : 'pks';
   const nama = teks(f, 'nama', 160);
-  if (!nama) redirect('/profil/?ralat=nama');
+  if (!nama) redirect(`${PROFIL}/?ralat=nama#tambah`);
   const [r] = await q<{ id: number }>('INSERT INTO demo_profil (jenis, nama) VALUES ($1, $2) RETURNING id', [jenis, nama]);
   segar();
-  redirect(`/profil/${r.id}/?baru=1`);
+  redirect(`${PROFIL}/${r.id}/?baru=1`);
 }
 
 export async function kemasProfil(id: number, f: FormData) {
   const nama = teks(f, 'nama', 160);
-  if (!nama) redirect(`/profil/${id}/?ralat=nama`);
+  if (!nama) redirect(`${PROFIL}/${id}/?ralat=nama`);
+  const eksport = f.get('eksport') === 'ya' ? true : f.get('eksport') === 'tidak' ? false : null;
   await q(
     `UPDATE demo_profil SET nama = $2, sektor = $3, negeri = $4, lokasi = $5, perihal = $6, produk = $7,
-       kapasiti = $8, eksport = $9, keperluan_sijil = $10, keperluan_lain = $11, dikemaskini = now()
+       kapasiti = $8, eksport = $9, keperluan_sijil = $10, keperluan_lain = $11, kategori = $12, saiz = $13, dikemaskini = now()
      WHERE id = $1`,
     [
       id, nama, teks(f, 'sektor', 80), teks(f, 'negeri', 80), teks(f, 'lokasi', 160), teks(f, 'perihal'),
-      teks(f, 'produk'), teks(f, 'kapasiti', 500), f.get('eksport') === 'ya',
-      [...senarai(f, 'keperluan_sijil'), ...sijilLain(f)], teks(f, 'keperluan_lain'),
+      teks(f, 'produk'), teks(f, 'kapasiti', 500), eksport,
+      [...senarai(f, 'keperluan_sijil'), ...sijilLain(f)], teks(f, 'keperluan_lain'), senarai(f, 'kategori'), teks(f, 'saiz', 40),
     ],
   );
   segar(id);
-  redirect(`/profil/${id}/?simpan=1`);
+  redirect(`${PROFIL}/${id}/?simpan=1`);
 }
 
 export async function padamProfil(id: number) {
@@ -56,20 +60,20 @@ export async function padamProfil(id: number) {
   for (const x of fail) await buangFail(x.fail_path).catch(() => {});
   await q('DELETE FROM demo_profil WHERE id = $1', [id]);
   segar();
-  redirect('/profil/');
+  redirect(`${PROFIL}/`);
 }
 
 export async function tambahSijil(id: number, f: FormData) {
   const jenis = String(f.get('jenis') ?? '') === 'Lain-lain' ? teks(f, 'jenis_lain', 80) : teks(f, 'jenis', 80);
-  if (!jenis) redirect(`/profil/${id}/?ralat=sijil#sijil`);
+  if (!jenis) redirect(`${PROFIL}/${id}/?ralat=sijil#sijil`);
   let fail: { path: string; nama: string } | null = null;
   const dok = f.get('fail');
   if (dok instanceof File && dok.size > 0) {
-    if (dok.size > 4 * 1024 * 1024) redirect(`/profil/${id}/?ralat=saiz#sijil`);
+    if (dok.size > 4 * 1024 * 1024) redirect(`${PROFIL}/${id}/?ralat=saiz#sijil`);
     try {
       fail = await simpanFail(`sijil-demo/${id}/${Date.now()}`, dok);
     } catch {
-      redirect(`/profil/${id}/?ralat=format#sijil`);
+      redirect(`${PROFIL}/${id}/?ralat=format#sijil`);
     }
   }
   await q(
@@ -78,51 +82,62 @@ export async function tambahSijil(id: number, f: FormData) {
   );
   await q('UPDATE demo_profil SET dikemaskini = now() WHERE id = $1', [id]);
   segar(id);
-  redirect(`/profil/${id}/#sijil`);
+  redirect(`${PROFIL}/${id}/#sijil`);
 }
 
 export async function buangSijil(id: number, sijilId: number) {
   const [x] = await q<{ fail_path: string | null }>('DELETE FROM demo_sijil WHERE id = $1 AND profil_id = $2 RETURNING fail_path', [sijilId, id]);
   if (x?.fail_path) await buangFail(x.fail_path).catch(() => {});
   segar(id);
-  redirect(`/profil/${id}/#sijil`);
+  redirect(`${PROFIL}/${id}/#sijil`);
 }
 
-export async function simpanTender(id: number, tenderId: number | null, f: FormData) {
+export async function simpanTender(tenderId: number | null, f: FormData) {
+  let id = Number(f.get('mnc'));
+  if (tenderId) {
+    const [t] = await q<{ profil_id: number }>('SELECT profil_id FROM demo_tender WHERE id = $1', [tenderId]);
+    if (!t) redirect(`${TENDER}/`);
+    id = t.profil_id;
+  }
+  const [mnc] = Number.isInteger(id) ? await q<{ id: number }>(`SELECT id FROM demo_profil WHERE id = $1 AND jenis = 'mnc'`, [id]) : [];
+  if (!mnc) redirect(`${TENDER}/?ralat=mnc#buka`);
   const tajuk = teks(f, 'tajuk', 200);
-  if (!tajuk) redirect(`/profil/${id}/?ralat=tajuk#tender`);
+  if (!tajuk) redirect(tenderId ? `${TENDER}/${tenderId}/?ralat=tajuk` : `${TENDER}/?ralat=tajuk&mnc=${id}#buka`);
   const nilai = [
     tajuk, teks(f, 'penerangan'), teks(f, 'kuantiti', 200), teks(f, 'lokasi', 200),
     [...senarai(f, 'sijil_wajib'), ...sijilLain(f)], tarikh(f, 'tarikh_tutup'),
     f.get('status') === 'Ditutup' ? 'Ditutup' : 'Dibuka',
   ];
+  let tid = tenderId;
   if (tenderId) {
     await q(
-      `UPDATE demo_tender SET tajuk=$3, penerangan=$4, kuantiti=$5, lokasi=$6, sijil_wajib=$7, tarikh_tutup=$8, status=$9, dikemaskini=now()
-       WHERE id = $1 AND profil_id = $2`,
-      [tenderId, id, ...nilai],
+      `UPDATE demo_tender SET tajuk=$2, penerangan=$3, kuantiti=$4, lokasi=$5, sijil_wajib=$6, tarikh_tutup=$7, status=$8, dikemaskini=now() WHERE id = $1`,
+      [tenderId, ...nilai],
     );
   } else {
-    await q(
-      'INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+    const [r] = await q<{ id: number }>(
+      'INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
       [id, ...nilai],
     );
+    tid = r.id;
   }
-  await q('UPDATE demo_profil SET dikemaskini = now() WHERE id = $1', [id]);
   segar(id);
-  if (tenderId) revalidatePath(`/tender/${tenderId}/`);
-  redirect(`/profil/${id}/#tender`);
+  revalidatePath(`${TENDER}/${tid}/`);
+  redirect(`${TENDER}/${tid}/?simpan=1`);
 }
 
-export async function togolTender(id: number, tenderId: number) {
-  await q(`UPDATE demo_tender SET status = CASE WHEN status = 'Dibuka' THEN 'Ditutup' ELSE 'Dibuka' END, dikemaskini = now() WHERE id = $1 AND profil_id = $2`, [tenderId, id]);
-  segar(id);
-  revalidatePath(`/tender/${tenderId}/`);
-  redirect(`/profil/${id}/#tender`);
+export async function togolTender(tenderId: number) {
+  const [t] = await q<{ profil_id: number }>(
+    `UPDATE demo_tender SET status = CASE WHEN status = 'Dibuka' THEN 'Ditutup' ELSE 'Dibuka' END, dikemaskini = now() WHERE id = $1 RETURNING profil_id`,
+    [tenderId],
+  );
+  segar(t?.profil_id);
+  revalidatePath(`${TENDER}/${tenderId}/`);
+  redirect(`${TENDER}/${tenderId}/`);
 }
 
-export async function padamTender(id: number, tenderId: number) {
-  await q('DELETE FROM demo_tender WHERE id = $1 AND profil_id = $2', [tenderId, id]);
-  segar(id);
-  redirect(`/profil/${id}/#tender`);
+export async function padamTender(tenderId: number) {
+  const [t] = await q<{ profil_id: number }>('DELETE FROM demo_tender WHERE id = $1 RETURNING profil_id', [tenderId]);
+  segar(t?.profil_id);
+  redirect(`${TENDER}/`);
 }
