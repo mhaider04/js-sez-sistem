@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 
 const TAB = [
   { href: '/padanan/profil/', label: 'Profil syarikat', nota: 'PKS & MNC' },
-  { href: '/padanan/tender/', label: 'Perolehan MNC', nota: 'simulasi tender' },
+  { href: '/padanan/tender/', label: 'Paparan MNC', nota: 'buka tender' },
+  { href: '/padanan/pks/', label: 'Paparan PKS', nota: 'lihat peluang' },
   { href: '/padanan/analisis/', label: 'Analisis padanan', nota: 'data soal selidik' },
 ];
 

@@ -53,6 +53,7 @@ semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=..
 ## Padanan PKS–MNC (tab)
 - `/padanan/profil/`: profil PKS dan MNC. 45 PKS dan 20 MNC dimasukkan sekali daripada `data-src/padanan.json` (selepas `pembetulan.json`) melalui `src/lib/benih.ts`; sijil PKS daripada soal selidik ditanda "Dilapor dalam soal selidik". Pentadbir boleh menambah syarikat baharu. PKS mengurus sijil (salinan fail pilihan); MNC mengurus keperluan.
 - `/padanan/tender/`: simulasi perolehan. MNC membuka tender; paparan "Lihat sebagai PKS" menunjukkan sama ada sijil PKS memenuhi syarat. Calon PKS = padanan potensi, bukan kelayakan.
+- `/padanan/pks/`: simulasi sisi PKS. Pilih PKS, lihat tender dibuka dan keperluan umum MNC dengan semakan sijil (✓/✗), dan nyatakan atau tarik balik minat (jadual `demo_minat`). MNC melihat PKS yang berminat pada halaman tender.
 - `/padanan/analisis/`: aplikasi analisis padanan sedia ada (`templates/padanan.html`).
 - Data: Neon Postgres (env `DATABASE_URL`), jadual `demo_profil`, `demo_sijil`, `demo_tender`, `demo_meta` (dicipta automatik). Fail sijil: Vercel Blob peribadi (env `BLOB_READ_WRITE_TOKEN`), dihidangkan melalui `/api/fail-sijil/<id>`.
 - Ujian tempatan tanpa Neon/Blob: `DB_PGLITE=<folder> STORAN_LOKAL=<folder> KATA_LALUAN=... npm run dev`.

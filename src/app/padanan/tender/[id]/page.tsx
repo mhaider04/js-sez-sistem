@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { satuTender, semakSijil, semuaSijil, senaraiProfil, statusTender, tarikhBM } from '@/lib/profil';
+import { minatTender, satuTender, semakSijil, semuaSijil, senaraiProfil, statusTender, tarikhBM } from '@/lib/profil';
 import { Kad, Kosong, Pil, butangBahaya, butangKedua } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
 import { padamTender, togolTender } from '../../profil/tindakan';
@@ -22,7 +22,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
   const t = await satuTender(id);
   if (!t) notFound();
   const { simpan, ralat } = await searchParams;
-  const [profil, sijil] = await Promise.all([senaraiProfil(), semuaSijil()]);
+  const [profil, sijil, minat] = await Promise.all([senaraiProfil(), semuaSijil(), minatTender(id)]);
   const st = statusTender(t);
 
   const calon = profil
@@ -108,6 +108,32 @@ export default async function HalamanTender({ params, searchParams }: Param) {
             </details>
           </Kad>
         </div>
+        <div className="grid min-w-0 gap-5">
+        <Kad tajuk={`PKS yang menyatakan minat (${minat.length})`}>
+          {minat.length === 0 ? (
+            <Kosong>Belum ada PKS yang menyatakan minat. PKS menyatakan minat melalui tab Paparan PKS.</Kosong>
+          ) : (
+            <ul className="grid gap-2">
+              {minat.map((m) => {
+                const c = calon.find((x) => x.p.id === m.pks_id);
+                return (
+                  <li key={m.id} className="rounded-lg border border-line px-4 py-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link href={`/padanan/profil/${m.pks_id}/`} className="min-w-0 text-[14px] font-semibold break-words hover:text-[#257de0]">{m.pks}</Link>
+                      {c && t.sijil_wajib.length > 0 && (
+                        <Pil nada={c.s.lengkap ? 'ok' : c.s.dipenuhi.length ? 'amaran' : 'bahaya'}>
+                          {c.s.lengkap ? 'Sijil wajib dipenuhi' : `Kurang: ${c.s.kurang.join(', ')}`}
+                        </Pil>
+                      )}
+                      <span className="text-[12px] text-ink-2 sm:ml-auto">{tarikhBM(m.dicipta)}</span>
+                    </div>
+                    {m.nota && <p className="mt-1.5 text-[13px] break-words text-ink">“{m.nota}”</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Kad>
         <Kad tajuk={`Calon PKS (${lengkap.length})`}>
           <p className="mb-3 text-[12.5px] text-ink-2">
             Padanan potensi berdasarkan sijil yang disenaraikan dalam profil PKS dan masih sah. Ini bukan pengesahan kelayakan; keputusan memilih pembekal kekal pada MNC.
@@ -120,6 +146,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
             </>
           )}
         </Kad>
+        </div>
       </div>
     </main>
   );

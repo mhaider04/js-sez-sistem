@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { satuProfil, semakSijil, semuaSijil, semuaTender, senaraiProfil, statusTender, tarikhBM, type Tender } from '@/lib/profil';
+import { satuProfil, semakSijil, semuaMinat, semuaSijil, semuaTender, senaraiProfil, statusTender, tarikhBM, type Tender } from '@/lib/profil';
 import { Kad, Kosong, Pil, butangKedua, kelasInput } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Perolehan MNC · Sistem Rantaian Bekalan JS-SEZ' };
+export const metadata: Metadata = { title: 'Paparan MNC · Sistem Rantaian Bekalan JS-SEZ' };
 
 const RALAT: Record<string, string> = { mnc: 'Sila pilih MNC yang membuka tender.', tajuk: 'Sila isi produk atau barangan yang diperlukan.' };
 
 export default async function Perolehan({ searchParams }: { searchParams: Promise<{ pks?: string; mnc?: string; ralat?: string }> }) {
   const sp = await searchParams;
-  const [tender, profil, sijil] = await Promise.all([semuaTender(), senaraiProfil(), semuaSijil()]);
+  const [tender, profil, sijil, minat] = await Promise.all([semuaTender(), senaraiProfil(), semuaSijil(), semuaMinat()]);
+  const bilMinat = (id: number) => minat.filter((m) => m.tender_id === id).length;
   const pks = profil.filter((p) => p.jenis === 'pks');
   const mnc = profil.filter((p) => p.jenis === 'mnc');
   const mncPilih = sp.mnc ? await satuProfil(Number(sp.mnc)) : undefined;
-  const pksPilih = pks.find((p) => String(p.id) === sp.pks);
+  const pksPilih = undefined as (typeof pks)[number] | undefined;
   const sijilPks = pksPilih ? sijil.filter((s) => s.profil_id === pksPilih.id) : [];
   const bilCalon = (wajib: string[]) => pks.filter((p) => semakSijil(wajib, sijil.filter((s) => s.profil_id === p.id)).lengkap).length;
   const dibuka = tender.filter((t) => statusTender(t).teks === 'Dibuka');
@@ -35,7 +36,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
                 {s.lengkap ? 'Sijil wajib dipenuhi' : `Kurang: ${s.kurang.join(', ')}`}
               </Pil>
             ) : (
-              <span className="text-[12.5px] text-ink-2 sm:ml-auto">{bilCalon(t.sijil_wajib)} calon PKS memenuhi sijil wajib</span>
+              <span className="text-[12.5px] text-ink-2 sm:ml-auto">{bilCalon(t.sijil_wajib)} calon PKS memenuhi sijil wajib · {bilMinat(t.id)} minat</span>
             )}
           </div>
           <div className="mt-1 text-[12.5px] text-ink-2">
@@ -50,28 +51,15 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
       <header className="mb-5">
-        <h1 className="text-[22px] font-bold text-navy">Perolehan MNC</h1>
+        <h1 className="text-[22px] font-bold text-navy">Paparan MNC: perolehan</h1>
         <p className="mt-1 max-w-3xl text-[14px] text-ink-2">
-          Simulasi perolehan: MNC membuka tender bagi produk atau barangan yang diperlukan, dan PKS melihat tender yang dibuka serta sama ada sijil mereka memenuhi syarat.
+          Simulasi perolehan: MNC membuka tender bagi produk atau barangan yang diperlukan, dan melihat calon PKS serta PKS yang menyatakan minat. PKS melihat tender ini di tab Paparan PKS.
         </p>
       </header>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="grid min-w-0 gap-5">
           <Kad tajuk={`Tender dibuka (${dibuka.length})`}>
-            <form className="mb-4 flex flex-col gap-2 rounded-lg bg-[#f5f8fb] p-3 sm:flex-row sm:items-center">
-              <label htmlFor="pks" className="shrink-0 text-[13px] font-medium">Lihat sebagai PKS</label>
-              <select id="pks" name="pks" defaultValue={pksPilih?.id ?? ''} className={kelasInput}>
-                <option value="">Semua (paparan umum)</option>
-                {pks.map((p) => <option key={p.id} value={p.id}>{p.nama}</option>)}
-              </select>
-              <button className={`${butangKedua} shrink-0 !py-2`}>Papar</button>
-            </form>
-            {pksPilih && (
-              <p className="mb-3 text-[12.5px] text-ink-2">
-                Paparan untuk <Link href={`/padanan/profil/${pksPilih.id}/`} className="font-medium text-[#257de0] hover:underline">{pksPilih.nama}</Link>: semakan sijil sahaja (padanan potensi).
-              </p>
-            )}
             {dibuka.length ? <ul className="grid gap-3">{dibuka.map((t) => <Baris key={t.id} t={t} />)}</ul> : <Kosong>Belum ada tender dibuka. Buka tender pertama melalui borang di sebelah.</Kosong>}
           </Kad>
           {lain.length > 0 && (

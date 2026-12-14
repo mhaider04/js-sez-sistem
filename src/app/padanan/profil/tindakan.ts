@@ -141,3 +141,29 @@ export async function padamTender(tenderId: number) {
   segar(t?.profil_id);
   redirect(`${TENDER}/`);
 }
+
+// Simulasi PKS: nyatakan atau tarik balik minat pada tender yang dibuka.
+export async function nyatakanMinat(pksId: number, tenderId: number, f: FormData) {
+  const [ok] = await q<{ ok: number }>(
+    `SELECT 1 AS ok FROM demo_tender t, demo_profil p WHERE t.id = $1 AND t.status = 'Dibuka' AND p.id = $2 AND p.jenis = 'pks'`,
+    [tenderId, pksId],
+  );
+  if (ok) {
+    await q(
+      'INSERT INTO demo_minat (tender_id, pks_id, nota) VALUES ($1,$2,$3) ON CONFLICT (tender_id, pks_id) DO UPDATE SET nota = EXCLUDED.nota',
+      [tenderId, pksId, teks(f, 'nota', 1000)],
+    );
+  }
+  revalidatePath('/padanan/pks/');
+  revalidatePath(`${TENDER}/`);
+  revalidatePath(`${TENDER}/${tenderId}/`);
+  redirect(`/padanan/pks/?pks=${pksId}&minat=${ok ? 1 : 0}#t${tenderId}`);
+}
+
+export async function tarikMinat(pksId: number, tenderId: number) {
+  await q('DELETE FROM demo_minat WHERE tender_id = $1 AND pks_id = $2', [tenderId, pksId]);
+  revalidatePath('/padanan/pks/');
+  revalidatePath(`${TENDER}/`);
+  revalidatePath(`${TENDER}/${tenderId}/`);
+  redirect(`/padanan/pks/?pks=${pksId}#t${tenderId}`);
+}

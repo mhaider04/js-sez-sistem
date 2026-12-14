@@ -75,5 +75,13 @@ const SKEMA = [
   `ALTER TABLE demo_profil ALTER COLUMN eksport DROP NOT NULL`,
   `ALTER TABLE demo_profil ALTER COLUMN eksport DROP DEFAULT`,
   `CREATE TABLE IF NOT EXISTS demo_meta (kunci TEXT PRIMARY KEY, nilai TEXT, masa TIMESTAMPTZ NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS demo_minat (
+    id SERIAL PRIMARY KEY,
+    tender_id INT NOT NULL REFERENCES demo_tender(id) ON DELETE CASCADE,
+    pks_id INT NOT NULL REFERENCES demo_profil(id) ON DELETE CASCADE,
+    nota TEXT,
+    dicipta TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (tender_id, pks_id)
+  )`,
   `ALTER TABLE demo_sijil ADD COLUMN IF NOT EXISTS sumber TEXT NOT NULL DEFAULT 'Dimasukkan syarikat'`,
 ];

@@ -69,3 +69,9 @@ export const statusTender = (t: Tender) =>
   t.status === 'Ditutup' ? { teks: 'Ditutup', nada: 'biasa' as const }
   : t.tarikh_tutup && t.tarikh_tutup < hariIni() ? { teks: 'Tamat tempoh', nada: 'amaran' as const }
   : { teks: 'Dibuka', nada: 'ok' as const };
+
+export type Minat = { id: number; tender_id: number; pks_id: number; nota: string | null; dicipta: string; pks: string };
+export const semuaMinat = () =>
+  q<Minat>(`SELECT m.id, m.tender_id, m.pks_id, m.nota, m.dicipta::text, p.nama AS pks FROM demo_minat m JOIN demo_profil p ON p.id = m.pks_id ORDER BY m.dicipta DESC`);
+export const minatTender = (tenderId: number) =>
+  q<Minat>(`SELECT m.id, m.tender_id, m.pks_id, m.nota, m.dicipta::text, p.nama AS pks FROM demo_minat m JOIN demo_profil p ON p.id = m.pks_id WHERE m.tender_id = $1 ORDER BY m.dicipta DESC`, [tenderId]);
