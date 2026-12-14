@@ -1,15 +1,14 @@
 import { NextResponse } from 'next/server';
-import { KUKI, konfigKuki, tandatangan } from '@/lib/sesi';
+import { KUKI, tokenSesi } from '@/lib/sesi';
 
-// Mod demo: satu kata laluan sistem (env KATA_LALUAN). Selepas masuk, pengguna memilih peranan di /pilih/.
 export async function POST(req: Request) {
   const borang = await req.formData();
   const kl = String(borang.get('kataLaluan') ?? '');
-  const ke = (laluan: string) => NextResponse.redirect(new URL(laluan, req.url), 303);
-  if (!process.env.KATA_LALUAN) return ke('/masuk/?ralat=2');
-  if (kl !== process.env.KATA_LALUAN) return ke('/masuk/?ralat=1');
-  const token = await tandatangan({ u: 'Pelawat', p: 'pelawat', s: null, a: null });
-  const res = ke('/');
-  res.cookies.set(KUKI, token!, konfigKuki);
+  const token = await tokenSesi();
+  const sah = token !== null && kl === process.env.KATA_LALUAN;
+  const res = NextResponse.redirect(new URL(sah ? '/' : token ? '/masuk/?ralat=1' : '/masuk/?ralat=2', req.url), 303);
+  if (sah) {
+    res.cookies.set(KUKI, token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 7 });
+  }
   return res;
 }

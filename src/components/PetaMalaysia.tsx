@@ -8,7 +8,7 @@ import type * as GeoJSON from 'geojson';
 type FC = GeoJSON.FeatureCollection;
 
 if (typeof window !== 'undefined' && !window.__DATA__) {
-  maplibregl.setWorkerUrl(new URL(`${location.protocol.startsWith('http') ? '/' : ''}maplibre-gl-worker.mjs`, window.location.href).href);
+  maplibregl.setWorkerUrl(new URL('maplibre-gl-worker.mjs', window.location.href).href);
 }
 import { LINGKARAN, fmt, muatData, type Syarikat } from '@/lib/data';
 import { KELAS_DAERAH, KELAS_NEGERI, RAMP, TIADA, type ModWarna, type Pilihan } from '@/lib/peta';
@@ -161,7 +161,7 @@ export default function PetaMalaysia({
   // Kemas kini paparan ikut pilihan & mod
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !sedia || !geo || !map.getLayer('zon-fill')) return;
+    if (!map || !sedia || !geo) return;
     const johor = isJohor(pilihan);
     const vis = (id: string, on: boolean) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     ['daerah-fill', 'daerah-line', 'daerah-hover'].forEach((l) => vis(l, johor && mod === 'bilangan'));

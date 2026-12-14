@@ -39,8 +39,8 @@ dengan peta rasmi IRDA, kemudian jalankan `node scripts/build_geo.mjs`.
 ## Jalankan / bina
 ```
 npm run dev         # http://localhost:3000
-npm run build       # binaan Next.js
-npm start           # jalankan hasil binaan
+npm run build       # hasil statik dalam out/
+npx serve out       # pratonton hasil binaan
 ```
 Deploy: Vercel (framework Next.js), repo GitHub `mhaider04/js-sez-sistem`; setiap push ke `main` deploy automatik. Domain belum diputuskan.
 
@@ -49,8 +49,3 @@ Semua halaman dan fail data dilindungi oleh `src/proxy.ts`. Pengguna masuk melal
 Kata laluan TIDAK disimpan dalam kod: tetapkan pemboleh ubah persekitaran `KATA_LALUAN` di Vercel
 (Project → Settings → Environment Variables). Tukar nilai itu dan redeploy untuk menukar kata laluan;
 semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=... npm run dev`.
-
-## Pemboleh ubah persekitaran lain (Vercel)
-- `DATABASE_URL`: Neon Postgres (disambung melalui integrasi Neon). Skema dicipta automatik semasa permintaan pertama.
-- `BLOB_READ_WRITE_TOKEN`: stor Vercel Blob peribadi `js-sez-sijil` untuk fail sijil PKS. Fail hanya boleh dibuka oleh pentadbir dan PKS pemilik melalui `/api/sijil/<id>`.
-- Ujian tempatan tanpa Neon/Blob: `DB_PGLITE=<folder>` dan `STORAN_LOKAL=<folder>`.
