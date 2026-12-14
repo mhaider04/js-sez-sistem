@@ -1,6 +1,7 @@
 import type { Profil, Tender } from '@/lib/profil';
 import { simpanTender } from '@/app/padanan/profil/tindakan';
-import { Medan, PilihSijil, butangUtama, kelasInput } from './ProfilUI';
+import { KATEGORI } from '@/lib/profil';
+import { Medan, PilihSenarai, PilihSijil, butangUtama, kelasInput } from './ProfilUI';
 
 // Borang buka / sunting tender. Tender baharu memerlukan pilihan MNC; sijil wajib diisi awal daripada keperluan MNC.
 export default function BorangTender({ t, mnc, mncPilih }: { t?: Tender; mnc?: Profil[]; mncPilih?: Profil }) {
@@ -42,6 +43,9 @@ export default function BorangTender({ t, mnc, mncPilih }: { t?: Tender; mnc?: P
           <option>Ditutup</option>
         </select>
       </Medan>
+      <div className="sm:col-span-2">
+        <PilihSenarai nama="kategori" pilihan={KATEGORI} terpilih={t?.kategori ?? []} label="Kategori bekalan (PKS dalam kategori ini sahaja yang melihat tender)" />
+      </div>
       <div className="sm:col-span-2">
         <PilihSijil nama="sijil_wajib" terpilih={t?.sijil_wajib ?? mncPilih?.keperluan_sijil ?? []} label="Sijil wajib bagi pembekal" />
       </div>

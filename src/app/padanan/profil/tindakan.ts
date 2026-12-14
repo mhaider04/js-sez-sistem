@@ -107,16 +107,17 @@ export async function simpanTender(tenderId: number | null, f: FormData) {
     tajuk, teks(f, 'penerangan'), teks(f, 'kuantiti', 200), teks(f, 'lokasi', 200),
     [...senarai(f, 'sijil_wajib'), ...sijilLain(f)], tarikh(f, 'tarikh_tutup'),
     f.get('status') === 'Ditutup' ? 'Ditutup' : 'Dibuka',
+    senarai(f, 'kategori'),
   ];
   let tid = tenderId;
   if (tenderId) {
     await q(
-      `UPDATE demo_tender SET tajuk=$2, penerangan=$3, kuantiti=$4, lokasi=$5, sijil_wajib=$6, tarikh_tutup=$7, status=$8, dikemaskini=now() WHERE id = $1`,
+      `UPDATE demo_tender SET tajuk=$2, penerangan=$3, kuantiti=$4, lokasi=$5, sijil_wajib=$6, tarikh_tutup=$7, status=$8, kategori=$9, dikemaskini=now() WHERE id = $1`,
       [tenderId, ...nilai],
     );
   } else {
     const [r] = await q<{ id: number }>(
-      'INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
+      'INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status, kategori) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id',
       [id, ...nilai],
     );
     tid = r.id;
@@ -152,7 +153,8 @@ export async function buangTenderContoh() {
 // Simulasi PKS: nyatakan atau tarik balik minat pada tender yang dibuka.
 export async function nyatakanMinat(pksId: number, tenderId: number, f: FormData) {
   const [ok] = await q<{ ok: number }>(
-    `SELECT 1 AS ok FROM demo_tender t, demo_profil p WHERE t.id = $1 AND t.status = 'Dibuka' AND p.id = $2 AND p.jenis = 'pks'`,
+    `SELECT 1 AS ok FROM demo_tender t, demo_profil p WHERE t.id = $1 AND t.status = 'Dibuka' AND p.id = $2 AND p.jenis = 'pks'
+       AND (cardinality(t.kategori) = 0 OR t.kategori && p.kategori)`,
     [tenderId, pksId],
   );
   if (ok) {

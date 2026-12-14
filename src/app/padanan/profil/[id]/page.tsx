@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { adaStoran } from '@/lib/storan';
 import {
-  JENIS_SIJIL, KATEGORI, NEGERI, SAIZ, SEKTOR, satuProfil, semakSijil, semuaTender, sijilAktif, sijilProfil, statusTender, tarikhBM,
+  JENIS_SIJIL, KATEGORI, NEGERI, SAIZ, SEKTOR, satuProfil, semakSijil, semuaTender, sijilAktif, sijilProfil, statusTender, tarikhBM, tenderBerkaitan,
 } from '@/lib/profil';
 import { Kad, Kosong, LabelContoh, Medan, Pil, PilihSenarai, PilihSijil, butangBahaya, butangKedua, butangUtama, kelasInput } from '@/components/ProfilUI';
 import { buangSijil, kemasProfil, padamProfil, tambahSijil } from '../tindakan';
@@ -38,8 +38,8 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
 
   const tenderSendiri = semua.filter((t) => t.profil_id === id);
   const terbuka = semua.filter((t) => statusTender(t).teks === 'Dibuka');
-  const padan = terbuka.map((t) => ({ t, s: semakSijil(t.sijil_wajib, sijil) }));
-  const sesuai = [...padan.filter((x) => x.s.lengkap), ...padan.filter((x) => !x.s.lengkap && x.s.dipenuhi.length > 0)];
+  const padan = terbuka.filter((t) => tenderBerkaitan(t, p.kategori)).map((t) => ({ t, s: semakSijil(t.sijil_wajib, sijil) }));
+  const sesuai = [...padan.filter((x) => x.s.lengkap), ...padan.filter((x) => !x.s.lengkap)];
 
   return (
     <main className="mx-auto max-w-[1100px] px-4 py-6 sm:px-6">
@@ -189,10 +189,10 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
         )}
 
         {pks ? (
-          <Kad tajuk="Tender MNC yang sepadan dengan sijil">
-            <p className="mb-3 text-[12.5px] text-ink-2">Semakan sijil sahaja (padanan potensi). Keputusan memilih pembekal kekal pada MNC.</p>
+          <Kad tajuk="Tender MNC dalam kategori syarikat ini">
+            <p className="mb-3 text-[12.5px] text-ink-2">Hanya tender dalam kategori bekalan syarikat ini dipaparkan, dengan semakan sijil wajib (padanan potensi). Keputusan memilih pembekal kekal pada MNC.</p>
             {sesuai.length === 0 ? (
-              <Kosong>Tiada tender dibuka yang sepadan dengan sijil syarikat ini buat masa ini.</Kosong>
+              <Kosong>Tiada tender dibuka dalam kategori syarikat ini buat masa ini.</Kosong>
             ) : (
               <ul className="grid gap-2">
                 {sesuai.map(({ t, s }) => (
@@ -201,7 +201,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
                         {t.contoh && <LabelContoh />}
-                        <Pil nada={s.lengkap ? 'ok' : 'amaran'}>{s.lengkap ? 'Semua sijil wajib dipenuhi' : 'Hampir sepadan'}</Pil>
+                        <Pil nada={s.lengkap ? 'ok' : 'amaran'}>{s.lengkap ? 'Semua sijil wajib dipenuhi' : s.dipenuhi.length > 0 ? 'Hampir sepadan' : 'Sijil wajib belum dipenuhi'}</Pil>
                       </div>
                       <div className="mt-1 text-[12.5px] text-ink-2">
                         {t.mnc}{t.tarikh_tutup && <> · tutup {tarikhBM(t.tarikh_tutup)}</>}

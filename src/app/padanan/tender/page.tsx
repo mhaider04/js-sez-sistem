@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { satuProfil, semakSijil, semuaMinat, semuaSijil, semuaTender, senaraiProfil, statusTender, tarikhBM, type Tender } from '@/lib/profil';
+import { satuProfil, semakSijil, semuaMinat, semuaSijil, semuaTender, senaraiProfil, statusTender, tarikhBM, tenderBerkaitan, type Tender } from '@/lib/profil';
 import { Kad, Kosong, LabelContoh, Pil, butangBahaya, butangKedua, kelasInput } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
 import { buangTenderContoh } from '../profil/tindakan';
@@ -19,7 +19,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
   const mncPilih = sp.mnc ? await satuProfil(Number(sp.mnc)) : undefined;
   const pksPilih = undefined as (typeof pks)[number] | undefined;
   const sijilPks = pksPilih ? sijil.filter((s) => s.profil_id === pksPilih.id) : [];
-  const bilCalon = (wajib: string[]) => pks.filter((p) => semakSijil(wajib, sijil.filter((s) => s.profil_id === p.id)).lengkap).length;
+  const bilCalon = (t: Tender) => pks.filter((p) => tenderBerkaitan(t, p.kategori) && semakSijil(t.sijil_wajib, sijil.filter((s) => s.profil_id === p.id)).lengkap).length;
   const dibuka = tender.filter((t) => statusTender(t).teks === 'Dibuka');
   const lain = tender.filter((t) => statusTender(t).teks !== 'Dibuka');
   const bilContoh = tender.filter((t) => t.contoh).length;
@@ -39,13 +39,18 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
                 {s.lengkap ? 'Sijil wajib dipenuhi' : `Kurang: ${s.kurang.join(', ')}`}
               </Pil>
             ) : (
-              <span className="text-[12.5px] text-ink-2 sm:ml-auto">{bilCalon(t.sijil_wajib)} calon PKS memenuhi sijil wajib · {bilMinat(t.id)} minat</span>
+              <span className="text-[12.5px] text-ink-2 sm:ml-auto">{bilCalon(t)} calon PKS (kategori dan sijil wajib sepadan) · {bilMinat(t.id)} minat</span>
             )}
           </div>
           <div className="mt-1 text-[12.5px] text-ink-2">
             {[t.mnc, t.kuantiti, t.lokasi, t.tarikh_tutup && `tutup ${tarikhBM(t.tarikh_tutup)}`].filter(Boolean).join(' · ')}
           </div>
-          {t.sijil_wajib.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{t.sijil_wajib.map((x) => <Pil key={x} nada="info">{x}</Pil>)}</div>}
+          {(t.kategori.length > 0 || t.sijil_wajib.length > 0) && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {t.kategori.map((x) => <Pil key={x} nada="biasa">{x}</Pil>)}
+              {t.sijil_wajib.map((x) => <Pil key={x} nada="info">{x}</Pil>)}
+            </div>
+          )}
         </Link>
       </li>
     );

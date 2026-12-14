@@ -63,6 +63,8 @@ export function pastikanBenih() {
     if (!siap) await benihProfil();
     const [adaContoh] = await q("SELECT 1 FROM demo_meta WHERE kunci = 'tender_contoh'");
     if (!adaContoh) await benihTenderContoh();
+    const [adaKat] = await q("SELECT 1 FROM demo_meta WHERE kunci = 'tender_contoh_kategori'");
+    if (!adaKat) await kategoriTenderContoh();
   })().catch((e) => {
     sedang = undefined;
     throw e;
@@ -106,7 +108,8 @@ async function benihProfil() {
 
 // 30 tender CONTOH (bukan tender sebenar) untuk demo, dibina daripada kategori, sijil dan zon MNC dalam soal selidik.
 // Dimasukkan sekali sahaja; tarikh tutup dikira dari tarikh dimasukkan. Dibuang melalui butang pentadbir di tab Paparan MNC.
-type TC = { mnc: string; tajuk: string; penerangan: string; kuantiti: string; sijil: string[]; hari: number; status?: string };
+type TC = { mnc: string; tajuk: string; penerangan: string; kategori: string[]; kuantiti: string; sijil: string[]; hari: number; status?: string };
+const SENARAI_TC = (tenderContoh as unknown as { tender: TC[] }).tender;
 async function benihTenderContoh() {
   // Tuntut penanda dahulu supaya dua instans pelayan tidak memasukkan tender yang sama dua kali.
   const [tuntut] = await q("INSERT INTO demo_meta (kunci, nilai) VALUES ('tender_contoh', 'data-src/tender_contoh.json') ON CONFLICT (kunci) DO NOTHING RETURNING kunci");
@@ -122,17 +125,26 @@ async function benihTenderContoh() {
 
 async function masukTenderContoh() {
   const hari0 = Date.now();
-  for (const t of (tenderContoh as unknown as { tender: TC[] }).tender) {
+  for (const t of SENARAI_TC) {
     const [m] = await q<{ id: number; lokasi: string | null }>("SELECT id, lokasi FROM demo_profil WHERE kod = $1 AND jenis = 'mnc'", [t.mnc]);
     if (!m) continue;
     const tutup = new Date(hari0 + t.hari * 864e5).toISOString().slice(0, 10);
     await q(
-      `INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status, contoh)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true)`,
-      [m.id, t.tajuk, t.penerangan, t.kuantiti, m.lokasi ?? 'Johor', t.sijil, tutup, t.status === 'Ditutup' ? 'Ditutup' : 'Dibuka'],
+      `INSERT INTO demo_tender (profil_id, tajuk, penerangan, kuantiti, lokasi, sijil_wajib, tarikh_tutup, status, contoh, kategori)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true,$9)`,
+      [m.id, t.tajuk, t.penerangan, t.kuantiti, m.lokasi ?? 'Johor', t.sijil, tutup, t.status === 'Ditutup' ? 'Ditutup' : 'Dibuka', t.kategori],
     );
   }
 }
 
 export const KATEGORI = Object.values(D.kategori);
 export const SIJIL_PADANAN = Object.entries(D.sijil).filter(([k]) => k !== 'OTHER').map(([, v]) => v);
+
+// Isi kategori bagi tender contoh yang dimasukkan sebelum medan kategori wujud (sekali sahaja).
+async function kategoriTenderContoh() {
+  const [tuntut] = await q("INSERT INTO demo_meta (kunci, nilai) VALUES ('tender_contoh_kategori', 'data-src/tender_contoh.json') ON CONFLICT (kunci) DO NOTHING RETURNING kunci");
+  if (!tuntut) return;
+  for (const t of SENARAI_TC) {
+    await q("UPDATE demo_tender SET kategori = $1 WHERE contoh AND tajuk = $2 AND kategori = '{}'", [t.kategori, t.tajuk]);
+  }
+}

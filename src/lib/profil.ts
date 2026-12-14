@@ -33,12 +33,12 @@ export type Sijil = {
 export type Tender = {
   id: number; profil_id: number; tajuk: string; penerangan: string | null; kuantiti: string | null;
   lokasi: string | null; sijil_wajib: string[]; tarikh_tutup: string | null; status: 'Dibuka' | 'Ditutup';
-  dicipta: string; mnc?: string; contoh: boolean;
+  dicipta: string; mnc?: string; contoh: boolean; kategori: string[];
 };
 
 const PROFIL = `id, jenis, nama, sektor, negeri, lokasi, perihal, produk, kapasiti, eksport, keperluan_sijil, keperluan_lain, kod, sumber, kategori, saiz, dikemaskini::text`;
 const SIJIL = `id, profil_id, jenis, no_sijil, badan, tarikh_luput::text, fail_path, fail_nama, sumber`;
-const TENDER = `t.id, t.profil_id, t.tajuk, t.penerangan, t.kuantiti, t.lokasi, t.sijil_wajib, t.tarikh_tutup::text, t.status, t.dicipta::text, t.contoh`;
+const TENDER = `t.id, t.profil_id, t.tajuk, t.penerangan, t.kuantiti, t.lokasi, t.sijil_wajib, t.tarikh_tutup::text, t.status, t.dicipta::text, t.contoh, t.kategori`;
 
 export const senaraiProfil = () => q<Profil>(`SELECT ${PROFIL} FROM demo_profil ORDER BY lower(nama)`);
 export const satuProfil = async (id: number) => (await q<Profil>(`SELECT ${PROFIL} FROM demo_profil WHERE id = $1`, [id]))[0];
@@ -75,3 +75,8 @@ export const semuaMinat = () =>
   q<Minat>(`SELECT m.id, m.tender_id, m.pks_id, m.nota, m.dicipta::text, p.nama AS pks FROM demo_minat m JOIN demo_profil p ON p.id = m.pks_id ORDER BY m.dicipta DESC`);
 export const minatTender = (tenderId: number) =>
   q<Minat>(`SELECT m.id, m.tender_id, m.pks_id, m.nota, m.dicipta::text, p.nama AS pks FROM demo_minat m JOIN demo_profil p ON p.id = m.pks_id WHERE m.tender_id = $1 ORDER BY m.dicipta DESC`, [tenderId]);
+
+// Tender berkaitan dengan PKS jika berkongsi sekurang-kurangnya satu kategori bekalan.
+// Tender tanpa kategori dianggap terbuka kepada semua PKS (kategori tidak dinyatakan oleh MNC).
+export const kategoriSama = (t: Tender, kategoriPks: string[]) => t.kategori.filter((k) => kategoriPks.includes(k));
+export const tenderBerkaitan = (t: Tender, kategoriPks: string[]) => t.kategori.length === 0 || kategoriSama(t, kategoriPks).length > 0;

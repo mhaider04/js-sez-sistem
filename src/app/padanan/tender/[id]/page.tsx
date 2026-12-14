@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { minatTender, satuTender, semakSijil, semuaSijil, senaraiProfil, statusTender, tarikhBM } from '@/lib/profil';
+import { minatTender, satuTender, semakSijil, semuaSijil, senaraiProfil, statusTender, tarikhBM, tenderBerkaitan } from '@/lib/profil';
 import { Kad, Kosong, LabelContoh, Pil, butangBahaya, butangKedua } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
 import { padamTender, togolTender } from '../../profil/tindakan';
@@ -26,7 +26,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
   const st = statusTender(t);
 
   const calon = profil
-    .filter((p) => p.jenis === 'pks')
+    .filter((p) => p.jenis === 'pks' && tenderBerkaitan(t, p.kategori))
     .map((p) => ({ p, s: semakSijil(t.sijil_wajib, sijil.filter((x) => x.profil_id === p.id)) }))
     .sort((a, b) => b.s.dipenuhi.length - a.s.dipenuhi.length || a.p.nama.localeCompare(b.p.nama));
   const lengkap = calon.filter((c) => c.s.lengkap);

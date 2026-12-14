@@ -86,4 +86,6 @@ const SKEMA = [
   `ALTER TABLE demo_sijil ADD COLUMN IF NOT EXISTS sumber TEXT NOT NULL DEFAULT 'Dimasukkan syarikat'`,
   // Tender contoh untuk demo (data-src/tender_contoh.json); boleh dibuang sekali gus oleh pentadbir.
   `ALTER TABLE demo_tender ADD COLUMN IF NOT EXISTS contoh BOOLEAN NOT NULL DEFAULT false`,
+  // Kategori bekalan tender: menentukan PKS mana yang melihat tender (kategori sama dengan profil PKS).
+  `ALTER TABLE demo_tender ADD COLUMN IF NOT EXISTS kategori TEXT[] NOT NULL DEFAULT '{}'`,
 ];
