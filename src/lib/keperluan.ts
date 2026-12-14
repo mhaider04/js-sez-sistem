@@ -1,29 +1,38 @@
 import 'server-only';
 import { q } from './db';
-import { padankan, type Padanan, type Pembekal } from './rujukan';
+import { padankanPosting, susun, type Hasil, type PksEnjin, type SijilPks } from './enjin';
 
 export type BarisKeperluan = {
-  id: number; syarikat_id: string; mnc: string; tajuk: string; keterangan: string | null; kategori: string[]; jenis_bahan: string[];
-  sijil_wajib: string[]; kuantiti: string | null; tarikh_tutup: string | null; sumber: string; status: 'Dibuka' | 'Ditutup';
+  id: number; syarikat_id: string; mnc: string; tajuk: string; keterangan: string | null; produk: string | null; kategori: string[];
+  jenis_bahan: string[]; sijil_wajib: string[]; kumpulan_industri: string[]; sektor: string[]; proses: string[];
+  kapasiti_perlu: boolean; pengalaman_mnc: boolean; lokasi: string[]; eksport_perlu: boolean; lokasi_penghantaran: string | null;
+  kuantiti: string | null; tarikh_tutup: string | null; sumber: string; status: 'Dibuka' | 'Ditutup';
   dicipta: string; dicipta_oleh: string | null; minat: number;
 };
 
 export const SELECT_KEPERLUAN = `SELECT k.*, s.nama AS mnc, (SELECT count(*)::int FROM minat m WHERE m.keperluan_id = k.id) AS minat
   FROM keperluan k JOIN syarikat s ON s.id = k.syarikat_id`;
 
-export type PembekalPenuh = Pembekal & { saiz: string | null; kelas_kesediaan: string | null; papar_kepada_mnc: boolean; produk: string | null };
+export type PksPenuh = PksEnjin & { saiz: string | null; kelas_kesediaan: string | null; papar_kepada_mnc: boolean; sumber: string };
 
-// Pembekal yang boleh dipadankan: aktif dan mempunyai kategori bekalan.
-// Untuk MNC, hanya pembekal yang bersetuju profil dipaparkan (NFR-01).
-export async function pembekalBolehPadan(untukMnc: boolean) {
-  return q<PembekalPenuh>(
-    `SELECT id, nama, negeri, kategori, jenis_bahan, sijil, kapasiti, skor_kesediaan, tahap_pengesahan, saiz, kelas_kesediaan, papar_kepada_mnc, produk
-     FROM syarikat WHERE jenis = 'pembekal' AND status = 'aktif' AND cardinality(kategori) > 0 ${untukMnc ? 'AND papar_kepada_mnc' : ''}`);
+const SELECT_PKS = `SELECT s.id, s.nama, s.negeri, s.lingkaran, s.sektor, s.kumpulan, s.kategori, s.proses, s.produk, s.kapasiti, s.tier,
+  s.eksport_status, s.saiz, s.kelas_kesediaan, s.papar_kepada_mnc, s.sumber,
+  COALESCE((SELECT json_agg(json_build_object('kod', x.kod, 'status', x.status, 'tarikh_luput', x.tarikh_luput)) FROM sijil_pks x WHERE x.syarikat_id = s.id), '[]') AS sijil
+  FROM syarikat s`;
+
+// PKS platform yang boleh dipadankan: aktif dan mempunyai kategori bekalan.
+// Untuk MNC, hanya PKS yang bersetuju profil dipaparkan.
+export async function pksBolehPadan(untukMnc: boolean) {
+  return q<PksPenuh>(`${SELECT_PKS} WHERE s.jenis = 'pembekal' AND s.status = 'aktif' AND cardinality(s.kategori) > 0 ${untukMnc ? 'AND s.papar_kepada_mnc' : ''}`);
 }
 
-export function senaraiPadanan(k: BarisKeperluan, pembekal: PembekalPenuh[]) {
-  return pembekal
-    .map((s) => ({ s, r: padankan(s, k) }))
-    .filter((x): x is { s: PembekalPenuh; r: Padanan } => x.r !== null)
-    .sort((a, b) => b.r.skor - a.r.skor);
+export async function pksSatu(id: string) {
+  const [p] = await q<PksPenuh>(`${SELECT_PKS} WHERE s.id = $1`, [id]);
+  return p ?? null;
 }
+
+export function senaraiPadanan(k: BarisKeperluan, pks: PksPenuh[]) {
+  return susun(pks.map((s) => ({ s, r: padankanPosting(s, k) })).filter((x): x is { s: PksPenuh; r: Hasil } => x.r !== null));
+}
+
+export type { SijilPks };

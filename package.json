@@ -1,18 +1,19 @@
 {
-  "name": "sistem-rantaian-bekalan-js-sez",
+  "name": "portal-rantaian-johor",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "data": "python3 scripts/build_data.py && node scripts/build_geo.mjs",
-    "predev": "node scripts/copy_worker.mjs && node scripts/build_padanan.mjs",
-    "prebuild": "node scripts/copy_worker.mjs && node scripts/build_padanan.mjs",
+    "predev": "node scripts/copy_worker.mjs",
+    "prebuild": "node scripts/copy_worker.mjs",
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out",
+    "start": "next start",
     "html": "node scripts/build_html.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "maplibre-gl": "^6.21.0",
     "next": "^16.5.1",
     "react": "^19.3.1",

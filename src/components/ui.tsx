@@ -83,11 +83,11 @@ export function Kosong({ tajuk, children }: { tajuk: string; children?: React.Re
 }
 
 // Cincin skor padanan 0–100.
-export function CincinSkor({ skor, saiz = 56, status }: { skor: number; saiz?: number; status?: string }) {
-  const warna = status === 'Layak' ? '#12a150' : status === 'Hampir layak' ? '#e09b0b' : status ? '#d14d3b' : '#1d6fe0';
+export function CincinSkor({ skor, saiz = 56 }: { skor: number; saiz?: number }) {
+  const warna = skor >= 70 ? '#12a150' : skor >= 40 ? '#1d6fe0' : '#8a94a6';
   const r = 15.5, lilitan = 2 * Math.PI * r;
   return (
-    <div className="relative shrink-0" style={{ width: saiz, height: saiz }} title={`Skor padanan ${skor}/100`}>
+    <div className="relative shrink-0" style={{ width: saiz, height: saiz }} title={`Skor keperluan diutamakan ${skor}/100`}>
       <svg viewBox="0 0 36 36" className="size-full -rotate-90">
         <circle cx="18" cy="18" r={r} fill="none" stroke="#edf1f6" strokeWidth="3.5" />
         <circle cx="18" cy="18" r={r} fill="none" stroke={warna} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(lilitan * Math.min(100, skor)) / 100} ${lilitan}`} />
@@ -130,8 +130,6 @@ export function Ikon({ n, saiz = 18 }: { n: keyof typeof LALUAN_IKON | string; s
   );
 }
 
-export const nadaStatus = (st: string): Nada => (st === 'Layak' ? 'ok' : st === 'Hampir layak' ? 'amaran' : 'bahaya');
 export const nadaKelas = (k: string | null): Nada => (k === 'Sedia' ? 'ok' : k === 'Hampir Sedia' ? 'amaran' : 'neutral');
-export const TAHAP = ['Dilaporkan sendiri', 'Dokumen disemak', 'Disahkan melalui lawatan'];
 export const tarikhMs = (d: string | Date | null) => (d ? new Date(d).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' }) : '–');
 export const masaMs = (d: string | Date | null) => (d ? new Date(d).toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' }) : '–');

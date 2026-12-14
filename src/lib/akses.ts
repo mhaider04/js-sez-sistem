@@ -11,7 +11,7 @@ export async function sesiSemasa(): Promise<Sesi | null> {
 export async function perlu(...peranan: Peranan[]): Promise<Sesi> {
   const s = await sesiSemasa();
   if (!s) redirect('/masuk/');
-  if (peranan.length && !peranan.includes(s.p)) redirect('/');
+  if (peranan.length && !peranan.includes(s.p)) redirect('/pilih/');
   return s;
 }
 

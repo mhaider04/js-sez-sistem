@@ -4,7 +4,7 @@ import { sesiSemasa } from '@/lib/akses';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sistem Rantaian Bekalan JS-SEZ',
+  title: 'Portal Rantaian Johor',
   description: 'Peta pemain industri tempatan dan platform padanan PKS–MNC bagi Zon Ekonomi Khas Johor-Singapura.',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };

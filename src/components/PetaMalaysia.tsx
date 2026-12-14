@@ -8,7 +8,7 @@ import type * as GeoJSON from 'geojson';
 type FC = GeoJSON.FeatureCollection;
 
 if (typeof window !== 'undefined' && !window.__DATA__) {
-  maplibregl.setWorkerUrl(new URL('maplibre-gl-worker.mjs', window.location.href).href);
+  maplibregl.setWorkerUrl(new URL(`${location.protocol.startsWith('http') ? '/' : ''}maplibre-gl-worker.mjs`, window.location.href).href);
 }
 import { LINGKARAN, fmt, muatData, type Syarikat } from '@/lib/data';
 import { KELAS_DAERAH, KELAS_NEGERI, RAMP, TIADA, type ModWarna, type Pilihan } from '@/lib/peta';

@@ -68,6 +68,24 @@ export async function importRekodAsal() {
       );
     }
   }
+  // Sijil yang diisytiharkan dalam soal selidik dimasukkan sebagai "menunggu" pengesahan pentadbir.
+  // Hanya sijil yang disahkan dikira sebagai keperluan wajib dalam padanan (CLAUDE.md 5.1).
+  await q(`INSERT INTO sijil_pks (syarikat_id, kod, sumber)
+    SELECT s.id, unnest(s.sijil), 'Soal selidik' FROM syarikat s
+    WHERE s.sumber = 'Soal selidik' AND s.jenis = 'pembekal'
+      AND NOT EXISTS (SELECT 1 FROM sijil_pks x WHERE x.syarikat_id = s.id AND x.sumber = 'Soal selidik')`);
   const [n] = await q<{ n: number }>('SELECT count(*)::int AS n FROM syarikat');
   return n.n;
+}
+
+// Mod demo: pangkalan data diisi secara automatik pada kali pertama portal dibuka.
+export async function pastikanBenih() {
+  const [{ n }] = await q<{ n: number }>(`SELECT count(*)::int AS n FROM syarikat WHERE sumber = 'Soal selidik'`);
+  if (!n) await importRekodAsal();
+  else {
+    await q(`INSERT INTO sijil_pks (syarikat_id, kod, sumber)
+      SELECT s.id, unnest(s.sijil), 'Soal selidik' FROM syarikat s
+      WHERE s.sumber = 'Soal selidik' AND s.jenis = 'pembekal'
+        AND NOT EXISTS (SELECT 1 FROM sijil_pks x WHERE x.syarikat_id = s.id AND x.sumber = 'Soal selidik')`);
+  }
 }

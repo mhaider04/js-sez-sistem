@@ -1,29 +1,17 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { KUKI, sahkan } from '@/lib/sesi';
 
-// Semua halaman dan fail data memerlukan sesi yang sah.
-// Halaman Padanan (prototaip dengan data soal selidik) dan /pentadbir hanya untuk pentadbir.
-const KHAS_PENTADBIR = ['/padanan', '/padanan-app.html', '/pentadbir'];
-
+// Semua halaman dan fail data memerlukan kata laluan sistem (mod demo).
+// Kebenaran ikut peranan (MNC / PKS / pentadbir) disemak dalam setiap halaman dan tindakan pelayan.
 export async function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
   const sesi = await sahkan(req.cookies.get(KUKI)?.value);
-  const fail = pathname.startsWith('/data/') || pathname.endsWith('.html') || pathname.endsWith('.mjs');
-  if (!sesi) {
-    if (fail) return new NextResponse('Perlu log masuk', { status: 401 });
-    const url = req.nextUrl.clone();
-    url.pathname = '/masuk/';
-    url.search = '';
-    return NextResponse.redirect(url);
-  }
-  if (sesi.p !== 'pentadbir' && KHAS_PENTADBIR.some((p) => pathname.startsWith(p))) {
-    if (fail) return new NextResponse('Tiada kebenaran', { status: 403 });
-    const url = req.nextUrl.clone();
-    url.pathname = '/keperluan/';
-    url.search = '';
-    return NextResponse.redirect(url);
-  }
-  return NextResponse.next();
+  if (sesi) return NextResponse.next();
+  const { pathname } = req.nextUrl;
+  if (pathname.startsWith('/data/') || pathname.startsWith('/api/') || pathname.endsWith('.mjs')) return new NextResponse('Perlu log masuk', { status: 401 });
+  const url = req.nextUrl.clone();
+  url.pathname = '/masuk/';
+  url.search = '';
+  return NextResponse.redirect(url);
 }
 
 export const config = {

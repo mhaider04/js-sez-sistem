@@ -64,5 +64,5 @@ declare global { interface Window { __DATA__?: Record<string, unknown> } }
 export function muatData<T = unknown>(nama: string): Promise<T> {
   const terbenam = typeof window !== 'undefined' ? window.__DATA__?.[nama] : undefined;
   if (terbenam !== undefined) return Promise.resolve(terbenam as T);
-  return fetch(`data/${nama}`).then((r) => r.json());
+  return fetch(`${location.protocol.startsWith('http') ? '/' : ''}data/${nama}`).then((r) => r.json());
 }

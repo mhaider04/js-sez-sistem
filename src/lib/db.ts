@@ -91,6 +91,45 @@ const SKEMA = [
     pengguna TEXT NOT NULL, peranan TEXT NOT NULL,
     tindakan TEXT NOT NULL, butiran TEXT
   )`,
+  // Portal Rantaian Johor (14 Dis 2026): keupayaan PKS, posting MNC yang lebih lengkap, saluran minat dan sijil yang disahkan.
+  `ALTER TABLE syarikat ADD COLUMN IF NOT EXISTS proses TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE syarikat ADD COLUMN IF NOT EXISTS mesin TEXT`,
+  `ALTER TABLE syarikat ADD COLUMN IF NOT EXISTS tenaga_kerja TEXT`,
+  `ALTER TABLE syarikat ADD COLUMN IF NOT EXISTS pengalaman_membekal TEXT`,
+  `ALTER TABLE syarikat ADD COLUMN IF NOT EXISTS eksport_status TEXT`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS produk TEXT`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS kumpulan_industri TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS sektor TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS proses TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS kapasiti_perlu BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS pengalaman_mnc BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS lokasi TEXT[] NOT NULL DEFAULT '{}'`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS eksport_perlu BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE keperluan ADD COLUMN IF NOT EXISTS lokasi_penghantaran TEXT`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS oleh TEXT NOT NULL DEFAULT 'pks'`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS peringkat TEXT NOT NULL DEFAULT 'Minat dinyatakan'`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS respons TEXT`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS tarikh_kontrak DATE`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS nilai_rm NUMERIC`,
+  `ALTER TABLE minat ADD COLUMN IF NOT EXISTS dikemaskini TIMESTAMPTZ`,
+  `CREATE TABLE IF NOT EXISTS sijil_pks (
+    id SERIAL PRIMARY KEY,
+    syarikat_id TEXT NOT NULL REFERENCES syarikat(id) ON DELETE CASCADE,
+    kod TEXT NOT NULL,
+    badan TEXT,
+    tarikh_luput DATE,
+    fail_path TEXT, fail_nama TEXT,
+    status TEXT NOT NULL DEFAULT 'menunggu' CHECK (status IN ('menunggu','disahkan','ditolak')),
+    nota TEXT, disemak_oleh TEXT, tarikh_semak TIMESTAMPTZ,
+    sumber TEXT NOT NULL DEFAULT 'platform',
+    dicipta TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS sijil_pks_syarikat ON sijil_pks (syarikat_id)`,
+  // Data contoh rekaan daripada versi terdahulu tidak digunakan lagi (CLAUDE.md 6.1).
+  `DELETE FROM minat WHERE syarikat_id LIKE '%-CONTOH-%' OR keperluan_id IN (SELECT id FROM keperluan WHERE sumber = 'Contoh' OR syarikat_id LIKE '%-CONTOH-%')`,
+  `DELETE FROM keperluan WHERE sumber = 'Contoh' OR syarikat_id LIKE '%-CONTOH-%'`,
+  `DELETE FROM akaun WHERE syarikat_id LIKE '%-CONTOH-%'`,
+  `DELETE FROM syarikat WHERE id LIKE '%-CONTOH-%'`,
 ];
 
 async function pasangSkema(run: Pelaksana) {

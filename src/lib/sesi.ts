@@ -1,8 +1,9 @@
 // Sesi log masuk: kuki ditandatangani HMAC-SHA256. Rahsia diterbitkan daripada env SESI_RAHSIA,
 // atau KATA_LALUAN jika SESI_RAHSIA tidak ditetapkan. Fail ini juga dipakai oleh proxy (tiada import pelayan).
 export const KUKI = 'jssez_sesi';
-export type Peranan = 'pentadbir' | 'mnc' | 'syarikat';
-// u: nama pengguna, p: peranan, s: id syarikat (mnc/syarikat), a: id akaun (null bagi pentadbir kata laluan bersama)
+// pelawat: sudah masukkan kata laluan sistem tetapi belum memilih peranan demo.
+export type Peranan = 'pelawat' | 'pentadbir' | 'mnc' | 'syarikat';
+// u: label paparan, p: peranan, s: id syarikat (mnc/syarikat), a: tidak digunakan dalam mod demo (null)
 export type Sesi = { u: string; p: Peranan; s: string | null; a: number | null; exp: number };
 
 const enc = new TextEncoder();
