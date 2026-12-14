@@ -33,8 +33,8 @@ export default async function PaparanPks({ searchParams }: { searchParams: Promi
   if (!saya || saya.jenis !== 'pks') {
     return (
       <main className="mx-auto max-w-[760px] px-4 py-10 sm:px-6">
-        <h1 className="text-[22px] font-bold text-navy">Paparan PKS</h1>
-        <p className="mt-1 mb-5 text-[14px] text-ink-2">
+        <h1 className="text-[28px] leading-[1.1] text-navy sm:text-[34px]">Paparan PKS</h1>
+        <p className="mt-2 mb-6 text-[15px] leading-relaxed text-ink-2">
           Simulasi dari sisi PKS: pilih satu daripada {pks.length} PKS untuk melihat tender dan keperluan MNC, semakan sijil syarikat itu, dan menyatakan minat pada tender.
         </p>
         <Kad><PilihPks pks={pks} /></Kad>
@@ -73,32 +73,32 @@ export default async function PaparanPks({ searchParams }: { searchParams: Promi
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
-      <div className="mb-5 grid gap-4 rounded-xl border border-line bg-white p-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="mb-5 grid gap-4 rounded-2xl border border-line border-l-[5px] border-l-selat bg-white p-5 sm:p-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold tracking-wide text-[#0b5d6b] uppercase">Paparan PKS (simulasi)</p>
-          <h1 className="mt-0.5 text-[22px] font-bold break-words text-navy">{saya.nama}</h1>
+          <p className="inline-flex rounded-full bg-selat-muda px-2.5 py-0.5 text-[12px] font-medium text-selat-gelap">Anda melihat sebagai PKS ini (simulasi)</p>
+          <h1 className="mt-2 text-[26px] leading-[1.15] break-words text-navy sm:text-[30px]">{saya.nama}</h1>
           <p className="mt-0.5 text-[13px] text-ink-2">{[saya.sektor, saya.lokasi || saya.negeri, saya.saiz].filter(Boolean).join(' · ')}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1">
             <span className="mr-1 text-[12.5px] text-ink-2">Sijil sah:</span>
             {aktif.length ? aktif.map((s) => <Pil key={s.id} nada="ok">{s.jenis}</Pil>) : <span className="text-[12.5px] text-ink-2">belum ada</span>}
-            <Link href={`/padanan/profil/${saya.id}/#sijil`} className="ml-1 text-[12.5px] font-medium text-[#257de0] hover:underline">Kemas kini profil & sijil</Link>
+            <Link href={`/padanan/profil/${saya.id}/#sijil`} className="ml-1 text-[12.5px] font-medium text-selat hover:underline">Kemas kini profil & sijil</Link>
           </div>
         </div>
         <div className="min-w-0 self-center"><PilihPks pks={pks} pilih={saya} /></div>
       </div>
 
-      {sp.minat === '1' && <p className="mb-4 rounded-lg bg-[#e5f4ec] px-4 py-2.5 text-[13.5px] text-[#1f7a4d]">Minat dihantar. MNC boleh melihatnya pada halaman tender.</p>}
-      {sp.minat === '0' && <p role="alert" className="mb-4 rounded-lg bg-[#fbe9e6] px-4 py-2.5 text-[13.5px] text-[#a33a2b]">Tender ini tidak lagi dibuka.</p>}
+      {sp.minat === '1' && <p className="mb-4 rounded-xl bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Minat dihantar. MNC boleh melihatnya pada halaman tender.</p>}
+      {sp.minat === '0' && <p role="alert" className="mb-4 rounded-xl bg-[#fbe9e6] px-4 py-2.5 text-[13.5px] text-[#a3352a]">Tender ini tidak lagi dibuka.</p>}
 
-      <div className="mb-5 grid grid-cols-3 gap-3">
+      <div className="mb-5 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
         {[
           [dibuka.length, 'tender dibuka'],
           [bilLengkap, 'memenuhi sijil wajib'],
           [minatSaya.size, 'minat dinyatakan'],
         ].map(([n, l]) => (
-          <div key={l} className="rounded-xl border border-line bg-white px-4 py-3">
-            <div className="text-[24px] font-bold text-navy tnum">{n}</div>
-            <div className="text-[12.5px] text-ink-2">{l}</div>
+          <div key={l} className="min-w-0 bg-white px-4 py-4 sm:px-5">
+            <div className="font-display tnum text-[30px] leading-none font-bold text-navy sm:text-[38px]">{n}</div>
+            <div className="mt-1.5 text-[12.5px] text-ink-2">{l}</div>
           </div>
         ))}
       </div>
@@ -113,7 +113,7 @@ export default async function PaparanPks({ searchParams }: { searchParams: Promi
               {dibuka.map(({ t, s, tahap }) => {
                 const m = minatSaya.get(t.id);
                 return (
-                  <li key={t.id} id={`t${t.id}`} className="scroll-mt-28 rounded-lg border border-line p-4">
+                  <li key={t.id} id={`t${t.id}`} className="scroll-mt-32 rounded-lg border border-line p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="min-w-0 text-[15px] font-semibold break-words">{t.tajuk}</span>
                       {t.sijil_wajib.length > 0 && <Pil nada={LABEL[tahap].nada}>{LABEL[tahap].teks}</Pil>}
@@ -158,7 +158,7 @@ export default async function PaparanPks({ searchParams }: { searchParams: Promi
           <ul className="max-h-[110vh] divide-y divide-line overflow-y-auto pr-1">
             {keperluan.map(({ m, s, kat }) => (
               <li key={m.id} className="py-3">
-                <Link href={`/padanan/profil/${m.id}/`} className="text-[14px] font-semibold break-words text-ink hover:text-[#257de0]">{m.nama}</Link>
+                <Link href={`/padanan/profil/${m.id}/`} className="text-[14px] font-semibold break-words text-ink hover:text-selat">{m.nama}</Link>
                 <div className="text-[12.5px] text-ink-2">{[m.sektor, m.lokasi].filter(Boolean).join(' · ')}</div>
                 <div className="mt-1.5 flex flex-wrap gap-1 text-[12px]">
                   {kat.length ? kat.map((k) => <Pil key={k} nada="info">{k}</Pil>) : <span className="text-ink-2">Tiada kategori bekalan yang sama</span>}

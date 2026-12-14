@@ -27,7 +27,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
     const s = pksPilih ? semakSijil(t.sijil_wajib, sijilPks) : null;
     return (
       <li>
-        <Link href={`/padanan/tender/${t.id}/`} className="block rounded-lg border border-line bg-white px-4 py-3.5 transition hover:border-[#257de0]">
+        <Link href={`/padanan/tender/${t.id}/`} className="block rounded-lg border border-line bg-white px-4 py-3.5 transition-colors hover:border-selat hover:bg-kabus/60">
           <div className="flex flex-wrap items-center gap-2">
             <span className="min-w-0 text-[15px] font-semibold break-words text-ink">{t.tajuk}</span>
             <Pil nada={st.nada}>{st.teks}</Pil>
@@ -50,9 +50,9 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
-      <header className="mb-5">
-        <h1 className="text-[22px] font-bold text-navy">Paparan MNC: perolehan</h1>
-        <p className="mt-1 max-w-3xl text-[14px] text-ink-2">
+      <header className="mb-6 border-b border-line pb-5">
+        <h1 className="text-[28px] leading-[1.1] text-navy sm:text-[34px]">Paparan MNC: perolehan</h1>
+        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">
           Simulasi perolehan: MNC membuka tender bagi produk atau barangan yang diperlukan, dan melihat calon PKS serta PKS yang menyatakan minat. PKS melihat tender ini di tab Paparan PKS.
         </p>
       </header>
@@ -70,7 +70,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
         </div>
 
         <Kad tajuk="MNC: buka tender baharu" id="buka">
-          {sp.ralat && RALAT[sp.ralat] && <p role="alert" className="mb-3 text-[13px] text-[#a33a2b]">{RALAT[sp.ralat]}</p>}
+          {sp.ralat && RALAT[sp.ralat] && <p role="alert" className="mb-3 text-[13px] text-[#a3352a]">{RALAT[sp.ralat]}</p>}
           {mncPilih?.jenis === 'mnc' && mncPilih.keperluan_sijil.length > 0 && (
             <p className="mb-3 text-[12.5px] text-ink-2">Sijil wajib diisi awal daripada keperluan dalam profil {mncPilih.nama}. Ubah jika perlu.</p>
           )}

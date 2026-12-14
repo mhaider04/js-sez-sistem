@@ -16,18 +16,18 @@ function Tag({ jenis }: { jenis: 'FAKTA' | 'INFERENS' | 'ANDAIAN' | 'CADANGAN' }
 
 function Kpi({ label, nilai, nota }: { label: string; nilai: string; nota: string }) {
   return (
-    <div className="rounded-xl bg-white px-5 py-4 shadow-sm ring-1 ring-line">
+    <div className="min-w-0 bg-white px-4 py-4 sm:px-6 sm:py-5">
       <div className="text-[13px] font-medium text-ink-2">{label}</div>
-      <div className="tnum mt-1 text-[34px] leading-none font-bold tracking-tight text-navy">{nilai}</div>
-      <div className="mt-1.5 text-[12px] text-ink-2">{nota}</div>
+      <div className="font-display tnum mt-2 text-[30px] leading-none font-bold tracking-[-0.02em] text-navy sm:text-[44px]">{nilai}</div>
+      <div className="mt-2 text-[12.5px] leading-snug text-ink-2">{nota}</div>
     </div>
   );
 }
 
 function Kad({ tajuk, sub, children, className = '' }: { tajuk: string; sub?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl bg-white p-5 shadow-sm ring-1 ring-line ${className}`}>
-      <h2 className="text-[17px] font-semibold text-navy">{tajuk}</h2>
+    <section className={`min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-6 ${className}`}>
+      <h2 className="text-[18px] text-navy">{tajuk}</h2>
       {sub && <div className="mt-0.5 mb-4 text-[13px] text-ink-2">{sub}</div>}
       {children}
     </section>
@@ -98,25 +98,25 @@ export default function Dashboard() {
   const pembuatan = stat.sek.get('Pembuatan') ?? 0;
 
   const pilih = (p: Pilihan) => { setPilihan(p); };
-  const btn = (aktif: boolean) => `rounded-md px-3 py-1.5 text-[13px] font-medium transition ${aktif ? 'bg-navy text-white' : 'text-ink-2 hover:bg-[#eef1f5]'}`;
+  const btn = (aktif: boolean) => `rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${aktif ? 'bg-white text-navy shadow-sm ring-1 ring-line' : 'text-ink-2 hover:text-ink'}`;
 
   return (
-    <main className="mx-auto max-w-[1880px] px-4 py-4 sm:px-6 lg:py-5">
+    <main className="mx-auto max-w-[1880px] px-4 py-5 sm:px-6 lg:py-7">
       {/* Kepala */}
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3 rounded-xl bg-navy px-6 py-5 text-white">
-        <div>
-          <div className="text-[12px] font-semibold tracking-[0.12em] text-[#9dc8f7] uppercase">Zon Ekonomi Khas Johor-Singapura (JS-SEZ) · Objektif 1</div>
-          <h1 className="mt-1 text-[26px] leading-tight font-bold sm:text-[30px]">Peta Pemain Industri Tempatan</h1>
-          <p className="mt-1 text-[14px] text-[#cfd9e6]">Siapa pemain industri, di mana lokasinya dan dalam sektor apa. Senarai calon pembekal daripada direktori awam.</p>
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pt-2">
+        <div className="min-w-0 max-w-3xl">
+          <p className="inline-flex rounded-full bg-selat-muda px-2.5 py-0.5 text-[12.5px] font-medium text-selat-gelap">Objektif 1 kajian JS-SEZ</p>
+          <h1 className="mt-2.5 text-[30px] leading-[1.05] text-navy sm:text-[42px]">Peta pemain industri tempatan</h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">Siapa pemain industri, di mana lokasinya dan dalam sektor apa. Senarai calon pembekal daripada direktori awam.</p>
         </div>
-        <div className="text-[12px] leading-relaxed text-[#cfd9e6] sm:text-right">
+        <div className="text-[12.5px] leading-relaxed text-ink-2 sm:text-right">
           <div>Universiti Teknologi Malaysia untuk BPEN Johor</div>
           <div>Data: Master List v3 (3 Dis 2026) · Lapisan 1</div>
         </div>
       </header>
 
       {/* KPI */}
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
         <Kpi label="Jumlah syarikat dalam skop" nilai={fmt(stat.n)} nota="Calon pembekal di Malaysia (lima lingkaran)" />
         <Kpi label="Syarikat di Johor" nilai={pct(stat.johor, stat.n)} nota={`${fmt(stat.johor)} syarikat · ${fmt(stat.l1)} dalam zon JS-SEZ (L1)`} />
         <Kpi label="Syarikat hinterland" nilai={fmt(stat.hinter)} nota="L3 + L4 + L5 (Melaka, N. Sembilan, Selangor, KL, Pahang)" />
@@ -124,16 +124,16 @@ export default function Dashboard() {
       </div>
 
       {/* Peta + panel */}
-      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-        <section className="relative flex h-[520px] flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line sm:h-[640px] xl:h-[720px]">
+      <div className="mb-5 grid gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <section className="relative flex h-[520px] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-18px_rgb(11_37_69/0.35)] sm:h-[640px] xl:h-[720px]">
           <div className="z-10 flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
-            <h2 className="mr-auto text-[17px] font-semibold text-navy">
+            <h2 className="mr-auto text-[17px] text-navy">
               {dalamJohor ? 'Johor: 10 daerah dan zon JS-SEZ' : 'Semenanjung Malaysia: syarikat ikut negeri'}
             </h2>
             {dalamJohor && (
-              <button onClick={() => pilih({ jenis: 'malaysia' })} className="rounded-md border border-line px-3 py-1.5 text-[13px] font-medium hover:bg-[#eef1f5]">← Kembali ke Malaysia</button>
+              <button onClick={() => pilih({ jenis: 'malaysia' })} className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-kabus">Kembali ke Malaysia</button>
             )}
-            <div className="flex rounded-lg bg-[#f2f4f7] p-0.5" role="group" aria-label="Warna peta">
+            <div className="flex rounded-lg bg-kabus p-0.5 ring-1 ring-line" role="group" aria-label="Warna peta">
               <button className={btn(mod === 'bilangan')} onClick={() => setMod('bilangan')}>Bilangan</button>
               <button className={btn(mod === 'lingkaran')} onClick={() => setMod('lingkaran')}>Lingkaran</button>
             </div>
@@ -141,7 +141,7 @@ export default function Dashboard() {
           <div className="relative min-h-0 flex-1">
             <PetaMalaysia syarikat={data} pilihan={pilihan} onPilih={pilih} mod={mod} namaZon={namaZon} />
             {/* Legenda */}
-            <div className="absolute bottom-3 left-3 z-10 max-w-[330px] rounded-lg bg-white/95 p-3 text-[12px] shadow ring-1 ring-black/5">
+            <div className="absolute bottom-3 left-3 z-10 max-w-[330px] rounded-xl bg-white/95 p-3 text-[12px] shadow-[0_6px_20px_-8px_rgb(11_37_69/0.3)] ring-1 ring-line backdrop-blur">
               {mod === 'bilangan' ? (
                 <>
                   <div className="mb-1.5 font-semibold">Bilangan syarikat {dalamJohor ? 'ikut daerah' : 'ikut negeri'}</div>
@@ -168,31 +168,31 @@ export default function Dashboard() {
             </div>
             {!dalamJohor && (
               <button onClick={() => pilih({ jenis: 'negeri', nama: 'Johor' })}
-                className="absolute top-3 left-3 z-10 rounded-lg bg-navy px-3.5 py-2 text-[13px] font-semibold text-white shadow hover:bg-[#173d63]">
-                Zum ke Johor →
+                className="absolute top-3 left-3 z-10 rounded-lg bg-kren px-3.5 py-2 text-[13px] font-semibold text-navy shadow-[0_6px_16px_-6px_rgb(11_37_69/0.5)] transition-colors hover:bg-[#f0b456]">
+                Zum ke Johor
               </button>
             )}
           </div>
         </section>
 
         {/* Panel sisi */}
-        <aside className="flex h-[720px] min-h-0 flex-col rounded-xl bg-white p-5 shadow-sm ring-1 ring-line">
+        <aside className="flex h-[720px] min-h-0 min-w-0 flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
           <div className="text-[12px] text-ink-2">
             <button className="hover:underline" onClick={() => pilih({ jenis: 'malaysia' })}>Malaysia</button>
             {dalamJohor && <> › <button className="hover:underline" onClick={() => pilih({ jenis: 'negeri', nama: 'Johor' })}>Johor</button></>}
           </div>
           <div className="mt-1 flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-[22px] leading-tight font-bold text-navy">{tajukPanel.t}</h2>
+              <h2 className="text-[24px] leading-tight font-bold break-words text-navy">{tajukPanel.t}</h2>
               <div className="text-[13px] text-ink-2">{tajukPanel.sub}</div>
             </div>
             <div className="text-right">
-              <div className="tnum text-[28px] leading-none font-bold text-navy">{fmt(rekodPilihan.length)}</div>
+              <div className="font-display tnum text-[34px] leading-none font-bold text-navy">{fmt(rekodPilihan.length)}</div>
               <div className="text-[12px] text-ink-2">syarikat · {pct(rekodPilihan.length, stat.n)} daripada jumlah</div>
             </div>
           </div>
           {zonRasmi && (
-            <div className="mt-2 rounded-md bg-[#f2f7fd] px-3 py-2 text-[12px] text-ink-2">
+            <div className="mt-2 rounded-lg bg-selat-muda px-3 py-2 text-[12px] text-ink-2">
               Zon utama JS-SEZ berkaitan (MIDA): <b className="text-ink">{zonRasmi.join('; ')}</b>
             </div>
           )}
@@ -200,7 +200,7 @@ export default function Dashboard() {
           <div className="mt-3 flex gap-1 border-b border-line">
             {(['sektor', 'direktori'] as const).map((t) => (
               <button key={t} onClick={() => setTab(t)}
-                className={`-mb-px border-b-2 px-3 py-2 text-[14px] font-medium ${tab === t ? 'border-l1 text-navy' : 'border-transparent text-ink-2 hover:text-ink'}`}>
+                className={`-mb-px border-b-2 px-3 py-2 text-[14px] font-medium ${tab === t ? 'border-selat text-navy' : 'border-transparent text-ink-2 hover:text-ink'}`}>
                 {t === 'sektor' ? 'Pecahan sektor' : 'Direktori calon pembekal'}
               </button>
             ))}
@@ -215,7 +215,7 @@ export default function Dashboard() {
                     return (
                       <li key={s} className="grid grid-cols-[110px_1fr_76px] sm:grid-cols-[150px_1fr_84px] items-center gap-2 text-[13px]">
                         <span className={`truncate ${s === 'Belum dipetakan' ? 'text-ink-2 italic' : ''}`}>{s}</span>
-                        <span className="h-3.5 rounded-r-[4px]" style={{ width: `${(n / maksSek) * 100}%`, minWidth: n ? 2 : 0, background: s === 'Belum dipetakan' ? 'var(--color-lx)' : 'var(--color-l1)' }} />
+                        <span className="h-3.5 rounded-r-[4px]" style={{ width: `${(n / maksSek) * 100}%`, minWidth: n ? 2 : 0, background: s === 'Belum dipetakan' ? 'var(--color-lx)' : 'var(--color-selat)' }} />
                         <span className="tnum text-right">{n ? <>{fmt(n)} <span className="text-[11px] text-ink-2">({pct(n, rekodPilihan.length, 0)})</span></> : <span className="text-ink-2">–</span>}</span>
                       </li>
                     );
@@ -224,11 +224,11 @@ export default function Dashboard() {
 
                 {pilihan.jenis === 'malaysia' && (
                   <div className="mt-5">
-                    <h3 className="mb-2 text-[13px] font-semibold text-ink-2 uppercase">Ikut negeri</h3>
+                    <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Ikut negeri</h3>
                     <ul className="divide-y divide-line text-[13px]">
                       {stat.negeri.map(([ng, n]) => (
                         <li key={ng}>
-                          <button onClick={() => pilih({ jenis: 'negeri', nama: ng })} className="flex w-full items-center justify-between px-1 py-1.5 hover:bg-[#f7f9fb]">
+                          <button onClick={() => pilih({ jenis: 'negeri', nama: ng })} className="flex w-full items-center justify-between px-1 py-1.5 hover:bg-kabus">
                             <span>{ng} <span className="text-[11px] text-ink-2">· {NEGERI_LINGKARAN[ng]}</span></span>
                             <span className="tnum">{fmt(n)} <span className="text-ink-2">({pct(n, stat.n)})</span></span>
                           </button>
@@ -241,14 +241,14 @@ export default function Dashboard() {
                 {dalamJohor && (
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <div>
-                      <h3 className="mb-2 text-[13px] font-semibold text-ink-2 uppercase">Zon JS-SEZ (L1)</h3>
+                      <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Zon JS-SEZ (L1)</h3>
                       <ul className="text-[13px]">
                         {zonMeta.zon.map((z) => {
                           const n = data.filter((d) => d.z === z.key).length;
                           const aktif = pilihan.jenis === 'zon' && pilihan.key === z.key;
                           return (
                             <li key={z.key}>
-                              <button onClick={() => pilih({ jenis: 'zon', key: z.key })} className={`flex w-full justify-between gap-2 rounded px-1.5 py-1 text-left hover:bg-[#f2f7fd] ${aktif ? 'bg-[#e6f0fc] font-semibold' : ''}`}>
+                              <button onClick={() => pilih({ jenis: 'zon', key: z.key })} className={`flex w-full justify-between gap-2 rounded px-1.5 py-1 text-left hover:bg-kabus ${aktif ? 'bg-selat-muda font-semibold text-selat-gelap' : ''}`}>
                                 <span>{z.nama}</span><span className="tnum">{fmt(n)}</span>
                               </button>
                             </li>
@@ -257,21 +257,21 @@ export default function Dashboard() {
                       </ul>
                     </div>
                     <div>
-                      <h3 className="mb-2 text-[13px] font-semibold text-ink-2 uppercase">Daerah</h3>
+                      <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Daerah</h3>
                       <ul className="text-[13px]">
                         {meta.daerahJohor.map((dn) => {
                           const n = data.filter((d) => d.d === dn).length;
                           const aktif = pilihan.jenis === 'daerah' && pilihan.nama === dn;
                           return (
                             <li key={dn}>
-                              <button onClick={() => pilih({ jenis: 'daerah', nama: dn })} className={`flex w-full justify-between rounded px-1.5 py-1 hover:bg-[#f2f7fd] ${aktif ? 'bg-[#e6f0fc] font-semibold' : ''}`}>
+                              <button onClick={() => pilih({ jenis: 'daerah', nama: dn })} className={`flex w-full justify-between rounded px-1.5 py-1 hover:bg-kabus ${aktif ? 'bg-selat-muda font-semibold text-selat-gelap' : ''}`}>
                                 <span>{dn}</span><span className="tnum">{fmt(n)}</span>
                               </button>
                             </li>
                           );
                         })}
                         <li>
-                          <button onClick={() => pilih({ jenis: 'johor-belum' })} className={`flex w-full justify-between rounded px-1.5 py-1 text-ink-2 italic hover:bg-[#f2f7fd] ${pilihan.jenis === 'johor-belum' ? 'bg-[#e6f0fc] font-semibold' : ''}`}>
+                          <button onClick={() => pilih({ jenis: 'johor-belum' })} className={`flex w-full justify-between rounded px-1.5 py-1 text-ink-2 italic hover:bg-kabus ${pilihan.jenis === 'johor-belum' ? 'bg-selat-muda font-semibold text-selat-gelap' : ''}`}>
                             <span>Zon belum ditentukan</span><span className="tnum">{fmt(stat.belum)}</span>
                           </button>
                         </li>
@@ -288,7 +288,7 @@ export default function Dashboard() {
       </div>
 
       {/* Carta sokongan */}
-      <div className="mb-4 grid gap-4 xl:grid-cols-2">
+      <div className="mb-5 grid gap-5 xl:grid-cols-2">
         <Kad tajuk="Syarikat ikut sektor dan lingkaran" sub={<>Semua {fmt(stat.n)} syarikat dalam skop. Setiap bar menunjukkan pecahan lingkaran dalam sektor; sektor disusun ikut jumlah.</>}>
           <div className="mb-4"><Legenda /></div>
           <CartaSektorLingkaran data={data} sektor={sektorSemua} />
@@ -299,7 +299,7 @@ export default function Dashboard() {
       </div>
 
       {/* Dapatan & penafian */}
-      <div className="mb-4 grid gap-4 xl:grid-cols-[1fr_1.3fr]">
+      <div className="mb-5 grid gap-5 xl:grid-cols-[1fr_1.3fr]">
         <Kad tajuk="Dapatan awal" sub="Dikira terus daripada data; tertakluk kepada liputan sumber.">
           <ul className="space-y-3 text-[14px] leading-snug">
             <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Johor mewakili <b>{pct(stat.johor, stat.n)}</b> ({fmt(stat.johor)}) daripada {fmt(stat.n)} syarikat dalam skop; {fmt(stat.l1)} berada dalam zon JS-SEZ (L1).</span></li>

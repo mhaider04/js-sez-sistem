@@ -29,8 +29,8 @@ export default async function SenaraiProfil({ searchParams }: { searchParams: Pr
       <ul className="max-h-[70vh] divide-y divide-line overflow-y-auto pr-1">
         {data.map((p) => (
           <li key={p.id}>
-            <Link href={`/padanan/profil/${p.id}/`} className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-[#f5f8fb]">
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[12px] font-bold text-white ${j === 'pks' ? 'bg-[#0b5d6b]' : 'bg-[#257de0]'}`}>
+            <Link href={`/padanan/profil/${p.id}/`} className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-kabus">
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[12px] font-bold text-white ${j === 'pks' ? 'bg-selat' : 'bg-navy'}`}>
                 {p.nama.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}
               </span>
               <span className="min-w-0 flex-1">
@@ -65,12 +65,22 @@ export default async function SenaraiProfil({ searchParams }: { searchParams: Pr
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
-      <header className="mb-5">
-        <h1 className="text-[22px] font-bold text-navy">Profil syarikat</h1>
-        <p className="mt-1 max-w-3xl text-[14px] text-ink-2">
-          {pks.length} PKS dan {mnc.length} MNC. Profil awal dibina daripada data soal selidik platform padanan; setiap syarikat boleh mengemas kini profil sendiri.
-          PKS menyenaraikan sijil yang dimiliki, MNC menyenaraikan keperluan pembekal.
-        </p>
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-line pb-5">
+        <div className="min-w-0 max-w-3xl">
+          <h1 className="text-[28px] leading-[1.1] text-navy sm:text-[34px]">Profil syarikat</h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+            Profil awal dibina daripada data soal selidik platform padanan; setiap syarikat boleh mengemas kini profil sendiri.
+            PKS menyenaraikan sijil yang dimiliki, MNC menyenaraikan keperluan pembekal.
+          </p>
+        </div>
+        <dl className="flex gap-8">
+          {[[pks.length, 'PKS'], [mnc.length, 'MNC']].map(([n, l]) => (
+            <div key={l} className="flex flex-col-reverse">
+              <dt className="mt-1 text-[13px] text-ink-2">profil {l}</dt>
+              <dd className="font-display tnum text-[40px] leading-none font-bold text-navy">{n}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
       <form className="mb-5 flex flex-col gap-2 sm:flex-row" role="search">
@@ -99,7 +109,7 @@ export default async function SenaraiProfil({ searchParams }: { searchParams: Pr
       <div className="mt-5">
         <Kad tajuk="Pentadbir: tambah syarikat baharu" id="tambah">
           <p className="mb-3 text-[13px] text-ink-2">Untuk PKS atau MNC yang belum ada dalam senarai. Selepas ditambah, lengkapkan profilnya.</p>
-          {ralat === 'nama' && <p role="alert" className="mb-3 text-[13px] text-[#a33a2b]">Sila isi nama syarikat.</p>}
+          {ralat === 'nama' && <p role="alert" className="mb-3 text-[13px] text-[#a3352a]">Sila isi nama syarikat.</p>}
           <div className="grid gap-3 lg:grid-cols-2">
             <Daftar j="pks" />
             <Daftar j="mnc" />

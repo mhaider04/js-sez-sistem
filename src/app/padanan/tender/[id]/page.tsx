@@ -34,7 +34,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
 
   const Baris = ({ c }: { c: (typeof calon)[number] }) => (
     <li>
-      <Link href={`/padanan/profil/${c.p.id}/`} className="block rounded-lg border border-line px-4 py-3 transition hover:border-[#257de0]">
+      <Link href={`/padanan/profil/${c.p.id}/`} className="block rounded-lg border border-line px-4 py-3 transition-colors hover:border-selat hover:bg-kabus/60">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="min-w-0 text-[14px] font-semibold break-words">{c.p.nama}</span>
           <span className="text-[12.5px] text-ink-2">{[c.p.sektor, c.p.lokasi || c.p.negeri].filter(Boolean).join(' · ')}</span>
@@ -52,18 +52,18 @@ export default async function HalamanTender({ params, searchParams }: Param) {
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
-      <Link href="/padanan/tender/" className="text-[13px] text-[#257de0] hover:underline">← Semua tender</Link>
+      <Link href="/padanan/tender/" className="text-[13px] text-selat hover:underline">← Semua tender</Link>
       <header className="mt-2 mb-5">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="min-w-0 text-[24px] font-bold break-words text-navy">{t.tajuk}</h1>
+          <h1 className="min-w-0 text-[26px] leading-[1.15] break-words text-navy sm:text-[32px]">{t.tajuk}</h1>
           <Pil nada={st.nada}>{st.teks}</Pil>
         </div>
         <p className="mt-1 text-[13.5px] text-ink-2">
-          Dibuka oleh <Link href={`/padanan/profil/${t.profil_id}/`} className="font-medium text-[#257de0] hover:underline">{t.mnc}</Link>
+          Dibuka oleh <Link href={`/padanan/profil/${t.profil_id}/`} className="font-medium text-selat hover:underline">{t.mnc}</Link>
         </p>
       </header>
-      {simpan && <p className="mb-4 rounded-lg bg-[#e5f4ec] px-4 py-2.5 text-[13.5px] text-[#1f7a4d]">Tender disimpan.</p>}
-      {ralat === 'tajuk' && <p role="alert" className="mb-4 rounded-lg bg-[#fbe9e6] px-4 py-2.5 text-[13.5px] text-[#a33a2b]">Sila isi produk atau barangan yang diperlukan.</p>}
+      {simpan && <p className="mb-4 rounded-xl bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Tender disimpan.</p>}
+      {ralat === 'tajuk' && <p role="alert" className="mb-4 rounded-xl bg-[#fbe9e6] px-4 py-2.5 text-[13.5px] text-[#a3352a]">Sila isi produk atau barangan yang diperlukan.</p>}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="grid min-w-0 gap-5">
@@ -103,7 +103,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
               </form>
             </div>
             <details className="mt-4">
-              <summary className="cursor-pointer text-[13px] font-medium text-[#257de0]">Sunting tender</summary>
+              <summary className="cursor-pointer text-[13px] font-medium text-selat">Sunting tender</summary>
               <div className="mt-3"><BorangTender t={t} /></div>
             </details>
           </Kad>
@@ -119,7 +119,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
                 return (
                   <li key={m.id} className="rounded-lg border border-line px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link href={`/padanan/profil/${m.pks_id}/`} className="min-w-0 text-[14px] font-semibold break-words hover:text-[#257de0]">{m.pks}</Link>
+                      <Link href={`/padanan/profil/${m.pks_id}/`} className="min-w-0 text-[14px] font-semibold break-words hover:text-selat">{m.pks}</Link>
                       {c && t.sijil_wajib.length > 0 && (
                         <Pil nada={c.s.lengkap ? 'ok' : c.s.dipenuhi.length ? 'amaran' : 'bahaya'}>
                           {c.s.lengkap ? 'Sijil wajib dipenuhi' : `Kurang: ${c.s.kurang.join(', ')}`}

@@ -10,8 +10,8 @@ export type Pilihan =
 export type ModWarna = 'bilangan' | 'lingkaran';
 
 
-// Ramp jujukan biru (light -> dark); 0 = tiada rekod
-export const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#1b64be', '#0e3d7e'];
+// Ramp jujukan teal-laut (light -> dark); 0 = tiada rekod
+export const RAMP = ['#d6ecea', '#a6d6d1', '#69b8b3', '#2f9592', '#13706f', '#0b4a57'];
 export const KELAS_NEGERI = [1, 200, 500, 1000, 2000];
 export const KELAS_DAERAH = [1, 50, 100, 250, 500];
 export const TIADA = '#e6eaef';

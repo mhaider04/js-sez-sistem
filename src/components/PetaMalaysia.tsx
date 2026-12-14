@@ -224,7 +224,7 @@ export default function PetaMalaysia({
       for (const f of geo.zon_label.features) {
         const k = f.properties!.key as string;
         tambah(pt(f), `<span class="tnum">${fmt(bil.z.get(k) ?? 0)}</span>`,
-          'pointer-events-none rounded-full bg-[#0e3d7e] px-1.5 py-px text-[11px] font-bold text-white shadow');
+          'pointer-events-none rounded-full bg-navy px-1.5 py-px text-[11px] font-bold text-white shadow');
       }
     }
   }, [pilihan, mod, sedia, geo, bil]);

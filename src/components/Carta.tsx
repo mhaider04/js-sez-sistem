@@ -8,7 +8,7 @@ type Tip = { x: number; y: number; tajuk: string; baris: [string, string][] } | 
 function Tooltip({ tip }: { tip: Tip }) {
   if (!tip) return null;
   return (
-    <div className="pointer-events-none fixed z-50 min-w-44 rounded-md bg-white px-3 py-2 text-[13px] shadow-lg ring-1 ring-black/10"
+    <div className="pointer-events-none fixed z-50 min-w-44 rounded-lg bg-white px-3 py-2 text-[13px] shadow-[0_10px_28px_-10px_rgb(11_37_69/0.4)] ring-1 ring-line"
       style={{ left: tip.x + 14, top: tip.y + 14 }}>
       <div className="mb-1 font-semibold">{tip.tajuk}</div>
       {tip.baris.map(([a, b]) => (
@@ -43,7 +43,7 @@ export function CartaSektorLingkaran({ data, sektor }: { data: Syarikat[]; sekto
   }, [data, sektor]);
   return (
     <div>
-      <div className="mb-2 grid grid-cols-[100px_1fr_44px] sm:grid-cols-[170px_1fr_56px] gap-3 text-[11px] font-semibold uppercase tracking-wide text-ink-2"><span /><span>Komposisi lingkaran (100%)</span><span className="text-right">Jumlah</span></div>
+      <div className="mb-2 grid grid-cols-[100px_1fr_44px] sm:grid-cols-[170px_1fr_56px] gap-3 text-[12px] font-medium text-ink-2"><span /><span>Komposisi lingkaran (100%)</span><span className="text-right">Jumlah</span></div>
       <div className="space-y-[7px]">
         {baris.map((b) => (
           <div key={b.s} className="grid grid-cols-[100px_1fr_44px] sm:grid-cols-[170px_1fr_56px] items-center gap-3 text-[13px]">
@@ -79,7 +79,7 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
 
   return (
     <div>
-      <div className="mb-2 grid grid-cols-[100px_1fr_70px] sm:grid-cols-[170px_1fr_120px] gap-3 text-[11px] font-semibold uppercase tracking-wide text-ink-2">
+      <div className="mb-2 grid grid-cols-[100px_1fr_70px] sm:grid-cols-[170px_1fr_120px] gap-3 text-[12px] font-medium text-ink-2">
         <span /> <span>Bilangan di Johor</span><span className="text-right">% sektor di Johor</span>
       </div>
       <div className="space-y-[7px]">
@@ -92,7 +92,7 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
             onMouseLeave={() => setTip(null)}>
             <div className="truncate text-right" title={b.s}>{b.s}</div>
             <div className="flex items-center gap-2">
-              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${Math.max((b.johor / maks) * 88, 0.5)}%`, background: 'var(--color-l1)' }} />
+              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${Math.max((b.johor / maks) * 88, 0.5)}%`, background: 'var(--color-selat)' }} />
               <span className="tnum font-medium">{fmt(b.johor)}</span>
             </div>
             <div className="tnum text-right">

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const TAB = [
-  { href: '/padanan/profil/', label: 'Profil syarikat', nota: 'PKS & MNC' },
+  { href: '/padanan/profil/', label: 'Profil syarikat', nota: 'PKS dan MNC' },
   { href: '/padanan/tender/', label: 'Paparan MNC', nota: 'buka tender' },
   { href: '/padanan/pks/', label: 'Paparan PKS', nota: 'lihat peluang' },
   { href: '/padanan/analisis/', label: 'Analisis padanan', nota: 'data soal selidik' },
@@ -13,8 +13,8 @@ const TAB = [
 export default function TabPadanan() {
   const laluan = usePathname() ?? '';
   return (
-    <div className="sticky top-12 z-20 border-b border-line bg-white">
-      <div className="mx-auto flex h-11 max-w-[1880px] items-stretch gap-1 overflow-x-auto px-4 sm:px-6" role="tablist">
+    <div className="sticky top-[55px] z-20 border-b border-line bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-12 max-w-[1880px] items-stretch gap-1 overflow-x-auto px-4 sm:gap-2 sm:px-6" role="tablist">
         {TAB.map((t) => {
           const aktif = laluan.startsWith(t.href.replace(/\/$/, ''));
           return (
@@ -23,10 +23,11 @@ export default function TabPadanan() {
               href={t.href}
               role="tab"
               aria-selected={aktif}
-              className={`flex items-center gap-1.5 border-b-[3px] px-3 text-[13.5px] whitespace-nowrap transition ${aktif ? 'border-[#257de0] font-semibold text-navy' : 'border-transparent text-ink-2 hover:text-ink'}`}
+              className={`relative flex items-center gap-2 px-3 text-[14px] whitespace-nowrap transition-colors ${aktif ? 'font-semibold text-navy' : 'text-ink-2 hover:text-ink'}`}
             >
               {t.label}
-              <span className="hidden text-[11.5px] font-normal text-ink-2 lg:inline">· {t.nota}</span>
+              <span className={`hidden rounded-full px-2 py-0.5 text-[11.5px] font-normal lg:inline ${aktif ? 'bg-selat-muda text-selat-gelap' : 'bg-kabus text-ink-2'}`}>{t.nota}</span>
+              <span className={`absolute inset-x-2 bottom-0 h-[3px] rounded-t-full ${aktif ? 'bg-selat' : 'bg-transparent'}`} aria-hidden />
             </Link>
           );
         })}
