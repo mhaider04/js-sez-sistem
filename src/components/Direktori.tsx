@@ -35,7 +35,7 @@ export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; s
   const paparan = tapis.slice(hal * SAIZ_HALAMAN, (hal + 1) * SAIZ_HALAMAN);
   const adaTapis = cari || sektor || kumpulan || iso || eks;
 
-  const pilihCls = 'h-9 min-w-0 rounded-lg border border-line bg-white px-2 text-sm text-ink focus:border-selat focus:outline-none focus:ring-3 focus:ring-selat/15';
+  const pilihCls = 'h-9 min-w-0 rounded-lg border border-line bg-white px-2 text-sm text-ink focus:border-navy-2 focus:outline-none focus:ring-3 focus:ring-navy-2/15';
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="grid grid-cols-2 gap-2">

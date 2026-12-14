@@ -11,7 +11,7 @@ export type ModWarna = 'bilangan' | 'lingkaran';
 
 
 // Ramp jujukan teal-laut (light -> dark); 0 = tiada rekod
-export const RAMP = ['#d6ecea', '#a6d6d1', '#69b8b3', '#2f9592', '#13706f', '#0b4a57'];
+export const RAMP = ['#dfe8f3', '#b2c7e2', '#7b9fcd', '#4675b0', '#1d4f8c', '#002b5b'];
 export const KELAS_NEGERI = [1, 200, 500, 1000, 2000];
 export const KELAS_DAERAH = [1, 50, 100, 250, 500];
 export const TIADA = '#e6eaef';

@@ -107,7 +107,7 @@ export default function PetaMalaysia({
       });
       map.addLayer({
         id: 'zon-line', type: 'line', source: 'zon', layout: { visibility: 'none' },
-        paint: { 'line-color': '#0b2340', 'line-width': 2, 'line-dasharray': [2, 1.2] },
+        paint: { 'line-color': '#d4a800', 'line-width': 2, 'line-dasharray': [2, 1.2] },
       });
       for (const s of ['negeri', 'daerah']) {
         map.addLayer({

@@ -92,7 +92,7 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
             onMouseLeave={() => setTip(null)}>
             <div className="truncate text-right" title={b.s}>{b.s}</div>
             <div className="flex items-center gap-2">
-              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${Math.max((b.johor / maks) * 88, 0.5)}%`, background: 'var(--color-selat)' }} />
+              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${Math.max((b.johor / maks) * 88, 0.5)}%`, background: 'var(--color-navy)' }} />
               <span className="tnum font-medium">{fmt(b.johor)}</span>
             </div>
             <div className="tnum text-right">

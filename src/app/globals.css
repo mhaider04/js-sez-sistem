@@ -2,22 +2,22 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 @theme {
-  --font-sans: var(--font-plex), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-plex), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
 
-  /* Selat Tebrau: laut dalam, air pelabuhan, kren kontena */
-  --color-ink: #0f1d2c;
-  --color-ink-2: #536173;
-  --color-page: #eff2f6;
-  --color-line: #dbe2ea;
-  --color-navy: #0b2545;
-  --color-navy-2: #143a66;
-  --color-selat: #0e7c7b;
-  --color-selat-gelap: #0a5f5e;
-  --color-selat-muda: #e2f1f0;
-  --color-kren: #e9a23b;
-  --color-kren-muda: #fbefd9;
-  --color-kabus: #f6f8fa;
+  /* Biru Johor + emas (ikut reka bentuk Johor Connect) */
+  --color-ink: #0b1b2f;
+  --color-ink-2: #5b6b82;
+  --color-page: #f4f6fa;
+  --color-line: #e2e8f0;
+  --color-navy: #002b5b;
+  --color-navy-2: #0b3f7a;
+  --color-selat: #0f766e;
+  --color-selat-gelap: #0b5a54;
+  --color-selat-muda: #e1f3ef;
+  --color-kren: #ffd700;
+  --color-kren-muda: #fff6c7;
+  --color-kabus: #f6f8fb;
 
   /* Warna data lingkaran (kekal) */
   --color-l1: #257de0;
@@ -29,10 +29,14 @@
 }
 
 html, body { background: var(--color-page); color: var(--color-ink); }
-body { font-feature-settings: "ss02" 1; }
-h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
-h1 { font-weight: 700; }
-h2 { font-weight: 650; }
+body { font-feature-settings: "cv11" 1, "ss01" 1; }
+h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
+h1 { font-weight: 900; }
+h2 { font-weight: 800; }
+/* Label kecil gaya Johor Connect */
+.label-kecil { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Jalur emas penyerlah tajuk */
+.serlah { background: var(--color-kren); padding: 0 .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .tnum { font-variant-numeric: tabular-nums; }
 .maplibregl-ctrl-attrib { font-size: 11px; }
 
@@ -41,10 +45,13 @@ h2 { font-weight: 650; }
   background-image: repeating-linear-gradient(90deg, var(--color-kren) 0 18px, transparent 18px 26px);
 }
 
-:focus-visible { outline: 2px solid var(--color-selat); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; border-radius: 6px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 ::selection { background: var(--color-kren-muda); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+:root { --tinggi-nav: 108px; }
+@media (min-width: 1024px) { :root { --tinggi-nav: 68px; } }
