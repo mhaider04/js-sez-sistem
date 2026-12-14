@@ -5,6 +5,19 @@ import { fmt, type Syarikat } from '@/lib/data';
 
 const SAIZ_HALAMAN = 50;
 
+// Eksport senarai yang ditapis sebagai CSV (UTF-8 dengan BOM supaya Excel membaca huruf dengan betul).
+function eksportCsv(rekod: Syarikat[]) {
+  const q = (v: unknown) => { const x = String(v ?? ''); return /[",\n;]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+  const kepala = ['Nama syarikat', 'Negeri', 'Bandar', 'Daerah', 'Zon JS-SEZ', 'Lingkaran', 'Sektor', 'Kumpulan industri', 'ISO 9001', 'Sedia eksport', 'Sumber'];
+  const baris = rekod.map((r) => [r.n, r.ng, r.b, r.d, r.z, r.l, r.s, r.k, r.iso ? 'Ya' : '', r.eks ? 'Ya' : '', r.src.join('; ')]);
+  const teks = '\ufeff' + [kepala, ...baris].map((b) => b.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([teks], { type: 'text/csv;charset=utf-8' }));
+  a.download = `direktori_pembekal_JS-SEZ_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
 export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; sektorRasmi: string[] }) {
   const [cari, setCari] = useState('');
   const [sektor, setSektor] = useState('');
@@ -57,6 +70,8 @@ export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; s
               className="text-l1 underline-offset-2 hover:underline">Kosongkan tapisan</button>
           )}
           <span className="tnum ml-auto text-ink-2">{fmt(tapis.length)} rekod</span>
+          <button onClick={() => eksportCsv(tapis)} disabled={tapis.length === 0} title="Muat turun senarai yang ditapis sebagai CSV"
+            className="rounded-md border border-line bg-white px-2.5 py-1 text-[13px] hover:bg-[#f7f9fb] disabled:opacity-40">Eksport CSV</button>
         </div>
       </div>
 

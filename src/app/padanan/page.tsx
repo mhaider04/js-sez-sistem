@@ -11,7 +11,7 @@ export default function Padanan() {
       src="/padanan-app.html"
       title="Platform Padanan PKS–MNC JS-SEZ"
       className="block w-full border-0"
-      style={{ height: 'calc(100dvh - 3rem)' }}
+      style={{ height: 'calc(100dvh - 3.5rem)' }}
     />
   );
 }
