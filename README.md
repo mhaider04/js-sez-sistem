@@ -56,4 +56,5 @@ semua sesi lama terbatal secara automatik. Untuk ujian tempatan: `KATA_LALUAN=..
 - `/padanan/pks/`: simulasi sisi PKS. Pilih PKS, lihat tender dibuka dan keperluan umum MNC dengan semakan sijil (✓/✗), dan nyatakan atau tarik balik minat (jadual `demo_minat`). MNC melihat PKS yang berminat pada halaman tender.
 - `/padanan/analisis/`: aplikasi analisis padanan sedia ada (`templates/padanan.html`).
 - Data: Neon Postgres (env `DATABASE_URL`), jadual `demo_profil`, `demo_sijil`, `demo_tender`, `demo_meta` (dicipta automatik). Fail sijil: Vercel Blob peribadi (env `BLOB_READ_WRITE_TOKEN`), dihidangkan melalui `/api/fail-sijil/<id>`.
+- Tender contoh demo: 30 tender dalam `data-src/tender_contoh.json` (dibina daripada kategori perolehan, sijil dan zon MNC dalam soal selidik) dimasukkan sekali sahaja dengan `contoh = true` dan dilabel "Contoh demo". Pentadbir boleh membuang semuanya di tab Paparan MNC; ia tidak dimasukkan semula selagi penanda `tender_contoh` ada dalam `demo_meta`.
 - Ujian tempatan tanpa Neon/Blob: `DB_PGLITE=<folder> STORAN_LOKAL=<folder> KATA_LALUAN=... npm run dev`.

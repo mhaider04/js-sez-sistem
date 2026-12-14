@@ -83,3 +83,12 @@ export function PilihSenarai({ nama, pilihan, terpilih, label }: { nama: string;
     </fieldset>
   );
 }
+
+// Penanda tender contoh demo: dibina untuk demonstrasi, bukan tender sebenar MNC.
+export function LabelContoh() {
+  return (
+    <span title="Tender contoh untuk demo platform, bukan tender sebenar MNC" className="inline-block rounded-full border border-dashed border-kren bg-kren-muda px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap text-[#8a5300]">
+      Contoh demo
+    </span>
+  );
+}

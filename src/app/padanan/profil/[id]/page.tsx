@@ -5,7 +5,7 @@ import { adaStoran } from '@/lib/storan';
 import {
   JENIS_SIJIL, KATEGORI, NEGERI, SAIZ, SEKTOR, satuProfil, semakSijil, semuaTender, sijilAktif, sijilProfil, statusTender, tarikhBM,
 } from '@/lib/profil';
-import { Kad, Kosong, Medan, Pil, PilihSenarai, PilihSijil, butangBahaya, butangKedua, butangUtama, kelasInput } from '@/components/ProfilUI';
+import { Kad, Kosong, LabelContoh, Medan, Pil, PilihSenarai, PilihSijil, butangBahaya, butangKedua, butangUtama, kelasInput } from '@/components/ProfilUI';
 import { buangSijil, kemasProfil, padamProfil, tambahSijil } from '../tindakan';
 
 export const dynamic = 'force-dynamic';
@@ -200,6 +200,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                     <Link href={`/padanan/tender/${t.id}/`} className="block rounded-lg border border-line px-4 py-3 transition-colors hover:border-selat hover:bg-kabus/60">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
+                        {t.contoh && <LabelContoh />}
                         <Pil nada={s.lengkap ? 'ok' : 'amaran'}>{s.lengkap ? 'Semua sijil wajib dipenuhi' : 'Hampir sepadan'}</Pil>
                       </div>
                       <div className="mt-1 text-[12.5px] text-ink-2">
@@ -224,6 +225,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                     <li key={t.id}>
                       <Link href={`/padanan/tender/${t.id}/`} className="flex flex-wrap items-center gap-2 rounded-lg border border-line px-4 py-3 transition-colors hover:border-selat hover:bg-kabus/60">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
+                        {t.contoh && <LabelContoh />}
                         <Pil nada={st.nada}>{st.teks}</Pil>
                         {t.tarikh_tutup && <span className="text-[12.5px] text-ink-2">tutup {tarikhBM(t.tarikh_tutup)}</span>}
                       </Link>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { minatTender, satuTender, semakSijil, semuaSijil, senaraiProfil, statusTender, tarikhBM } from '@/lib/profil';
-import { Kad, Kosong, Pil, butangBahaya, butangKedua } from '@/components/ProfilUI';
+import { Kad, Kosong, LabelContoh, Pil, butangBahaya, butangKedua } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
 import { padamTender, togolTender } from '../../profil/tindakan';
 
@@ -56,6 +56,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
       <header className="mt-2 mb-5">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="min-w-0 text-[26px] leading-[1.15] break-words text-navy sm:text-[32px]">{t.tajuk}</h1>
+          {t.contoh && <LabelContoh />}
           <Pil nada={st.nada}>{st.teks}</Pil>
         </div>
         <p className="mt-1 text-[13.5px] text-ink-2">

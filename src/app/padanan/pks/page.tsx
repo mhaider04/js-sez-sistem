@@ -4,7 +4,7 @@ import {
   satuProfil, semakSijil, semuaMinat, semuaTender, senaraiProfil, sijilAktif, sijilProfil, statusTender, tarikhBM,
   type Profil, type Tender,
 } from '@/lib/profil';
-import { Kad, Kosong, Pil, butangBahaya, butangKedua, butangUtama, kelasInput } from '@/components/ProfilUI';
+import { Kad, Kosong, LabelContoh, Pil, butangBahaya, butangKedua, butangUtama, kelasInput } from '@/components/ProfilUI';
 import { nyatakanMinat, tarikMinat } from '../profil/tindakan';
 
 export const dynamic = 'force-dynamic';
@@ -116,6 +116,7 @@ export default async function PaparanPks({ searchParams }: { searchParams: Promi
                   <li key={t.id} id={`t${t.id}`} className="scroll-mt-32 rounded-lg border border-line p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="min-w-0 text-[15px] font-semibold break-words">{t.tajuk}</span>
+                      {t.contoh && <LabelContoh />}
                       {t.sijil_wajib.length > 0 && <Pil nada={LABEL[tahap].nada}>{LABEL[tahap].teks}</Pil>}
                       {m && <Pil nada="info">Minat dinyatakan</Pil>}
                     </div>

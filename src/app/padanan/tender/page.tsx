@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { satuProfil, semakSijil, semuaMinat, semuaSijil, semuaTender, senaraiProfil, statusTender, tarikhBM, type Tender } from '@/lib/profil';
-import { Kad, Kosong, Pil, butangKedua, kelasInput } from '@/components/ProfilUI';
+import { Kad, Kosong, LabelContoh, Pil, butangBahaya, butangKedua, kelasInput } from '@/components/ProfilUI';
 import BorangTender from '@/components/BorangTender';
+import { buangTenderContoh } from '../profil/tindakan';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Paparan MNC · Sistem Rantaian Bekalan JS-SEZ' };
@@ -21,6 +22,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
   const bilCalon = (wajib: string[]) => pks.filter((p) => semakSijil(wajib, sijil.filter((s) => s.profil_id === p.id)).lengkap).length;
   const dibuka = tender.filter((t) => statusTender(t).teks === 'Dibuka');
   const lain = tender.filter((t) => statusTender(t).teks !== 'Dibuka');
+  const bilContoh = tender.filter((t) => t.contoh).length;
 
   const Baris = ({ t }: { t: Tender }) => {
     const st = statusTender(t);
@@ -30,6 +32,7 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
         <Link href={`/padanan/tender/${t.id}/`} className="block rounded-lg border border-line bg-white px-4 py-3.5 transition-colors hover:border-selat hover:bg-kabus/60">
           <div className="flex flex-wrap items-center gap-2">
             <span className="min-w-0 text-[15px] font-semibold break-words text-ink">{t.tajuk}</span>
+            {t.contoh && <LabelContoh />}
             <Pil nada={st.nada}>{st.teks}</Pil>
             {s ? (
               <Pil nada={s.lengkap ? 'ok' : s.dipenuhi.length ? 'amaran' : 'bahaya'}>
@@ -55,6 +58,21 @@ export default async function Perolehan({ searchParams }: { searchParams: Promis
         <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">
           Simulasi perolehan: MNC membuka tender bagi produk atau barangan yang diperlukan, dan melihat calon PKS serta PKS yang menyatakan minat. PKS melihat tender ini di tab Paparan PKS.
         </p>
+        {bilContoh > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-dashed border-kren bg-kren-muda/50 px-4 py-3 text-[13.5px]">
+            <LabelContoh />
+            <span className="min-w-0 flex-1 text-ink">
+              {bilContoh} tender bertanda ini ialah contoh untuk demo, dibina daripada kategori perolehan, sijil dan zon MNC dalam soal selidik. Ia bukan tender sebenar.
+            </span>
+            <details className="shrink-0">
+              <summary className="cursor-pointer text-[13px] font-medium text-[#a3352a]">Pentadbir: buang semua contoh</summary>
+              <form action={buangTenderContoh} className="mt-2 flex flex-wrap items-center gap-2">
+                <span className="text-[12.5px] text-ink-2">Minat PKS pada tender contoh turut dipadam.</span>
+                <button className={butangBahaya}>Ya, buang {bilContoh} tender contoh</button>
+              </form>
+            </details>
+          </div>
+        )}
       </header>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">

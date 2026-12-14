@@ -33,12 +33,12 @@ export type Sijil = {
 export type Tender = {
   id: number; profil_id: number; tajuk: string; penerangan: string | null; kuantiti: string | null;
   lokasi: string | null; sijil_wajib: string[]; tarikh_tutup: string | null; status: 'Dibuka' | 'Ditutup';
-  dicipta: string; mnc?: string;
+  dicipta: string; mnc?: string; contoh: boolean;
 };
 
 const PROFIL = `id, jenis, nama, sektor, negeri, lokasi, perihal, produk, kapasiti, eksport, keperluan_sijil, keperluan_lain, kod, sumber, kategori, saiz, dikemaskini::text`;
 const SIJIL = `id, profil_id, jenis, no_sijil, badan, tarikh_luput::text, fail_path, fail_nama, sumber`;
-const TENDER = `t.id, t.profil_id, t.tajuk, t.penerangan, t.kuantiti, t.lokasi, t.sijil_wajib, t.tarikh_tutup::text, t.status, t.dicipta::text`;
+const TENDER = `t.id, t.profil_id, t.tajuk, t.penerangan, t.kuantiti, t.lokasi, t.sijil_wajib, t.tarikh_tutup::text, t.status, t.dicipta::text, t.contoh`;
 
 export const senaraiProfil = () => q<Profil>(`SELECT ${PROFIL} FROM demo_profil ORDER BY lower(nama)`);
 export const satuProfil = async (id: number) => (await q<Profil>(`SELECT ${PROFIL} FROM demo_profil WHERE id = $1`, [id]))[0];

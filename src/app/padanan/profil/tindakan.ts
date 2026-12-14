@@ -142,6 +142,13 @@ export async function padamTender(tenderId: number) {
   redirect(`${TENDER}/`);
 }
 
+// Pentadbir: buang semua tender contoh demo sekali gus (minat berkaitan ikut terpadam). Tidak dimasukkan semula.
+export async function buangTenderContoh() {
+  await q('DELETE FROM demo_tender WHERE contoh');
+  revalidatePath('/padanan', 'layout');
+  redirect(`${TENDER}/`);
+}
+
 // Simulasi PKS: nyatakan atau tarik balik minat pada tender yang dibuka.
 export async function nyatakanMinat(pksId: number, tenderId: number, f: FormData) {
   const [ok] = await q<{ ok: number }>(
