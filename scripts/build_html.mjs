@@ -21,8 +21,9 @@ const esc = (s) => s.replace(/<\/script/gi, '<\\/script');
 
 const html = `<!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(rd('src/app/icon.svg').trim())}">
 <title>Peta Pemain Industri Tempatan JS-SEZ</title>
-<meta name="claude:search" content="Dashboard peta interaktif pemain industri tempatan bagi rantaian bekalan Zon Ekonomi Khas Johor-Singapura. Pengguna klik negeri, daerah atau zon untuk melihat pecahan sektor dan direktori calon pembekal. Peta choropleth, kad KPI dan carta bar bertindan dalam tema biru tua. Juga dikenali sebagai peta rantaian bekalan atau direktori pembekal.">
+<meta name="claude:search" content="Dashboard peta interaktif pemain industri tempatan bagi rantaian bekalan Zon Ekonomi Khas Johor-Singapura. Pengguna klik negeri, daerah atau zon untuk melihat pecahan sektor dan direktori calon pembekal. Peta choropleth, kad KPI dan carta bar bertindan dalam tema cerah. Juga dikenali sebagai peta rantaian bekalan atau direktori pembekal.">
 <style>${rd('standalone/maplibre-gl.css')}</style>
 <style>${rd('standalone/.out.css')}</style>
 </head><body class="font-sans antialiased"><div id="root"></div>

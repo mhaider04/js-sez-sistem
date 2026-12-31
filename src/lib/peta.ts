@@ -10,11 +10,11 @@ export type Pilihan =
 export type ModWarna = 'bilangan' | 'lingkaran';
 
 
-// Ramp jujukan teal-laut (light -> dark); 0 = tiada rekod
-export const RAMP = ['#dfe8f3', '#b2c7e2', '#7b9fcd', '#4675b0', '#1d4f8c', '#002b5b'];
+// Ramp jujukan biru (light -> dark); 0 = tiada rekod
+export const RAMP = ['#d9e6f0', '#aac6dc', '#74a0c4', '#4a7fab', '#2a6396', '#17405f'];
 export const KELAS_NEGERI = [1, 200, 500, 1000, 2000];
 export const KELAS_DAERAH = [1, 50, 100, 250, 500];
-export const TIADA = '#e6eaef';
+export const TIADA = '#e4e8ea';
 
 /** Kelas warna: guna kelas tetap bagi data penuh; bila ditapis, skala ikut nilai tertinggi. */
 export function kelasIkut(maks: number, lalai: number[]) {

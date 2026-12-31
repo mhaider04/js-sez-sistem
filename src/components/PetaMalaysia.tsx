@@ -82,7 +82,7 @@ export default function PetaMalaysia({
       style: {
         version: 8,
         sources: {},
-        layers: [{ id: 'laut', type: 'background', paint: { 'background-color': '#eaf1f8' } }],
+        layers: [{ id: 'laut', type: 'background', paint: { 'background-color': '#f1f4f6' } }],
       },
       bounds: PANDANGAN_MY,
       fitBoundsOptions: { padding: 24 },
@@ -111,18 +111,18 @@ export default function PetaMalaysia({
       });
       map.addLayer({
         id: 'zon-line', type: 'line', source: 'zon', layout: { visibility: 'none' },
-        paint: { 'line-color': '#d4a800', 'line-width': 2, 'line-dasharray': [2, 1.2] },
+        paint: { 'line-color': '#c8402f', 'line-width': 2, 'line-dasharray': [2, 1.2] },
       });
       for (const s of ['negeri', 'daerah']) {
         map.addLayer({
           id: `${s}-hover`, type: 'line', source: s,
           layout: { visibility: s === 'negeri' ? 'visible' : 'none' },
-          paint: { 'line-color': '#0e2a47', 'line-width': ['case', ['boolean', ['feature-state', 'pilih'], false], 3, ['boolean', ['feature-state', 'hover'], false], 2, 0] },
+          paint: { 'line-color': '#1d2730', 'line-width': ['case', ['boolean', ['feature-state', 'pilih'], false], 3, ['boolean', ['feature-state', 'hover'], false], 2, 0] },
         });
       }
       map.addLayer({
         id: 'zon-pilih', type: 'line', source: 'zon', layout: { visibility: 'none' },
-        paint: { 'line-color': '#0e2a47', 'line-width': ['case', ['boolean', ['feature-state', 'pilih'], false], 3, 0] },
+        paint: { 'line-color': '#1d2730', 'line-width': ['case', ['boolean', ['feature-state', 'pilih'], false], 3, 0] },
       });
       setSedia(true);
     });
@@ -218,7 +218,7 @@ export default function PetaMalaysia({
       markers.current.push(new maplibregl.Marker({ element: el }).setLngLat(lnglat).addTo(map));
     };
     const pt = (f: GeoJSON.Feature) => (f.geometry as GeoJSON.Point).coordinates as [number, number];
-    const kelasLabel = 'pointer-events-none text-center leading-tight text-[12px] font-semibold text-[#0e2a47] rounded-md bg-white/85 px-1.5 py-0.5';
+    const kelasLabel = 'pointer-events-none text-center leading-tight text-[12px] font-semibold text-[#1d2730] rounded-md bg-white/85 px-1.5 py-0.5';
     if (!johor) {
       for (const f of geo.negeri_label.features) {
         const n = f.properties!.negeri as string;
@@ -227,23 +227,23 @@ export default function PetaMalaysia({
         const off: Record<string, [number, number]> = { 'Kuala Lumpur': [0.45, 0.1], Selangor: [-0.3, 0.35] };
         const [x, y] = pt(f);
         const [dx, dy] = off[n] ?? [0, 0];
-        tambah([x + dx, y + dy], `${n}<br><span class="tnum font-bold text-[14px]">${fmt(b)}</span>`, kelasLabel);
+        tambah([x + dx, y + dy], `${n}<br><span class="tnum font-semibold text-[14px]">${fmt(b)}</span>`, kelasLabel);
       }
     } else {
       if (mod === 'bilangan') {
         for (const f of geo.daerah_label.features) {
           const n = f.properties!.daerah as string;
           const b = bil.d.get(n) ?? 0;
-          const off: Record<string, [number, number]> = { 'Johor Bahru': [0.06, 0.2], Kulai: [-0.13, 0.13], Pontian: [-0.02, 0.05] };
+          const off: Record<string, [number, number]> = { 'Johor Bahru': [0.06, 0.2], Kulai: [-0.13, 0.13], Pontian: [-0.02, 0.05], Muar: [0.05, -0.07] };
           const [x, y] = pt(f);
           const [dx, dy] = off[n] ?? [0, 0];
-          tambah([x + dx, y + dy], `${n}<br><span class="tnum font-bold text-[13px]">${fmt(b)}</span>`, kelasLabel);
+          tambah([x + dx, y + dy], `${n}<br><span class="tnum font-semibold text-[13px]">${fmt(b)}</span>`, kelasLabel);
         }
       }
       for (const f of geo.zon_label.features) {
         const k = f.properties!.key as string;
         tambah(pt(f), `<span class="tnum">${fmt(bil.z.get(k) ?? 0)}</span>`,
-          'pointer-events-none rounded-full bg-navy px-1.5 py-px text-[11px] font-bold text-white shadow');
+          'pointer-events-none rounded bg-ink px-1.5 py-px text-[12px] font-semibold text-white');
       }
     }
   }, [pilihan, mod, sedia, geo, bil, kelasNegeri, kelasDaerah]);

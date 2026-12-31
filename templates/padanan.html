@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototaip Platform Padanan PKS–MNC JS-SEZ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f1d2c;--muted:#536173;--line:#dbe2ea;--bg:#eff2f6;--card:#fff;--brand:#0e7c7b;--brand2:#e2f1f0;--navy:#0b2545;--kren:#e9a23b;--kabus:#f6f8fa;
---ok:#0a5f5e;--okbg:#e2f1f0;--warn:#8a5300;--warnbg:#fbefd9;--bad:#a3352a;--badbg:#fbe9e6;--info:#143a66;--infobg:#e7edf6;
---display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif}
+:root{--ink:#1d2730;--muted:#55626d;--line:#d9e0e5;--bg:#f5f7f8;--card:#fff;--brand:#1f4e79;--brand2:#e6eef5;--navy:#1f4e79;--kabus:#f1f4f6;
+--ok:#1a604f;--okbg:#e3f1ec;--warn:#7a5200;--warnbg:#faf0da;--bad:#a13325;--badbg:#f9e9e6;--info:#1f4e79;--infobg:#e6eef5;
+--display:"Public Sans","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--bg)}
+body{margin:0;font:14px/1.5 "Public Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--bg)}
 header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header h1{font:650 18px/1.2 var(--display);letter-spacing:-.01em;margin:0}
+header h1{font:600 18px/1.2 var(--display);letter-spacing:-.01em;margin:0}
 header .sub{font-size:12px;opacity:.75}
-header .badge{margin-left:auto;background:#ffffff1f;border-radius:999px;padding:3px 8px;font-size:12px}
+header .badge{margin-left:auto;background:#ffffff1f;border-radius:4px;padding:3px 8px;font-size:12px}
 nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 16px;overflow-x:auto}
-nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:var(--navy);border-bottom-color:var(--brand);font-weight:600}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
 nav button:hover{color:var(--ink)}
 main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
 .grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .g2{grid-template-columns:minmax(320px,420px) minmax(0,1fr)}
 @media(max-width:900px){.g2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.card h2{font:650 16.5px/1.3 var(--display);letter-spacing:-.01em;color:var(--navy);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card h2{font:600 17px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink);margin:0 0 12px}
 .card h3{font-size:13.5px;margin:16px 0 6px;color:var(--ink);font-weight:600}
-.kpi .n{font:700 34px/1.05 var(--display);letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .n{font:600 30px/1.05 var(--display);letter-spacing:-.02em;color:var(--ink)}
 .kpi .l{color:var(--muted);font-size:12.5px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
-select,input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+select,input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:100%}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;margin:1px 3px 1px 0;background:#eef0f4;color:var(--ink);white-space:nowrap}
+.pill{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;margin:1px 3px 1px 0;background:#eef0f4;color:var(--ink);white-space:nowrap}
 .p-ok{background:var(--okbg);color:var(--ok)} .p-warn{background:var(--warnbg);color:var(--warn)}
 .p-bad{background:var(--badbg);color:var(--bad)} .p-info{background:var(--infobg);color:var(--info)}
 .p-brand{background:var(--brand2);color:var(--brand)}
@@ -44,7 +44,7 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--kabus)}
 .bar{height:8px;background:#edf0f3;border-radius:4px;overflow:hidden;min-width:70px}
 .bar>i{display:block;height:100%;background:var(--brand)}
 .score{font-weight:700;font-size:15px}
-.match{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.match{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px;background:#fff}
 .match .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .match .name{font-weight:600;font-size:14.5px}
 .match .why{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;font-size:12.5px}
@@ -54,7 +54,7 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--kabus)}
 .kv{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:4px 10px;font-size:13px}
 .kv dd{overflow-wrap:anywhere}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
-.matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.matrix{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:6px;background:#fff}
 .matrix table{width:auto}
 .matrix th.rot{height:150px;white-space:nowrap;vertical-align:bottom;padding:4px}
 .matrix th.rot div{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--ink);font-size:12px;max-height:145px;overflow:hidden}
@@ -64,9 +64,9 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--kabus)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .gapbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:center;font-size:12.5px}
 .gapbar>*{min-width:0}
-.hb{display:flex;align-items:center;gap:6px;min-width:0}.hb .bar{flex:1;height:12px;min-width:24px}.hb>span{flex:none;min-width:2ch;text-align:right}.hb .bar>i.alt{background:#d98b2b}
-.note{background:var(--infobg);border-radius:6px;padding:10px 12px;font-size:12.5px;color:#2b3f6b}
-.adm{border:1px dashed #b9c2d3;border-radius:8px;padding:10px 12px;margin-top:12px;background:#fbfcfe}
+.hb{display:flex;align-items:center;gap:6px;min-width:0}.hb .bar{flex:1;height:12px;min-width:24px}.hb>span{flex:none;min-width:2ch;text-align:right}.hb .bar>i.alt{background:#c9952a}
+.note{background:var(--infobg);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--ink)}
+.adm{border:1px dashed #b9c2d3;border-radius:6px;padding:10px 12px;margin-top:12px;background:#fbfcfe}
 .adm button{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid #c9ced8;background:#fff;border-radius:5px;cursor:pointer;margin:3px 4px 0 0}
 .adm button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .list-s{max-height:62vh;overflow:auto}
@@ -355,11 +355,11 @@ function vSup() {
 /* ---------- Paparan: Matriks ---------- */
 function matriks() {
   const idx = {}; ALL.forEach(r => idx[r.s.id + '|' + r.m.id] = r);
-  const color = r => !r ? '#f3f4f6' : r.status === 'Layak' ? `rgba(31,122,77,${0.35 + 0.65*r.score/100})` : r.status === 'Hampir layak' ? `rgba(217,139,43,${0.3 + 0.6*r.score/100})` : 'rgba(163,58,43,.28)';
+  const color = r => !r ? '#f3f4f6' : r.status === 'Layak' ? `rgba(31,122,99,${0.35 + 0.65*r.score/100})` : r.status === 'Hampir layak' ? `rgba(201,149,42,${0.3 + 0.6*r.score/100})` : 'rgba(161,51,37,.28)';
   const rows = [...S].sort((a,b) => (b.skorKesediaan??0) - (a.skorKesediaan??0));
   $('#v-matriks').innerHTML = `
   <div class="card" style="margin-bottom:12px"><h2>Matriks padanan: ${S.length} pembekal × ${M.length} MNC</h2>
-   <div class="legend"><span><i style="background:rgba(31,122,77,.9)"></i>Layak</span><span><i style="background:rgba(217,139,43,.8)"></i>Hampir layak</span><span><i style="background:rgba(163,58,43,.28)"></i>Jurang besar</span><span><i style="background:#f3f4f6"></i>Kategori tidak sepadan</span></div>
+   <div class="legend"><span><i style="background:rgba(31,122,99,.9)"></i>Layak</span><span><i style="background:rgba(201,149,42,.8)"></i>Hampir layak</span><span><i style="background:rgba(161,51,37,.28)"></i>Jurang besar</span><span><i style="background:#f3f4f6"></i>Kategori tidak sepadan</span></div>
    <div class="small muted">Nombor dalam petak ialah skor padanan. Klik petak untuk melihat padanan tersebut. Baris disusun mengikut skor kesediaan.</div></div>
   <div class="matrix"><table><thead><tr><th style="position:sticky;left:0;z-index:2">Pembekal \\ MNC</th>${M.map(m => `<th class="rot"><div title="${esc(m.nama)}">${esc(m.nama.replace(/ Sdn Bhd.*| \(M\).*|Malaysia /g,''))}</div></th>`).join('')}</tr></thead>
   <tbody>${rows.map(s => `<tr><td class="n" title="${esc(s.nama)}">${esc(s.nama)} <span class="muted small">${s.skorKesediaan ?? '–'}/8</span></td>${M.map(m => { const r = idx[s.id+'|'+m.id]; return `<td class="c" data-m="${m.id}" style="background:${color(r)}" title="${esc(s.nama)} → ${esc(m.nama)}${r?': '+r.status+' ('+r.score+')':''}">${r ? r.score : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;

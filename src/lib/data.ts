@@ -37,10 +37,10 @@ export type Meta = {
 export type ZonMeta = { nota: string; zon: { key: string; nama: string; zonRasmi: string[] }[] };
 
 export const LINGKARAN = [
-  { key: 'L1', label: 'L1', nama: 'Zon JS-SEZ di Johor', warna: 'var(--color-l1)', hex: '#257de0' },
-  { key: 'L2', label: 'L2', nama: 'Johor di luar zon', warna: 'var(--color-l2)', hex: '#f47230' },
-  { key: 'L3', label: 'L3', nama: 'Melaka dan Negeri Sembilan', warna: 'var(--color-l3)', hex: '#00b894' },
-  { key: 'L4', label: 'L4', nama: 'Selangor dan Kuala Lumpur', warna: 'var(--color-l4)', hex: '#f2a600' },
+  { key: 'L1', label: 'L1', nama: 'Zon JS-SEZ di Johor', warna: 'var(--color-l1)', hex: '#2c6da8' },
+  { key: 'L2', label: 'L2', nama: 'Johor di luar zon', warna: 'var(--color-l2)', hex: '#cf6a3d' },
+  { key: 'L3', label: 'L3', nama: 'Melaka dan Negeri Sembilan', warna: 'var(--color-l3)', hex: '#1f9a7d' },
+  { key: 'L4', label: 'L4', nama: 'Selangor dan Kuala Lumpur', warna: 'var(--color-l4)', hex: '#c9952a' },
   { key: 'Belum ditentukan', label: 'Johor*', nama: 'Johor, zon belum ditentukan', warna: 'var(--color-lx)', hex: '#a3abb6' },
 ] as const;
 
