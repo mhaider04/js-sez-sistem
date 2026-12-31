@@ -5,35 +5,25 @@ import { fmt, type Syarikat } from '@/lib/data';
 
 const SAIZ_HALAMAN = 50;
 
-export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; sektorRasmi: string[] }) {
+export default function Direktori({ rekod }: { rekod: Syarikat[] }) {
   const [cari, setCari] = useState('');
-  const [sektor, setSektor] = useState('');
-  const [kumpulan, setKumpulan] = useState('');
   const [iso, setIso] = useState(false);
   const [eks, setEks] = useState(false);
   const [hal, setHal] = useState(0);
-
-  const kumpulanList = useMemo(() => [...new Set(rekod.map((r) => r.k))].sort((a, b) => a.localeCompare(b, 'ms')), [rekod]);
-  const sektorList = useMemo(() => {
-    const ada = new Set(rekod.map((r) => r.s));
-    return [...sektorRasmi, 'Belum dipetakan'].filter((s) => ada.has(s));
-  }, [rekod, sektorRasmi]);
 
   const tapis = useMemo(() => {
     const q = cari.trim().toLowerCase();
     return rekod
       .filter((r) => (!q || r.n.toLowerCase().includes(q) || (r.b ?? '').toLowerCase().includes(q))
-        && (!sektor || r.s === sektor) && (!kumpulan || r.k === kumpulan) && (!iso || r.iso) && (!eks || r.eks))
+        && (!iso || r.iso) && (!eks || r.eks))
       .sort((a, b) => a.n.localeCompare(b.n, 'ms'));
-  }, [rekod, cari, sektor, kumpulan, iso, eks]);
+  }, [rekod, cari, iso, eks]);
 
-  useEffect(() => setHal(0), [rekod, cari, sektor, kumpulan, iso, eks]);
-  useEffect(() => { if (sektor && !sektorList.includes(sektor)) setSektor(''); }, [sektorList, sektor]);
-  useEffect(() => { if (kumpulan && !kumpulanList.includes(kumpulan)) setKumpulan(''); }, [kumpulanList, kumpulan]);
+  useEffect(() => setHal(0), [rekod, cari, iso, eks]);
 
   const bilHal = Math.max(1, Math.ceil(tapis.length / SAIZ_HALAMAN));
   const paparan = tapis.slice(hal * SAIZ_HALAMAN, (hal + 1) * SAIZ_HALAMAN);
-  const adaTapis = cari || sektor || kumpulan || iso || eks;
+  const adaTapis = cari || iso || eks;
 
   const pilihCls = 'h-9 min-w-0 rounded-lg border border-line bg-white px-2 text-sm text-ink focus:border-navy-2 focus:outline-none focus:ring-3 focus:ring-navy-2/15';
   return (
@@ -41,19 +31,11 @@ export default function Direktori({ rekod, sektorRasmi }: { rekod: Syarikat[]; s
       <div className="grid grid-cols-2 gap-2">
         <input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari nama syarikat atau bandar…"
           aria-label="Cari syarikat" className={`${pilihCls} col-span-2`} />
-        <select value={sektor} onChange={(e) => setSektor(e.target.value)} aria-label="Tapis sektor" className={pilihCls}>
-          <option value="">Semua sektor</option>
-          {sektorList.map((s) => <option key={s}>{s}</option>)}
-        </select>
-        <select value={kumpulan} onChange={(e) => setKumpulan(e.target.value)} aria-label="Tapis kumpulan industri" className={pilihCls}>
-          <option value="">Semua kumpulan industri</option>
-          {kumpulanList.map((s) => <option key={s}>{s}</option>)}
-        </select>
         <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <label className="flex items-center gap-1.5"><input type="checkbox" checked={iso} onChange={(e) => setIso(e.target.checked)} className="size-4 accent-l1" />ISO 9001</label>
           <label className="flex items-center gap-1.5"><input type="checkbox" checked={eks} onChange={(e) => setEks(e.target.checked)} className="size-4 accent-l1" />Sedia eksport</label>
           {adaTapis && (
-            <button onClick={() => { setCari(''); setSektor(''); setKumpulan(''); setIso(false); setEks(false); }}
+            <button onClick={() => { setCari(''); setIso(false); setEks(false); }}
               className="text-l1 underline-offset-2 hover:underline">Kosongkan tapisan</button>
           )}
           <span className="tnum ml-auto text-ink-2">{fmt(tapis.length)} rekod</span>

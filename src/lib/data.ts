@@ -12,7 +12,15 @@ export type Syarikat = {
   iso: boolean;
   eks: boolean;
   src: string[];
+  pk: StatusPks;      // status PKS mengikut direktori sumber (bukan pengesahan kajian)
 };
+
+export type StatusPks = 'pks' | 'besar' | 'belum';
+export const STATUS_PKS: { key: StatusPks; nama: string }[] = [
+  { key: 'pks', nama: 'PKS mengikut sumber' },
+  { key: 'besar', nama: 'Syarikat besar mengikut sumber' },
+  { key: 'belum', nama: 'Status belum disahkan' },
+];
 
 export type Meta = {
   dijana: string;
