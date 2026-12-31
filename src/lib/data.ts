@@ -33,7 +33,6 @@ export const LINGKARAN = [
   { key: 'L2', label: 'L2', nama: 'Johor di luar zon', warna: 'var(--color-l2)', hex: '#f47230' },
   { key: 'L3', label: 'L3', nama: 'Melaka dan Negeri Sembilan', warna: 'var(--color-l3)', hex: '#00b894' },
   { key: 'L4', label: 'L4', nama: 'Selangor dan Kuala Lumpur', warna: 'var(--color-l4)', hex: '#f2a600' },
-  { key: 'L5', label: 'L5', nama: 'Pahang', warna: 'var(--color-l5)', hex: '#ee7fac' },
   { key: 'Belum ditentukan', label: 'Johor*', nama: 'Johor, zon belum ditentukan', warna: 'var(--color-lx)', hex: '#a3abb6' },
 ] as const;
 
@@ -43,7 +42,6 @@ export const NEGERI_LINGKARAN: Record<string, string> = {
   'Negeri Sembilan': 'L3',
   Selangor: 'L4',
   'Kuala Lumpur': 'L4',
-  Pahang: 'L5',
 };
 
 export const fmt = (n: number) => n.toLocaleString('ms-MY');

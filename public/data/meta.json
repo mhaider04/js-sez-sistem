@@ -1,13 +1,12 @@
 {
-  "dijana": "2026-12-08",
-  "failSumber": "Master_List_Pemain_Industri_JS-SEZ_Disatukan_v3_Pahang_3Dis2026.xlsx",
-  "jumlahBarisMaster": 5500,
-  "luarNegara": 125,
+  "dijana": "2026-12-31",
+  "failSumber": "Master_List_Pemain_Industri_JS-SEZ_Disatukan.xlsx",
+  "jumlahBarisMaster": 5426,
+  "luarNegara": 120,
   "dikecualikan": {
-    "Malaysia (negeri tidak dinyatakan)": 14,
-    "Pulau Pinang": 2
+    "Pulau Pinang": 4
   },
-  "jumlahSkop": 5359,
+  "jumlahSkop": 5302,
   "sektorRasmi": [
     "Pembuatan",
     "Logistik",

@@ -54,7 +54,7 @@ export default function Dashboard() {
     if (!data || !meta) return null;
     const n = data.length;
     const johor = data.filter((d) => d.ng === 'Johor');
-    const hinter = data.filter((d) => ['L3', 'L4', 'L5'].includes(d.l)).length;
+    const hinter = data.filter((d) => ['L3', 'L4'].includes(d.l)).length;
     const sek = countBy(data, (d) => d.s);
     const bilSektor = meta.sektorRasmi.filter((s) => (sek.get(s) ?? 0) > 0).length;
     const sekJohor = countBy(johor, (d) => d.s);
@@ -125,16 +125,16 @@ export default function Dashboard() {
           <div className="flex-1" />
           <div className="mt-6 border-t border-white/10 pt-4 text-[12px] leading-relaxed text-white/60">
             <div>Universiti Teknologi Malaysia untuk BPEN Johor</div>
-            <div>Data: Master List v3 (3 Dis 2026) · Lapisan 1</div>
+            <div>Data: Master List (15 Dis 2026) · Lapisan 1</div>
           </div>
         </aside>
       </div>
 
       {/* KPI */}
       <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Kpi utama label="Jumlah syarikat dalam skop" nilai={fmt(stat.n)} nota="Calon pembekal di Malaysia (lima lingkaran)" />
+        <Kpi utama label="Jumlah syarikat dalam skop" nilai={fmt(stat.n)} nota="Calon pembekal di Malaysia (lima negeri)" />
         <Kpi label="Syarikat di Johor" nilai={pct(stat.johor, stat.n)} nota={`${fmt(stat.johor)} syarikat · ${fmt(stat.l1)} dalam zon JS-SEZ (L1)`} />
-        <Kpi label="Syarikat hinterland" nilai={fmt(stat.hinter)} nota="L3 + L4 + L5 (Melaka, N. Sembilan, Selangor, KL, Pahang)" />
+        <Kpi label="Syarikat hinterland" nilai={fmt(stat.hinter)} nota="L3 + L4 (Melaka, N. Sembilan, Selangor, KL)" />
         <Kpi label="Sektor JS-SEZ diliputi" nilai={`${stat.bilSektor} / ${meta.sektorRasmi.length}`} nota={stat.sek.get('Belum dipetakan') ? `${fmt(stat.sek.get('Belum dipetakan')!)} rekod belum dipetakan ke sektor` : `Semua rekod dipetakan; ${fmt(stat.si)} oleh pasukan kajian (inferens)`} />
       </div>
 
@@ -170,7 +170,7 @@ export default function Dashboard() {
                 <>
                   <div className="mb-1.5 font-semibold">Lingkaran bekalan</div>
                   <ul className="space-y-0.5">
-                    {LINGKARAN.slice(0, 5).map((l) => (
+                    {LINGKARAN.filter((l) => l.key !== 'Belum ditentukan').map((l) => (
                       <li key={l.key} className="flex items-center gap-2"><span className="inline-block size-3 rounded-sm" style={{ background: l.warna }} /><b>{l.label}</b><span className="text-ink-2">{l.nama}</span></li>
                     ))}
                   </ul>
@@ -318,7 +318,7 @@ export default function Dashboard() {
         <Kad tajuk="Dapatan awal" sub="Dikira terus daripada data; tertakluk kepada liputan sumber.">
           <ul className="space-y-3 text-[14px] leading-snug [&>li]:rounded-r-xl [&>li]:border-l-4 [&>li]:px-4 [&>li]:py-3 [&>li:has(.tag-FAKTA)]:border-navy [&>li:has(.tag-FAKTA)]:bg-[#eef3fa] [&>li:has(.tag-INFERENS)]:border-kren [&>li:has(.tag-INFERENS)]:bg-kren-muda/60">
             <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Johor mewakili <b>{pct(stat.johor, stat.n)}</b> ({fmt(stat.johor)}) daripada {fmt(stat.n)} syarikat dalam skop; {fmt(stat.l1)} berada dalam zon JS-SEZ (L1).</span></li>
-            <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Hinterland bekalan (L3 + L4 + L5) mempunyai <b>{fmt(stat.hinter)}</b> syarikat.</span></li>
+            <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Hinterland bekalan (L3 + L4) mempunyai <b>{fmt(stat.hinter)}</b> syarikat.</span></li>
             <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Sektor Pembuatan merangkumi <b>{pct(pembuatan, stat.n)}</b> rekod.</span></li>
             <li className="flex gap-2"><Tag jenis="INFERENS" /><span>Antara sektor yang mempunyai sekurang-kurangnya 50 syarikat, bahagian di Johor paling rendah ialah {stat.rendah.map((r, i) => <span key={r.s}><b>{r.s}</b> ({(r.p * 100).toFixed(1)}%){i < stat.rendah.length - 2 ? ', ' : i === stat.rendah.length - 2 ? ' dan ' : ''}</span>)}. Ini mungkin menunjukkan pergantungan kepada pembekal luar Johor dalam sektor tersebut, tetapi perlu disahkan kerana liputan sumber tidak sekata.</span></li>
           </ul>
@@ -326,12 +326,12 @@ export default function Dashboard() {
         <Kad tajuk="Penafian dan nota liputan">
           <ul className="list-disc space-y-2 pl-5 text-[13.5px] leading-snug text-ink">
             <li>Senarai ini ialah <b>senarai calon</b> daripada direktori awam (MIDA, MPMA, MATRADE, SME Corp, JETCO dan lain-lain), <b>bukan senarai pembekal MNC yang disahkan</b>. Tiada hubungan bekalan sebenar dibayangkan.</li>
-            <li>Liputan sumber tidak sekata: {pct(pembuatan, stat.n)} rekod ialah Pembuatan, dan sebahagian besarnya plastik/pembungkusan kerana MPMA antara sumber terbesar. Pahang hanya diliputi MIDA dan MPMA, jadi bilangannya tidak boleh dibandingkan secara langsung dengan negeri lain.</li>
-            <li>Selangor, Kuala Lumpur dan Pahang <b>bukan sebahagian geografi JS-SEZ</b>; dimasukkan sebagai hinterland bekalan dalam negara.</li>
+            <li>Liputan sumber tidak sekata: {pct(pembuatan, stat.n)} rekod ialah Pembuatan, dan sebahagian besarnya plastik/pembungkusan kerana MPMA antara sumber terbesar.</li>
+            <li>Selangor dan Kuala Lumpur <b>bukan sebahagian geografi JS-SEZ</b>; dimasukkan sebagai hinterland bekalan dalam negara.</li>
             <li className="flex-wrap"><Tag jenis="ANDAIAN" /> Sempadan zon JS-SEZ pada peta ialah <b>anggaran</b> (tiada GeoJSON rasmi awam). Tujuh kumpulan zon dalam data dipadankan dengan sembilan zon utama JS-SEZ yang dinamakan oleh MIDA.</li>
-            {stat.si > 0 && <li><Tag jenis="INFERENS" /> {fmt(stat.si)} rekod tiada sektor JS-SEZ dalam Master List. Sektornya dipetakan oleh pasukan kajian berdasarkan kumpulan industri (dan nama syarikat bagi beberapa kes yang jelas), bukan daripada sumber asal.</li>}
+            {stat.si > 0 && <li><Tag jenis="INFERENS" /> {fmt(stat.si)} rekod tiada sektor JS-SEZ dalam sumber asal. Sektornya dipetakan oleh pasukan kajian berdasarkan kumpulan industri (dan nama syarikat bagi beberapa kes yang jelas), bukan oleh direktori sumber.</li>}
             <li><Tag jenis="ANDAIAN" /> Daerah bagi rekod Johor diterbitkan daripada zon, bandar dan poskod. {fmt(stat.belum)} rekod Johor tanpa bandar khusus dipaparkan sebagai “zon belum ditentukan” dan tidak dimasukkan ke mana-mana daerah.</li>
-            <li>Skop: {fmt(stat.n)} syarikat Malaysia. Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara, {fmt(meta.dikecualikan['Malaysia (negeri tidak dinyatakan)'])} rekod tanpa negeri dan {fmt(meta.dikecualikan['Pulau Pinang'])} rekod Pulau Pinang (luar lingkaran). Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
+            <li>Skop: {fmt(stat.n)} syarikat dalam lima negeri (Johor, Melaka, Negeri Sembilan, Selangor dan Kuala Lumpur). Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara{Object.entries(meta.dikecualikan).map(([ng, n]) => ` dan ${fmt(n)} rekod ${ng}`).join('')}. Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
           </ul>
         </Kad>
       </div>

@@ -4,8 +4,10 @@ Tukar Master List (xlsx) kepada JSON statik untuk dashboard.
 Guna:
     python3 scripts/build_data.py [laluan_xlsx]
 
-Lalai: ../Master_List_Pemain_Industri_JS-SEZ_Disatukan_v3_Pahang_3Dis2026.xlsx
-(fail asal berada dalam folder "Data Kajian", satu aras di atas folder Dashboard).
+Lalai: ../Master_List_Pemain_Industri_JS-SEZ_Disatukan.xlsx
+(kemas kini 15 Dis 2026, 5,426 baris; sumber yang sama dengan Bab 3 draf laporan akhir).
+
+Skop: lima negeri kajian (NEGERI_SKOP). Pahang dan negeri lain tidak dimasukkan (Dr. Haider, 31 Dis 2026).
 
 Fail xlsx TIDAK diubah. Semua pemetaan daerah di bawah ialah terbitan
 peraturan (bandar/poskod/zon), dan direkod dalam medan "asasDaerah".
@@ -19,8 +21,13 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_XLSX = ROOT.parent / "Master_List_Pemain_Industri_JS-SEZ_Disatukan_v3_Pahang_3Dis2026.xlsx"
+DEFAULT_XLSX = ROOT.parent / "Master_List_Pemain_Industri_JS-SEZ_Disatukan.xlsx"
 OUT = ROOT / "public" / "data"
+
+# Lima negeri kajian (Jadual 3.1 draf laporan akhir) -> lingkaran; Johor ikut lajur Lingkaran (L1/L2)
+NEGERI_SKOP = {
+    "Johor": None, "Melaka": "L3", "Negeri Sembilan": "L3", "Selangor": "L4", "Kuala Lumpur": "L4",
+}
 
 SEKTOR_RASMI = [
     "Pembuatan", "Logistik", "Tenaga", "Ekonomi Digital", "Ekonomi Hijau",
@@ -95,8 +102,8 @@ def main():
     jumlah_baris = len(df)
 
     my = df[df["Negara"] == "Malaysia"]
-    dikecuali = my[my["Negeri"].isin(["Malaysia (negeri tidak dinyatakan)", "Pulau Pinang"])]
-    skop = my[~my.index.isin(dikecuali.index)]
+    skop = my[my["Negeri"].isin(NEGERI_SKOP)]
+    dikecuali = my[~my.index.isin(skop.index)]
 
     syarikat = []
     for _, r in skop.iterrows():
@@ -119,7 +126,7 @@ def main():
             "b": bersih(r["Bandar / Daerah"]),
             "d": daerah,
             "z": zon_key,
-            "l": bersih(r["Lingkaran"]),
+            "l": NEGERI_SKOP[negeri] or bersih(r["Lingkaran"]),
             "s": sektor,
             "k": bersih(r["Kumpulan Industri"]) or "Belum dipetakan",
             "iso": bersih(r["ISO 9001"]) == "Ya",
@@ -145,10 +152,7 @@ def main():
         "failSumber": xlsx.name,
         "jumlahBarisMaster": jumlah_baris,
         "luarNegara": int((df["Negara"] != "Malaysia").sum()),
-        "dikecualikan": {
-            "Malaysia (negeri tidak dinyatakan)": int((dikecuali["Negeri"] == "Malaysia (negeri tidak dinyatakan)").sum()),
-            "Pulau Pinang": int((dikecuali["Negeri"] == "Pulau Pinang").sum()),
-        },
+        "dikecualikan": {str(k): int(v) for k, v in dikecuali["Negeri"].fillna("Negeri tidak dinyatakan").value_counts().items()},
         "jumlahSkop": len(syarikat),
         "sektorRasmi": SEKTOR_RASMI,
         "daerahJohor": DAERAH_JOHOR,
