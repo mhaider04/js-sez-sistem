@@ -12,7 +12,7 @@ const HALAMAN = [
 
 const PAPARAN = [
   { href: '/', label: 'BPENJ', nota: 'Paparan BPENJ: peta dan dashboard' },
-  { href: '/padanan/tender/', label: 'MNC', nota: 'Paparan MNC: buka dan urus tender' },
+  { href: '/padanan/mnc/', label: 'MNC', nota: 'Paparan MNC: masuk sebagai MNC, buka dan urus tender' },
   { href: '/padanan/pks/', label: 'PKS', nota: 'Paparan PKS: lihat tender berkaitan' },
 ];
 
@@ -20,6 +20,8 @@ export default function NavUtama() {
   const laluan = usePathname() ?? '/';
   if (laluan.startsWith('/masuk')) return null;
   const aktif = (href: string) => (href === '/' ? laluan === '/' : laluan.startsWith(href.replace(/\/$/, '')));
+  // Halaman tender ialah sebahagian daripada paparan MNC.
+  const paparanAktif = (href: string) => aktif(href) || (href === '/padanan/mnc/' && laluan.startsWith('/padanan/tender'));
   const pautan = (h: (typeof HALAMAN)[number]) => (
     <Link
       key={h.href}
@@ -51,8 +53,8 @@ export default function NavUtama() {
                 key={p.href}
                 href={p.href}
                 title={p.nota}
-                aria-current={aktif(p.href) ? 'page' : undefined}
-                className={`rounded px-3.5 py-1.5 text-[13px] font-medium transition-colors ${aktif(p.href) ? 'bg-navy text-white' : 'text-ink-2 hover:text-ink'}`}
+                aria-current={paparanAktif(p.href) ? 'page' : undefined}
+                className={`rounded px-3.5 py-1.5 text-[13px] font-medium transition-colors ${paparanAktif(p.href) ? 'bg-navy text-white' : 'text-ink-2 hover:text-ink'}`}
               >
                 {p.label}
               </Link>

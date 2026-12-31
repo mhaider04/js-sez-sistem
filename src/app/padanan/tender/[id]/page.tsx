@@ -8,7 +8,7 @@ import { padamTender, togolTender } from '../../profil/tindakan';
 
 export const dynamic = 'force-dynamic';
 
-type Param = { params: Promise<{ id: string }>; searchParams: Promise<{ simpan?: string; ralat?: string }> };
+type Param = { params: Promise<{ id: string }>; searchParams: Promise<{ mnc?: string; simpan?: string; ralat?: string }> };
 
 export async function generateMetadata({ params }: Param): Promise<Metadata> {
   const id = Number((await params).id);
@@ -21,7 +21,8 @@ export default async function HalamanTender({ params, searchParams }: Param) {
   if (!Number.isInteger(id)) notFound();
   const t = await satuTender(id);
   if (!t) notFound();
-  const { simpan, ralat } = await searchParams;
+  const { mnc, simpan, ralat } = await searchParams;
+  const pemilik = Number(mnc) === t.profil_id; // dilihat sebagai MNC yang membuka tender ini
   const [profil, sijil, minat] = await Promise.all([senaraiProfil(), semuaSijil(), minatTender(id)]);
   const st = statusTender(t);
 
@@ -52,7 +53,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
-      <Link href="/padanan/tender/" className="text-[13px] font-semibold text-navy-2 hover:underline">← Semua tender</Link>
+      <Link href={pemilik ? `/padanan/mnc/?mnc=${t.profil_id}` : '/padanan/tender/'} className="text-[13px] font-semibold text-navy-2 hover:underline">← {pemilik ? `Tender saya (${t.mnc})` : 'Semua tender'}</Link>
       <header className="mt-2 mb-5">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="min-w-0 text-[26px] leading-[1.2] break-words sm:text-[30px]">{t.tajuk}</h1>
@@ -63,7 +64,7 @@ export default async function HalamanTender({ params, searchParams }: Param) {
           Dibuka oleh <Link href={`/padanan/profil/${t.profil_id}/`} className="font-semibold text-navy-2 hover:underline">{t.mnc}</Link>
         </p>
       </header>
-      {simpan && <p className="mb-4 rounded-md bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Tender disimpan.</p>}
+      {simpan && <p className="mb-4 rounded-md bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Tender disimpan.{st.teks === 'Dibuka' && ` ${calon.length} PKS dalam kategori ini boleh melihatnya dalam Paparan PKS.`}</p>}
       {ralat === 'tajuk' && <p role="alert" className="mb-4 rounded-md bg-[#f9e9e6] px-4 py-2.5 text-[13.5px] text-[#a13325]">Sila isi produk atau barangan yang diperlukan.</p>}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -94,7 +95,8 @@ export default async function HalamanTender({ params, searchParams }: Param) {
               )}
             </dl>
           </Kad>
-          <Kad tajuk="MNC: urus tender">
+          {pemilik ? (
+          <Kad tajuk="Urus tender">
             <div className="flex flex-wrap gap-2">
               <form action={togolTender.bind(null, id)}>
                 <button className={butangKedua}>{t.status === 'Dibuka' ? 'Tutup tender' : 'Buka semula'}</button>
@@ -108,11 +110,14 @@ export default async function HalamanTender({ params, searchParams }: Param) {
               <div className="mt-3"><BorangTender t={t} /></div>
             </details>
           </Kad>
+          ) : (
+            <Link href={`/padanan/tender/${id}/?mnc=${t.profil_id}`} className={butangKedua}>Masuk sebagai {t.mnc} untuk mengurus tender</Link>
+          )}
         </div>
         <div className="grid min-w-0 gap-5">
         <Kad tajuk={`PKS yang menyatakan minat (${minat.length})`}>
           {minat.length === 0 ? (
-            <Kosong>Belum ada PKS yang menyatakan minat. PKS menyatakan minat melalui tab Paparan PKS.</Kosong>
+            <Kosong>Belum ada PKS yang menyatakan minat. PKS menyatakan minat melalui Paparan PKS.</Kosong>
           ) : (
             <ul className="grid gap-2">
               {minat.map((m) => {

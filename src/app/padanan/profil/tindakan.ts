@@ -21,10 +21,12 @@ const sijilLain = (f: FormData) =>
 
 const PROFIL = '/padanan/profil';
 const TENDER = '/padanan/tender';
+const MNC = '/padanan/mnc';
 
 function segar(id?: number) {
   revalidatePath(`${PROFIL}/`);
   revalidatePath(`${TENDER}/`);
+  revalidatePath(`${MNC}/`);
   if (id) revalidatePath(`${PROFIL}/${id}/`);
 }
 
@@ -100,9 +102,9 @@ export async function simpanTender(tenderId: number | null, f: FormData) {
     id = t.profil_id;
   }
   const [mnc] = Number.isInteger(id) ? await q<{ id: number }>(`SELECT id FROM demo_profil WHERE id = $1 AND jenis = 'mnc'`, [id]) : [];
-  if (!mnc) redirect(`${TENDER}/?ralat=mnc#buka`);
+  if (!mnc) redirect(`${MNC}/`);
   const tajuk = teks(f, 'tajuk', 200);
-  if (!tajuk) redirect(tenderId ? `${TENDER}/${tenderId}/?ralat=tajuk` : `${TENDER}/?ralat=tajuk&mnc=${id}#buka`);
+  if (!tajuk) redirect(tenderId ? `${TENDER}/${tenderId}/?mnc=${id}&ralat=tajuk` : `${MNC}/?mnc=${id}&ralat=tajuk#buka`);
   const nilai = [
     tajuk, teks(f, 'penerangan'), teks(f, 'kuantiti', 200), teks(f, 'lokasi', 200),
     [...senarai(f, 'sijil_wajib'), ...sijilLain(f)], tarikh(f, 'tarikh_tutup'),
@@ -124,7 +126,7 @@ export async function simpanTender(tenderId: number | null, f: FormData) {
   }
   segar(id);
   revalidatePath(`${TENDER}/${tid}/`);
-  redirect(`${TENDER}/${tid}/?simpan=1`);
+  redirect(`${TENDER}/${tid}/?mnc=${id}&simpan=1`);
 }
 
 export async function togolTender(tenderId: number) {
@@ -134,13 +136,13 @@ export async function togolTender(tenderId: number) {
   );
   segar(t?.profil_id);
   revalidatePath(`${TENDER}/${tenderId}/`);
-  redirect(`${TENDER}/${tenderId}/`);
+  redirect(t ? `${TENDER}/${tenderId}/?mnc=${t.profil_id}` : `${MNC}/`);
 }
 
 export async function padamTender(tenderId: number) {
   const [t] = await q<{ profil_id: number }>('DELETE FROM demo_tender WHERE id = $1 RETURNING profil_id', [tenderId]);
   segar(t?.profil_id);
-  redirect(`${TENDER}/`);
+  redirect(t ? `${MNC}/?mnc=${t.profil_id}&padam=1` : `${MNC}/`);
 }
 
 // Pentadbir: buang semua tender contoh demo sekali gus (minat berkaitan ikut terpadam). Tidak dimasukkan semula.
@@ -164,6 +166,7 @@ export async function nyatakanMinat(pksId: number, tenderId: number, f: FormData
     );
   }
   revalidatePath('/padanan/pks/');
+  revalidatePath(`${MNC}/`);
   revalidatePath(`${TENDER}/`);
   revalidatePath(`${TENDER}/${tenderId}/`);
   redirect(`/padanan/pks/?pks=${pksId}&minat=${ok ? 1 : 0}#t${tenderId}`);
@@ -172,6 +175,7 @@ export async function nyatakanMinat(pksId: number, tenderId: number, f: FormData
 export async function tarikMinat(pksId: number, tenderId: number) {
   await q('DELETE FROM demo_minat WHERE tender_id = $1 AND pks_id = $2', [tenderId, pksId]);
   revalidatePath('/padanan/pks/');
+  revalidatePath(`${MNC}/`);
   revalidatePath(`${TENDER}/`);
   revalidatePath(`${TENDER}/${tenderId}/`);
   redirect(`/padanan/pks/?pks=${pksId}#t${tenderId}`);

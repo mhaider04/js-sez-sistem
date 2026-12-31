@@ -107,7 +107,7 @@ async function benihProfil() {
 }
 
 // 30 tender CONTOH (bukan tender sebenar) untuk demo, dibina daripada kategori, sijil dan zon MNC dalam soal selidik.
-// Dimasukkan sekali sahaja; tarikh tutup dikira dari tarikh dimasukkan. Dibuang melalui butang pentadbir di tab Paparan MNC.
+// Dimasukkan sekali sahaja; tarikh tutup dikira dari tarikh dimasukkan. Dibuang melalui butang pentadbir di /padanan/tender/.
 type TC = { mnc: string; tajuk: string; penerangan: string; kategori: string[]; kuantiti: string; sijil: string[]; hari: number; status?: string };
 const SENARAI_TC = (tenderContoh as unknown as { tender: TC[] }).tender;
 async function benihTenderContoh() {
