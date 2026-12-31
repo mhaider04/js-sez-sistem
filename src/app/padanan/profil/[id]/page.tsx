@@ -48,6 +48,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
         <h1 className="min-w-0 text-[26px] leading-[1.2] break-words sm:text-[30px]">{p.nama}</h1>
         <Pil nada={pks ? 'ok' : 'info'}>{pks ? 'PKS' : 'MNC'}</Pil>
         <span className="text-[12.5px] text-ink-2">{p.sumber} · dikemas kini {tarikhBM(p.dikemaskini)}</span>
+        <Link href={pks ? `/padanan/pks/?pks=${id}` : `/padanan/mnc/?mnc=${id}`} className={`${butangKedua} sm:ml-auto`}>Masuk sebagai {pks ? 'PKS' : 'MNC'} ini</Link>
       </header>
 
       {baru && <p className="mb-4 rounded-md bg-biru-muda px-4 py-2.5 text-[13.5px] text-navy">Syarikat ditambah. Lengkapkan maklumat di bawah{pks ? ' dan tambah sijil.' : '.'}</p>}
@@ -214,16 +215,16 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
             )}
           </Kad>
         ) : (
-          <Kad tajuk={`Tender oleh syarikat ini (${tenderSendiri.length})`} tindakan={<Link href={`/padanan/tender/?mnc=${id}#buka`} className={butangKedua}>Buka tender baharu</Link>}>
+          <Kad tajuk={`Tender oleh syarikat ini (${tenderSendiri.length})`} tindakan={<Link href={`/padanan/mnc/?mnc=${id}&buka=1#buka`} className={butangKedua}>Buka tender baharu</Link>}>
             {tenderSendiri.length === 0 ? (
-              <Kosong>Belum ada tender. Tender dibuka di tab Perolehan MNC.</Kosong>
+              <Kosong>Belum ada tender.</Kosong>
             ) : (
               <ul className="grid gap-2">
                 {tenderSendiri.map((t) => {
                   const st = statusTender(t);
                   return (
                     <li key={t.id}>
-                      <Link href={`/padanan/tender/${t.id}/`} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
+                      <Link href={`/padanan/tender/${t.id}/?mnc=${id}`} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
                         {t.contoh && <LabelContoh />}
                         <Pil nada={st.nada}>{st.teks}</Pil>
