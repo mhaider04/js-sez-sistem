@@ -2,8 +2,9 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useState } from 'react';
-import { LINGKARAN, NEGERI_LINGKARAN, muatData, countBy, fmt, pct, type Meta, type Syarikat, type ZonMeta } from '@/lib/data';
-import { KELAS_DAERAH, KELAS_NEGERI, legendKelas, type ModWarna, type Pilihan } from '@/lib/peta';
+import { LINGKARAN, NEGERI_LINGKARAN, STATUS_PKS, muatData, countBy, fmt, pct, type Meta, type Syarikat, type ZonMeta } from '@/lib/data';
+import { KELAS_DAERAH, KELAS_NEGERI, kelasIkut, legendKelas, type ModWarna, type Pilihan } from '@/lib/peta';
+import BarPenapis, { TAPISAN_KOSONG, dalamLokasi, tapisRekod, type Tapisan } from './BarPenapis';
 import Direktori from './Direktori';
 import { CartaJohorSektor, CartaSektorLingkaran, Legenda } from './Carta';
 
@@ -39,6 +40,7 @@ export default function Dashboard() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [zonMeta, setZonMeta] = useState<ZonMeta | null>(null);
   const [pilihan, setPilihan] = useState<Pilihan>({ jenis: 'malaysia' });
+  const [tapisan, setTapisan] = useState<Tapisan>(TAPISAN_KOSONG);
   const [mod, setMod] = useState<ModWarna>('bilangan');
   const [tab, setTab] = useState<'sektor' | 'direktori'>('sektor');
 
@@ -66,16 +68,12 @@ export default function Dashboard() {
     return { n, si: data.filter((d) => d.si).length, johor: johor.length, hinter, bilSektor, sek, rendah, negeri, l1: data.filter((d) => d.l === 'L1').length, belum: johor.filter((d) => d.l === 'Belum ditentukan').length };
   }, [data, meta]);
 
-  const rekodPilihan = useMemo(() => {
-    if (!data) return [];
-    switch (pilihan.jenis) {
-      case 'malaysia': return data;
-      case 'negeri': return data.filter((d) => d.ng === pilihan.nama);
-      case 'daerah': return data.filter((d) => d.d === pilihan.nama);
-      case 'zon': return data.filter((d) => d.z === pilihan.key);
-      case 'johor-belum': return data.filter((d) => d.ng === 'Johor' && d.l === 'Belum ditentukan');
-    }
-  }, [data, pilihan]);
+  // rekodTapis: ikut penapis, semua lokasi (peta). rekodPilihan: ikut penapis dan lokasi (KPI, panel, direktori).
+  const rekodTapis = useMemo(() => tapisRekod(data ?? [], tapisan), [data, tapisan]);
+  const rekodPilihan = useMemo(() => rekodTapis.filter((d) => dalamLokasi(d, pilihan)), [rekodTapis, pilihan]);
+  const rekodSektor = useMemo(() => tapisRekod(data ?? [], tapisan, 'sektor').filter((d) => dalamLokasi(d, pilihan)), [data, tapisan, pilihan]);
+  const kelasNegeri = useMemo(() => kelasIkut(Math.max(0, ...countBy(rekodTapis, (d) => d.ng).values()), KELAS_NEGERI), [rekodTapis]);
+  const kelasDaerah = useMemo(() => kelasIkut(Math.max(0, ...countBy(rekodTapis, (d) => d.d).values()), KELAS_DAERAH), [rekodTapis]);
 
   if (!data || !meta || !stat || !zonMeta) {
     return <div className="grid h-screen place-items-center text-ink-2">Memuatkan data…</div>;
@@ -92,9 +90,17 @@ export default function Dashboard() {
     }
   })();
   const zonRasmi = pilihan.jenis === 'zon' ? zonMeta.zon.find((z) => z.key === pilihan.key)?.zonRasmi : null;
-  const sekPilihan = countBy(rekodPilihan, (d) => d.s);
+  const sekPilihan = countBy(rekodSektor, (d) => d.s);
+  const nPilihan = rekodPilihan.length;
+  const johorPilihan = rekodPilihan.filter((d) => d.ng === 'Johor');
+  const bilSektorPilihan = new Set(rekodPilihan.map((d) => d.s)).size;
+  const siPilihan = rekodPilihan.filter((d) => d.si).length;
+  const adaTapisan = !!(tapisan.sektor || tapisan.kumpulan || tapisan.pks);
+  const adaPenapis = adaTapisan || pilihan.jenis !== 'malaysia';
+  const negeriTapis = countBy(rekodTapis, (d) => d.ng);
+  const namaTapisan = [tapisan.sektor, tapisan.kumpulan, STATUS_PKS.find((s) => s.key === tapisan.pks)?.nama].filter(Boolean).join(' · ');
   const maksSek = Math.max(1, ...sekPilihan.values());
-  const legend = legendKelas(dalamJohor ? KELAS_DAERAH : KELAS_NEGERI);
+  const legend = legendKelas(dalamJohor ? kelasDaerah : kelasNegeri);
   const pembuatan = stat.sek.get('Pembuatan') ?? 0;
 
   const pilih = (p: Pilihan) => { setPilihan(p); };
@@ -130,12 +136,15 @@ export default function Dashboard() {
         </aside>
       </div>
 
+      <BarPenapis data={data} sektorSemua={sektorSemua} daerahJohor={meta.daerahJohor} zon={zonMeta.zon}
+        tapisan={tapisan} onTapisan={setTapisan} pilihan={pilihan} onPilih={setPilihan} />
+
       {/* KPI */}
       <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Kpi utama label="Jumlah syarikat dalam skop" nilai={fmt(stat.n)} nota="Calon pembekal di Malaysia (lima negeri)" />
-        <Kpi label="Syarikat di Johor" nilai={pct(stat.johor, stat.n)} nota={`${fmt(stat.johor)} syarikat · ${fmt(stat.l1)} dalam zon JS-SEZ (L1)`} />
-        <Kpi label="Syarikat hinterland" nilai={fmt(stat.hinter)} nota="L3 + L4 (Melaka, N. Sembilan, Selangor, KL)" />
-        <Kpi label="Sektor JS-SEZ diliputi" nilai={`${stat.bilSektor} / ${meta.sektorRasmi.length}`} nota={stat.sek.get('Belum dipetakan') ? `${fmt(stat.sek.get('Belum dipetakan')!)} rekod belum dipetakan ke sektor` : `Semua rekod dipetakan; ${fmt(stat.si)} oleh pasukan kajian (inferens)`} />
+        <Kpi utama label={adaPenapis ? 'Syarikat sepadan penapis' : 'Jumlah syarikat dalam skop'} nilai={fmt(nPilihan)} nota={adaPenapis ? `${pct(nPilihan, stat.n)} daripada ${fmt(stat.n)} syarikat dalam skop` : 'Calon pembekal di Malaysia (lima negeri)'} />
+        <Kpi label="Syarikat di Johor" nilai={pct(johorPilihan.length, nPilihan)} nota={`${fmt(johorPilihan.length)} syarikat · ${fmt(johorPilihan.filter((d) => d.l === 'L1').length)} dalam zon JS-SEZ (L1)`} />
+        <Kpi label="Syarikat hinterland" nilai={fmt(rekodPilihan.filter((d) => d.l === 'L3' || d.l === 'L4').length)} nota="L3 + L4 (Melaka, N. Sembilan, Selangor, KL)" />
+        <Kpi label="Sektor JS-SEZ diliputi" nilai={`${bilSektorPilihan} / ${meta.sektorRasmi.length}`} nota={siPilihan ? `Semua rekod dipetakan; ${fmt(siPilihan)} oleh pasukan kajian (inferens)` : 'Semua rekod dipetakan ke sektor'} />
       </div>
 
       {/* Peta + panel */}
@@ -154,7 +163,7 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="relative min-h-0 flex-1">
-            <PetaMalaysia syarikat={data} pilihan={pilihan} onPilih={pilih} mod={mod} namaZon={namaZon} />
+            <PetaMalaysia syarikat={rekodTapis} pilihan={pilihan} onPilih={pilih} mod={mod} namaZon={namaZon} kelasNegeri={kelasNegeri} kelasDaerah={kelasDaerah} />
             {/* Legenda */}
             <div className="absolute bottom-3 left-3 z-10 max-w-[330px] rounded-xl bg-white/95 p-3 text-[12px] shadow-[0_6px_20px_-8px_rgb(11_37_69/0.3)] ring-1 ring-line backdrop-blur">
               {mod === 'bilangan' ? (
@@ -200,6 +209,7 @@ export default function Dashboard() {
             <div>
               <h2 className="text-[26px] leading-tight break-words text-navy">{tajukPanel.t}</h2>
               <div className="text-[13px] text-ink-2">{tajukPanel.sub}</div>
+              {namaTapisan && <div className="mt-1 text-[12.5px] font-semibold break-words text-navy">Ditapis: {namaTapisan}</div>}
             </div>
             <div className="text-right">
               <div className="tnum text-[36px] leading-none font-black text-navy">{fmt(rekodPilihan.length)}</div>
@@ -228,10 +238,14 @@ export default function Dashboard() {
                   {sektorSemua.map((s) => {
                     const n = sekPilihan.get(s) ?? 0;
                     return (
-                      <li key={s} className="grid grid-cols-[110px_1fr_76px] sm:grid-cols-[150px_1fr_84px] items-center gap-2 text-[13px]">
+                      <li key={s}>
+                        <button type="button" disabled={!n && tapisan.sektor !== s} aria-pressed={tapisan.sektor === s} title={tapisan.sektor === s ? 'Buang tapisan sektor' : `Tapis: ${s}`}
+                          onClick={() => setTapisan({ ...tapisan, sektor: tapisan.sektor === s ? '' : s, kumpulan: '' })}
+                          className={`grid w-full grid-cols-[110px_1fr_76px] items-center gap-2 rounded text-left text-[13px] enabled:hover:bg-kabus sm:grid-cols-[150px_1fr_84px] ${tapisan.sektor && tapisan.sektor !== s ? 'opacity-45' : ''} ${tapisan.sektor === s ? 'font-bold text-navy' : ''}`}>
                         <span className={`truncate ${s === 'Belum dipetakan' ? 'text-ink-2 italic' : ''}`}>{s}</span>
                         <span className="h-3.5 rounded-r-[4px]" style={{ width: `${(n / maksSek) * 100}%`, minWidth: n ? 2 : 0, background: s === 'Belum dipetakan' ? 'var(--color-lx)' : 'var(--color-navy)' }} />
-                        <span className="tnum text-right">{n ? <>{fmt(n)} <span className="text-[11px] text-ink-2">({pct(n, rekodPilihan.length, 0)})</span></> : <span className="text-ink-2">–</span>}</span>
+                        <span className="tnum text-right">{n ? <>{fmt(n)} <span className="text-[11px] text-ink-2">({pct(n, rekodSektor.length, 0)})</span></> : <span className="text-ink-2">–</span>}</span>
+                        </button>
                       </li>
                     );
                   })}
@@ -241,11 +255,11 @@ export default function Dashboard() {
                   <div className="mt-5">
                     <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Ikut negeri</h3>
                     <ul className="divide-y divide-line text-[13px]">
-                      {stat.negeri.map(([ng, n]) => (
+                      {stat.negeri.map(([ng]) => [ng, negeriTapis.get(ng) ?? 0] as const).map(([ng, n]) => (
                         <li key={ng}>
                           <button onClick={() => pilih({ jenis: 'negeri', nama: ng })} className="flex w-full items-center justify-between px-1 py-1.5 hover:bg-kabus">
                             <span>{ng} <span className="text-[11px] text-ink-2">· {NEGERI_LINGKARAN[ng]}</span></span>
-                            <span className="tnum">{fmt(n)} <span className="text-ink-2">({pct(n, stat.n)})</span></span>
+                            <span className="tnum">{fmt(n)} <span className="text-ink-2">({pct(n, rekodTapis.length)})</span></span>
                           </button>
                         </li>
                       ))}
@@ -259,7 +273,7 @@ export default function Dashboard() {
                       <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Zon JS-SEZ (L1)</h3>
                       <ul className="text-[13px]">
                         {zonMeta.zon.map((z) => {
-                          const n = data.filter((d) => d.z === z.key).length;
+                          const n = rekodTapis.filter((d) => d.z === z.key).length;
                           const aktif = pilihan.jenis === 'zon' && pilihan.key === z.key;
                           return (
                             <li key={z.key}>
@@ -275,7 +289,7 @@ export default function Dashboard() {
                       <h3 className="mb-2 text-[13.5px] font-semibold text-ink">Daerah</h3>
                       <ul className="text-[13px]">
                         {meta.daerahJohor.map((dn) => {
-                          const n = data.filter((d) => d.d === dn).length;
+                          const n = rekodTapis.filter((d) => d.d === dn).length;
                           const aktif = pilihan.jenis === 'daerah' && pilihan.nama === dn;
                           return (
                             <li key={dn}>
@@ -287,7 +301,7 @@ export default function Dashboard() {
                         })}
                         <li>
                           <button onClick={() => pilih({ jenis: 'johor-belum' })} className={`flex w-full justify-between rounded px-1.5 py-1 text-ink-2 italic hover:bg-kabus ${pilihan.jenis === 'johor-belum' ? 'bg-kren-muda font-bold text-navy' : ''}`}>
-                            <span>Zon belum ditentukan</span><span className="tnum">{fmt(stat.belum)}</span>
+                            <span>Zon belum ditentukan</span><span className="tnum">{fmt(rekodTapis.filter((d) => dalamLokasi(d, { jenis: 'johor-belum' })).length)}</span>
                           </button>
                         </li>
                       </ul>
@@ -296,7 +310,7 @@ export default function Dashboard() {
                 )}
               </div>
             ) : (
-              <Direktori rekod={rekodPilihan} sektorRasmi={meta.sektorRasmi} />
+              <Direktori rekod={rekodPilihan} />
             )}
           </div>
         </aside>
@@ -304,18 +318,18 @@ export default function Dashboard() {
 
       {/* Carta sokongan */}
       <div className="mb-5 grid gap-5 xl:grid-cols-2">
-        <Kad tajuk="Syarikat ikut sektor dan lingkaran" sub={<>Semua {fmt(stat.n)} syarikat dalam skop. Setiap bar menunjukkan pecahan lingkaran dalam sektor; sektor disusun ikut jumlah.</>}>
+        <Kad tajuk="Syarikat ikut sektor dan lingkaran" sub={<>{adaPenapis ? <>{fmt(nPilihan)} syarikat sepadan penapis.</> : <>Semua {fmt(stat.n)} syarikat dalam skop.</>} Setiap bar menunjukkan pecahan lingkaran dalam sektor; sektor disusun ikut jumlah.</>}>
           <div className="mb-4"><Legenda /></div>
-          <CartaSektorLingkaran data={data} sektor={sektorSemua} />
+          <CartaSektorLingkaran data={rekodPilihan} sektor={sektorSemua} />
         </Kad>
-        <Kad tajuk="Syarikat di Johor ikut sektor JS-SEZ" sub={<>{fmt(stat.johor)} syarikat di Johor; lajur kanan ialah bahagian setiap sektor yang berada di Johor.</>}>
-          <CartaJohorSektor data={data} sektor={sektorSemua} />
+        <Kad tajuk="Syarikat di Johor ikut sektor JS-SEZ" sub={<>{fmt(negeriTapis.get('Johor') ?? 0)} syarikat di Johor{adaTapisan ? ' selepas ditapis' : ''} (tidak ikut penapis lokasi); lajur kanan ialah bahagian setiap sektor yang berada di Johor.</>}>
+          <CartaJohorSektor data={rekodTapis} sektor={sektorSemua} />
         </Kad>
       </div>
 
       {/* Dapatan & penafian */}
       <div className="mb-5 grid gap-5 xl:grid-cols-[1fr_1.3fr]">
-        <Kad tajuk="Dapatan awal" sub="Dikira terus daripada data; tertakluk kepada liputan sumber.">
+        <Kad tajuk="Dapatan awal" sub={`Dikira daripada keseluruhan ${fmt(stat.n)} syarikat, tanpa penapis; tertakluk kepada liputan sumber.`}>
           <ul className="space-y-3 text-[14px] leading-snug [&>li]:rounded-r-xl [&>li]:border-l-4 [&>li]:px-4 [&>li]:py-3 [&>li:has(.tag-FAKTA)]:border-navy [&>li:has(.tag-FAKTA)]:bg-[#eef3fa] [&>li:has(.tag-INFERENS)]:border-kren [&>li:has(.tag-INFERENS)]:bg-kren-muda/60">
             <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Johor mewakili <b>{pct(stat.johor, stat.n)}</b> ({fmt(stat.johor)}) daripada {fmt(stat.n)} syarikat dalam skop; {fmt(stat.l1)} berada dalam zon JS-SEZ (L1).</span></li>
             <li className="flex gap-2"><Tag jenis="FAKTA" /><span>Hinterland bekalan (L3 + L4) mempunyai <b>{fmt(stat.hinter)}</b> syarikat.</span></li>
@@ -331,6 +345,7 @@ export default function Dashboard() {
             <li className="flex-wrap"><Tag jenis="ANDAIAN" /> Sempadan zon JS-SEZ pada peta ialah <b>anggaran</b> (tiada GeoJSON rasmi awam). Tujuh kumpulan zon dalam data dipadankan dengan sembilan zon utama JS-SEZ yang dinamakan oleh MIDA.</li>
             {stat.si > 0 && <li><Tag jenis="INFERENS" /> {fmt(stat.si)} rekod tiada sektor JS-SEZ dalam sumber asal. Sektornya dipetakan oleh pasukan kajian berdasarkan kumpulan industri (dan nama syarikat bagi beberapa kes yang jelas), bukan oleh direktori sumber.</li>}
             <li><Tag jenis="ANDAIAN" /> Daerah bagi rekod Johor diterbitkan daripada zon, bandar dan poskod. {fmt(stat.belum)} rekod Johor tanpa bandar khusus dipaparkan sebagai “zon belum ditentukan” dan tidak dimasukkan ke mana-mana daerah.</li>
+            <li>Status PKS ialah status <b>mengikut direktori sumber</b> (PMKS, MATRADE dan Direktori v3), belum disahkan oleh kajian. {pct(data.filter((d) => d.pk === 'belum').length, stat.n)} rekod tiada maklumat status.</li>
             <li>Skop: {fmt(stat.n)} syarikat dalam lima negeri (Johor, Melaka, Negeri Sembilan, Selangor dan Kuala Lumpur). Tidak termasuk {fmt(meta.luarNegara)} entiti luar negara{Object.entries(meta.dikecualikan).map(([ng, n]) => ` dan ${fmt(n)} rekod ${ng}`).join('')}. Medan kosong bermaksud data tidak tersedia, bukan “tiada”.</li>
           </ul>
         </Kad>

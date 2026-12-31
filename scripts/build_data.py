@@ -132,6 +132,7 @@ def main():
             "iso": bersih(r["ISO 9001"]) == "Ya",
             "eks": bersih(r["Kesediaan Eksport"]) == "Ya",
             "src": sumber,
+            "pk": {"Ya": "pks", "Tidak": "besar"}.get(bersih(r["Status SME"]), "belum"),
         })
 
     # Semakan kewarasan

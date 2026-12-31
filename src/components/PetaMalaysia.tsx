@@ -10,7 +10,7 @@ type FC = GeoJSON.FeatureCollection;
 if (typeof window !== 'undefined' && !window.__DATA__) {
   maplibregl.setWorkerUrl(new URL('maplibre-gl-worker.mjs', window.location.href).href);
 }
-import { LINGKARAN, fmt, muatData, type Syarikat } from '@/lib/data';
+import { LINGKARAN, NEGERI_LINGKARAN, fmt, muatData, type Syarikat } from '@/lib/data';
 import { KELAS_DAERAH, KELAS_NEGERI, RAMP, TIADA, type ModWarna, type Pilihan } from '@/lib/peta';
 
 const WARNA_LINGKARAN_NEGERI: Record<string, string> = {
@@ -24,19 +24,25 @@ const WARNA_LINGKARAN_NEGERI: Record<string, string> = {
 function stepExpr(kelas: number[]): maplibregl.ExpressionSpecification {
   return ['step', ['get', 'bil'], TIADA, kelas[0], RAMP[0], kelas[1], RAMP[1], kelas[2], RAMP[2], kelas[3], RAMP[4], kelas[4], RAMP[5]] as never;
 }
+const withBil = (fc: FC, prop: string, m: Map<string, number>): FC => ({
+  ...fc,
+  features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, bil: m.get(f.properties![prop]) ?? 0 } })),
+});
 const PANDANGAN_MY: [number, number, number, number] = [99.6, 1.2, 104.6, 6.75];
 const PANDANGAN_JOHOR: [number, number, number, number] = [102.45, 1.22, 104.45, 2.82];
 
 const isJohor = (p: Pilihan) => p.jenis === 'daerah' || p.jenis === 'zon' || p.jenis === 'johor-belum' || (p.jenis === 'negeri' && p.nama === 'Johor');
 
 export default function PetaMalaysia({
-  syarikat, pilihan, onPilih, mod, namaZon,
+  syarikat, pilihan, onPilih, mod, namaZon, kelasNegeri, kelasDaerah,
 }: {
   syarikat: Syarikat[];
   pilihan: Pilihan;
   onPilih: (p: Pilihan) => void;
   mod: ModWarna;
   namaZon: Record<string, string>;
+  kelasNegeri: number[];
+  kelasDaerah: number[];
 }) {
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -57,6 +63,9 @@ export default function PetaMalaysia({
     return { ng, d, z };
   }, [syarikat]);
 
+  const bilRef = useRef(bil);
+  bilRef.current = bil;
+
   // Muat GeoJSON
   useEffect(() => {
     const f = ['negeri', 'negeri_label', 'daerah_johor', 'daerah_label', 'zon_anggaran', 'zon_label'];
@@ -68,10 +77,6 @@ export default function PetaMalaysia({
   // Cipta peta
   useEffect(() => {
     if (!geo || !box.current) return;
-    const withBil = (fc: FC, prop: string, m: Map<string, number>): FC => ({
-      ...fc,
-      features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, bil: m.get(f.properties![prop]) ?? 0 } })),
-    });
     const map = new maplibregl.Map({
       container: box.current,
       style: {
@@ -92,9 +97,9 @@ export default function PetaMalaysia({
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Sempadan: DOSM (CC BY 4.0) · Zon JS-SEZ: sempadan anggaran' }), 'bottom-right');
 
     map.on('load', () => {
-      map.addSource('negeri', { type: 'geojson', data: withBil(geo.negeri, 'negeri', bil.ng), promoteId: 'negeri' });
-      map.addSource('daerah', { type: 'geojson', data: withBil(geo.daerah_johor, 'daerah', bil.d), promoteId: 'daerah' });
-      map.addSource('zon', { type: 'geojson', data: withBil(geo.zon_anggaran, 'key', bil.z), promoteId: 'key' });
+      map.addSource('negeri', { type: 'geojson', data: withBil(geo.negeri, 'negeri', bilRef.current.ng), promoteId: 'negeri' });
+      map.addSource('daerah', { type: 'geojson', data: withBil(geo.daerah_johor, 'daerah', bilRef.current.d), promoteId: 'daerah' });
+      map.addSource('zon', { type: 'geojson', data: withBil(geo.zon_anggaran, 'key', bilRef.current.z), promoteId: 'key' });
 
       map.addLayer({ id: 'negeri-fill', type: 'fill', source: 'negeri', paint: { 'fill-color': stepExpr(KELAS_NEGERI), 'fill-opacity': 1 } });
       map.addLayer({ id: 'negeri-line', type: 'line', source: 'negeri', paint: { 'line-color': '#ffffff', 'line-width': 1.2 } });
@@ -138,7 +143,7 @@ export default function PetaMalaysia({
       if (!hover || hover.id !== id || hover.src !== src) setHover({ src, id });
       const b = f.properties!.bil as number;
       const nama = src === 'zon' ? `${namaZon[id] ?? id} (zon, sempadan anggaran)` : src === 'daerah' ? `Daerah ${id}` : id;
-      setTip({ x: e.point.x, y: e.point.y, t: nama, v: b ? `${fmt(b)} syarikat` : 'Tiada rekod dalam skop' });
+      setTip({ x: e.point.x, y: e.point.y, t: nama, v: b ? `${fmt(b)} syarikat` : (src === 'negeri' && !NEGERI_LINGKARAN[id] ? 'Tiada rekod dalam skop' : 'Tiada syarikat sepadan') });
       map.getCanvas().style.cursor = b || src !== 'negeri' ? 'pointer' : '';
     });
     map.on('mouseout', () => { setHover(null); setTip(null); });
@@ -155,7 +160,23 @@ export default function PetaMalaysia({
     const ro = new ResizeObserver(() => map.resize());
     ro.observe(box.current);
     return () => { ro.disconnect(); map.remove(); mapRef.current = null; setSedia(false); };
-  }, [geo, bil, namaZon]);
+  }, [geo, namaZon]);
+
+  // Penapis berubah: kemas kini bilangan tanpa mencipta semula peta
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !sedia || !geo) return;
+    const set = (id: string, d: FC) => (map.getSource(id) as maplibregl.GeoJSONSource | undefined)?.setData(d);
+    set('negeri', withBil(geo.negeri, 'negeri', bil.ng));
+    set('daerah', withBil(geo.daerah_johor, 'daerah', bil.d));
+    set('zon', withBil(geo.zon_anggaran, 'key', bil.z));
+  }, [bil, sedia, geo]);
+
+  // Zum hanya apabila bertukar antara Malaysia dan Johor
+  const pandangJohor = isJohor(pilihan);
+  useEffect(() => {
+    if (sedia) mapRef.current?.fitBounds(pandangJohor ? PANDANGAN_JOHOR : PANDANGAN_MY, { padding: 24, duration: 900 });
+  }, [pandangJohor, sedia]);
 
   // Kemas kini paparan ikut pilihan & mod
   useEffect(() => {
@@ -173,8 +194,9 @@ export default function PetaMalaysia({
     if (mod === 'lingkaran') {
       map.setPaintProperty('negeri-fill', 'fill-color', ['match', ['get', 'negeri'], ...Object.entries(WARNA_LINGKARAN_NEGERI).flat(), TIADA] as never);
     } else {
-      map.setPaintProperty('negeri-fill', 'fill-color', stepExpr(KELAS_NEGERI));
+      map.setPaintProperty('negeri-fill', 'fill-color', stepExpr(kelasNegeri));
     }
+    map.setPaintProperty('daerah-fill', 'fill-color', stepExpr(kelasDaerah));
     if (johor && mod === 'bilangan') {
       map.setPaintProperty('negeri-fill', 'fill-color', ['match', ['get', 'negeri'], 'Johor', TIADA, '#f1f3f6'] as never);
     }
@@ -186,8 +208,6 @@ export default function PetaMalaysia({
     if (pilihan.jenis === 'daerah') map.setFeatureState({ source: 'daerah', id: pilihan.nama }, { pilih: true });
     if (pilihan.jenis === 'zon') map.setFeatureState({ source: 'zon', id: pilihan.key }, { pilih: true });
 
-    map.fitBounds(johor ? PANDANGAN_JOHOR : PANDANGAN_MY, { padding: 24, duration: 900 });
-
     // Label HTML (tanpa pelayan fon luaran)
     markers.current.forEach((m) => m.remove());
     markers.current = [];
@@ -198,12 +218,12 @@ export default function PetaMalaysia({
       markers.current.push(new maplibregl.Marker({ element: el }).setLngLat(lnglat).addTo(map));
     };
     const pt = (f: GeoJSON.Feature) => (f.geometry as GeoJSON.Point).coordinates as [number, number];
-    const kelasLabel = 'pointer-events-none text-center leading-tight text-[12px] font-semibold text-[#0e2a47] [text-shadow:0_0_3px_#fff,0_0_3px_#fff,0_0_3px_#fff]';
+    const kelasLabel = 'pointer-events-none text-center leading-tight text-[12px] font-semibold text-[#0e2a47] rounded-md bg-white/85 px-1.5 py-0.5';
     if (!johor) {
       for (const f of geo.negeri_label.features) {
         const n = f.properties!.negeri as string;
-        const b = bil.ng.get(n);
-        if (!b) continue;
+        if (!NEGERI_LINGKARAN[n]) continue;
+        const b = bil.ng.get(n) ?? 0;
         const off: Record<string, [number, number]> = { 'Kuala Lumpur': [0.45, 0.1], Selangor: [-0.3, 0.35] };
         const [x, y] = pt(f);
         const [dx, dy] = off[n] ?? [0, 0];
@@ -226,7 +246,7 @@ export default function PetaMalaysia({
           'pointer-events-none rounded-full bg-navy px-1.5 py-px text-[11px] font-bold text-white shadow');
       }
     }
-  }, [pilihan, mod, sedia, geo, bil]);
+  }, [pilihan, mod, sedia, geo, bil, kelasNegeri, kelasDaerah]);
 
   return (
     <div className="relative h-full w-full">

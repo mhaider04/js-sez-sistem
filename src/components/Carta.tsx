@@ -75,7 +75,7 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
     const j = sub.filter((d) => d.ng === 'Johor');
     return { s, johor: j.length, jumlah: sub.length, l1: j.filter((d) => d.l === 'L1').length };
   }).sort((a, b) => b.johor - a.johor), [data, sektor]);
-  const maks = Math.max(...baris.map((b) => b.johor));
+  const maks = Math.max(1, ...baris.map((b) => b.johor));
 
   return (
     <div>
@@ -92,7 +92,7 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
             onMouseLeave={() => setTip(null)}>
             <div className="truncate text-right" title={b.s}>{b.s}</div>
             <div className="flex items-center gap-2">
-              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${Math.max((b.johor / maks) * 88, 0.5)}%`, background: 'var(--color-navy)' }} />
+              <div className="h-[18px] rounded-r-[4px]" style={{ width: `${b.johor ? Math.max((b.johor / maks) * 88, 0.5) : 0}%`, background: 'var(--color-navy)' }} />
               <span className="tnum font-medium">{fmt(b.johor)}</span>
             </div>
             <div className="tnum text-right">

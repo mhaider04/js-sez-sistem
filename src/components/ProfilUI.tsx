@@ -1,7 +1,7 @@
 import { JENIS_SIJIL } from '@/lib/profil';
+import { kelasInput } from '@/lib/gaya';
+export { kelasInput };
 
-export const kelasInput =
-  'w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[14px] outline-none transition-colors placeholder:text-ink-2/60 hover:border-[#c4cfdb] focus:border-navy-2 focus:ring-3 focus:ring-navy-2/15';
 export const butangUtama =
   'inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy px-5 py-2.5 text-[13.5px] font-extrabold text-white shadow-[0_8px_18px_-10px_rgb(0_43_91/0.6)] transition-colors hover:bg-navy-2';
 export const butangKedua =
