@@ -59,13 +59,13 @@ export default function BarPenapis({ data, sektorSemua, daerahJohor, zon, tapisa
   const kumpulanList = [...new Set([...bilKumpulan.keys(), ...(tapisan.kumpulan ? [tapisan.kumpulan] : [])])].sort((a, b) => a.localeCompare(b, 'ms'));
   const negeriList = Object.keys(NEGERI_LINGKARAN);
   const ada = tapisan.sektor || tapisan.kumpulan || tapisan.pks || pilihan.jenis !== 'malaysia';
-  const cls = `${kelasInput} !border-transparent !py-2`;
+  const cls = `${kelasInput} !py-2`;
   const Opsyen = ({ v, label, n }: { v: string; label: string; n: number }) => <option value={v} disabled={n === 0}>{label} ({fmt(n)})</option>;
-  const pil = (aktif: boolean) => `rounded-full px-3 py-1 text-[12.5px] font-extrabold transition-colors ${aktif ? 'bg-navy text-white' : 'bg-white/70 text-navy enabled:hover:bg-white disabled:bg-white/35 disabled:text-navy/60'}`;
+  const pil = (aktif: boolean) => `rounded-md border px-3 py-1 text-[13px] font-medium transition-colors ${aktif ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink enabled:hover:border-navy enabled:hover:bg-biru-muda disabled:bg-kabus disabled:text-ink-2'}`;
 
   return (
     <div role="search" aria-label="Tapis syarikat"
-      className="z-20 mb-5 rounded-3xl bg-kren p-4 shadow-[0_16px_34px_-28px_rgb(140_110_0/0.9)] sm:p-5 lg:[@media(min-height:900px)]:sticky lg:[@media(min-height:900px)]:top-[calc(var(--tinggi-nav,0px)+8px)]">
+      className="z-20 mb-5 rounded-md border border-line bg-white p-4 lg:[@media(min-height:900px)]:sticky lg:[@media(min-height:900px)]:top-[calc(var(--tinggi-nav,0px)+8px)]">
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         <select aria-label="Sektor JS-SEZ" className={cls} value={tapisan.sektor}
           onChange={(e) => onTapisan({ ...tapisan, sektor: e.target.value, kumpulan: '' })}>
@@ -97,8 +97,8 @@ export default function BarPenapis({ data, sektorSemua, daerahJohor, zon, tapisa
         </select>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
-        <p className="mr-2 text-[13.5px] font-semibold text-navy" aria-live="polite">
-          <span className="tnum text-[22px] leading-none font-black" data-uji="jumlah">{fmt(jumlah)}</span> syarikat
+        <p className="mr-2 text-[14px] text-ink-2" aria-live="polite">
+          <span className="text-[20px] leading-none font-semibold text-ink" data-uji="jumlah">{fmt(jumlah)}</span> syarikat
         </p>
         <button type="button" className={pil(pilihan.jenis === 'malaysia')} aria-pressed={pilihan.jenis === 'malaysia'} onClick={() => onPilih({ jenis: 'malaysia' })}>
           Semua negeri <span className="tnum">{fmt(semuaLokasi.length)}</span>
@@ -113,7 +113,7 @@ export default function BarPenapis({ data, sektorSemua, daerahJohor, zon, tapisa
           );
         })}
         {ada && (
-          <button type="button" className="ml-auto text-[12.5px] font-extrabold text-navy underline underline-offset-4"
+          <button type="button" className="ml-auto text-[13px] font-semibold text-navy underline underline-offset-4"
             onClick={() => { onTapisan(TAPISAN_KOSONG); onPilih({ jenis: 'malaysia' }); }}>Set semula penapis</button>
         )}
       </div>

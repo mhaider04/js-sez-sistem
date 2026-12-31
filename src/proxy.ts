@@ -16,5 +16,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!masuk|api/masuk|_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/((?!masuk|api/masuk|_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png).*)'],
 };

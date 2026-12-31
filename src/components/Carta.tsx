@@ -8,7 +8,7 @@ type Tip = { x: number; y: number; tajuk: string; baris: [string, string][] } | 
 function Tooltip({ tip }: { tip: Tip }) {
   if (!tip) return null;
   return (
-    <div className="pointer-events-none fixed z-50 min-w-44 rounded-lg bg-white px-3 py-2 text-[13px] shadow-[0_10px_28px_-10px_rgb(11_37_69/0.4)] ring-1 ring-line"
+    <div className="pointer-events-none fixed z-50 min-w-44 rounded-md bg-white px-3 py-2 text-[13px] shadow-md ring-1 ring-line"
       style={{ left: tip.x + 14, top: tip.y + 14 }}>
       <div className="mb-1 font-semibold">{tip.tajuk}</div>
       {tip.baris.map(([a, b]) => (
@@ -43,11 +43,11 @@ export function CartaSektorLingkaran({ data, sektor }: { data: Syarikat[]; sekto
   }, [data, sektor]);
   return (
     <div>
-      <div className="mb-2 grid grid-cols-[100px_1fr_44px] sm:grid-cols-[170px_1fr_56px] gap-3 text-[12px] font-medium text-ink-2"><span /><span>Komposisi lingkaran (100%)</span><span className="text-right">Jumlah</span></div>
+      <div className="mb-2 grid grid-cols-[104px_1fr_44px] sm:grid-cols-[178px_1fr_56px] gap-3 text-[12px] font-medium text-ink-2"><span /><span>Komposisi lingkaran (100%)</span><span className="text-right">Jumlah</span></div>
       <div className="space-y-[7px]">
         {baris.map((b) => (
-          <div key={b.s} className="grid grid-cols-[100px_1fr_44px] sm:grid-cols-[170px_1fr_56px] items-center gap-3 text-[13px]">
-            <div className="truncate text-right" title={b.s}>{b.s}</div>
+          <div key={b.s} className="grid grid-cols-[104px_1fr_44px] sm:grid-cols-[178px_1fr_56px] items-center gap-3 text-[13px]">
+            <div className="text-right leading-snug" title={b.s}>{b.s}</div>
             <div className="flex h-[18px] w-full gap-[2px]" onMouseLeave={() => setTip(null)}>
               {b.seg.filter((x) => x.n > 0).map((x, i, arr) => (
                 <div key={x.key} className="h-full"
@@ -79,25 +79,25 @@ export function CartaJohorSektor({ data, sektor }: { data: Syarikat[]; sektor: s
 
   return (
     <div>
-      <div className="mb-2 grid grid-cols-[100px_1fr_70px] sm:grid-cols-[170px_1fr_120px] gap-3 text-[12px] font-medium text-ink-2">
+      <div className="mb-2 grid grid-cols-[104px_1fr_70px] sm:grid-cols-[178px_1fr_120px] gap-3 text-[12px] font-medium text-ink-2">
         <span /> <span>Bilangan di Johor</span><span className="text-right">% sektor di Johor</span>
       </div>
       <div className="space-y-[7px]">
         {baris.map((b) => (
-          <div key={b.s} className="grid grid-cols-[100px_1fr_70px] sm:grid-cols-[170px_1fr_120px] items-center gap-3 text-[13px]"
+          <div key={b.s} className="grid grid-cols-[104px_1fr_70px] sm:grid-cols-[178px_1fr_120px] items-center gap-3 text-[13px]"
             onMouseMove={(e) => setTip({
               x: e.clientX, y: e.clientY, tajuk: b.s,
               baris: [['Di Johor', fmt(b.johor)], ['  dalam zon JS-SEZ (L1)', fmt(b.l1)], ['Jumlah sektor (semua negeri)', fmt(b.jumlah)], ['% di Johor', pct(b.johor, b.jumlah)]],
             })}
             onMouseLeave={() => setTip(null)}>
-            <div className="truncate text-right" title={b.s}>{b.s}</div>
+            <div className="text-right leading-snug" title={b.s}>{b.s}</div>
             <div className="flex items-center gap-2">
               <div className="h-[18px] rounded-r-[4px]" style={{ width: `${b.johor ? Math.max((b.johor / maks) * 88, 0.5) : 0}%`, background: 'var(--color-navy)' }} />
               <span className="tnum font-medium">{fmt(b.johor)}</span>
             </div>
             <div className="tnum text-right">
               {pct(b.johor, b.jumlah)}
-              {b.jumlah < 50 && <span className="ml-1 text-[11px] text-ink-2" title="Kurang daripada 50 syarikat dalam sektor ini">(n={b.jumlah})</span>}
+              {b.jumlah < 50 && <span className="ml-1 text-[12px] text-ink-2" title="Kurang daripada 50 syarikat dalam sektor ini">(n={b.jumlah})</span>}
             </div>
           </div>
         ))}

@@ -43,16 +43,16 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
 
   return (
     <main className="mx-auto max-w-[1100px] px-4 py-6 sm:px-6">
-      <Link href="/padanan/profil/" className="text-[13px] font-bold text-navy-2 hover:underline">← Semua profil</Link>
+      <Link href="/padanan/profil/" className="text-[13px] font-semibold text-navy-2 hover:underline">← Semua profil</Link>
       <header className="mt-2 mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h1 className="min-w-0 text-[26px] leading-[1.15] break-words text-navy sm:text-[32px]">{p.nama}</h1>
+        <h1 className="min-w-0 text-[26px] leading-[1.2] break-words sm:text-[30px]">{p.nama}</h1>
         <Pil nada={pks ? 'ok' : 'info'}>{pks ? 'PKS' : 'MNC'}</Pil>
         <span className="text-[12.5px] text-ink-2">{p.sumber} · dikemas kini {tarikhBM(p.dikemaskini)}</span>
       </header>
 
-      {baru && <p className="mb-4 rounded-lg bg-[#e8eefa] px-4 py-2.5 text-[13.5px] text-[#3d5a99]">Syarikat ditambah. Lengkapkan maklumat di bawah{pks ? ' dan tambah sijil.' : '.'}</p>}
-      {simpan && <p className="mb-4 rounded-xl bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Profil disimpan.</p>}
-      {ralat && RALAT[ralat] && <p role="alert" className="mb-4 rounded-xl bg-[#fbe9e6] px-4 py-2.5 text-[13.5px] text-[#a3352a]">{RALAT[ralat]}</p>}
+      {baru && <p className="mb-4 rounded-md bg-biru-muda px-4 py-2.5 text-[13.5px] text-navy">Syarikat ditambah. Lengkapkan maklumat di bawah{pks ? ' dan tambah sijil.' : '.'}</p>}
+      {simpan && <p className="mb-4 rounded-md bg-selat-muda px-4 py-2.5 text-[13.5px] text-selat-gelap">Profil disimpan.</p>}
+      {ralat && RALAT[ralat] && <p role="alert" className="mb-4 rounded-md bg-[#f9e9e6] px-4 py-2.5 text-[13.5px] text-[#a13325]">{RALAT[ralat]}</p>}
 
       <div className="grid gap-5">
         <Kad tajuk="Maklumat syarikat">
@@ -149,7 +149,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                       <span>Luput: {tarikhBM(s.tarikh_luput)}</span>
                       {!sijilAktif(s) && <Pil nada="bahaya">Luput</Pil>}
                       {s.sumber !== 'Dimasukkan syarikat' && <Pil>{s.sumber}</Pil>}
-                      {s.fail_path && <a href={`/api/fail-sijil/${s.id}/`} target="_blank" className="font-bold text-navy-2 hover:underline">Lihat salinan</a>}
+                      {s.fail_path && <a href={`/api/fail-sijil/${s.id}/`} target="_blank" className="font-semibold text-navy-2 hover:underline">Lihat salinan</a>}
                     </span>
                     <form action={buangSijil.bind(null, id, s.id)}>
                       <button className={butangBahaya}>Buang</button>
@@ -179,7 +179,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                 <input id="tarikh_luput" type="date" name="tarikh_luput" className={kelasInput} />
               </Medan>
               <Medan label="Salinan sijil (PDF/imej, maks. 4 MB)" htmlFor="fail" nota={adaStoran() ? undefined : 'Storan fail belum disediakan; sijil disimpan tanpa fail.'}>
-                <input id="fail" type="file" name="fail" accept="application/pdf,image/png,image/jpeg,image/webp" disabled={!adaStoran()} className="block w-full min-w-0 text-[13px] file:mr-2 file:rounded-md file:border-0 file:bg-[#eef1f5] file:px-3 file:py-1.5" />
+                <input id="fail" type="file" name="fail" accept="application/pdf,image/png,image/jpeg,image/webp" disabled={!adaStoran()} className="block w-full min-w-0 text-[13px] file:mr-2 file:rounded-md file:border-0 file:bg-kabus file:px-3 file:py-1.5" />
               </Medan>
               <div className="sm:col-span-2 lg:col-span-3">
                 <button className={butangUtama}>Tambah sijil</button>
@@ -197,7 +197,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
               <ul className="grid gap-2">
                 {sesuai.map(({ t, s }) => (
                   <li key={t.id}>
-                    <Link href={`/padanan/tender/${t.id}/`} className="block rounded-2xl border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
+                    <Link href={`/padanan/tender/${t.id}/`} className="block rounded-md border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
                         {t.contoh && <LabelContoh />}
@@ -223,7 +223,7 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
                   const st = statusTender(t);
                   return (
                     <li key={t.id}>
-                      <Link href={`/padanan/tender/${t.id}/`} className="flex flex-wrap items-center gap-2 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
+                      <Link href={`/padanan/tender/${t.id}/`} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-4 py-3 transition-colors hover:border-navy/40 hover:bg-kabus/60">
                         <span className="text-[14px] font-semibold">{t.tajuk}</span>
                         {t.contoh && <LabelContoh />}
                         <Pil nada={st.nada}>{st.teks}</Pil>
@@ -237,8 +237,8 @@ export default async function HalamanProfil({ params, searchParams }: Param) {
           </Kad>
         )}
 
-        <details className="rounded-2xl border border-line bg-white p-5">
-          <summary className="cursor-pointer text-[13.5px] font-medium text-[#a3352a]">Pentadbir: padam profil ini</summary>
+        <details className="rounded-md border border-line bg-white p-5">
+          <summary className="cursor-pointer text-[13.5px] font-medium text-[#a13325]">Pentadbir: padam profil ini</summary>
           <p className="mt-2 text-[13px] text-ink-2">Profil, {pks ? 'sijil dan fail sijil' : 'dan semua tender'} akan dipadam dan tidak boleh dipulihkan.</p>
           <form action={padamProfil.bind(null, id)} className="mt-3">
             <button className={butangBahaya}>Ya, padam {p.nama}</button>
