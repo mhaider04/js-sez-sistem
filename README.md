@@ -21,8 +21,8 @@ npm install
 npm run data        # xlsx -> public/data/syarikat.json, meta.json ; sempadan + zon -> *.geojson
 ```
 
-- `scripts/build_data.py` – tukar helaian **Master** kepada JSON. Skop: Negara = Malaysia, tidak termasuk
-  "Malaysia (negeri tidak dinyatakan)" dan Pulau Pinang. Daerah Johor diterbitkan daripada zon/bandar/poskod
+- `scripts/build_data.py` – tukar helaian **Master** (`Master_List_Pemain_Industri_JS-SEZ_Disatukan.xlsx`, kemas kini
+  15 Dis 2026) kepada JSON. Skop: lima negeri kajian (Johor, Melaka, Negeri Sembilan, Selangor, Kuala Lumpur) = 5,302 syarikat. Daerah Johor diterbitkan daripada zon/bandar/poskod
   (lihat fungsi `daerah_johor`). Medan telefon/emel TIDAK dibawa ke dashboard awam.
 - `scripts/build_geo.mjs` – sempadan negeri dan daerah daripada DOSM (`data-src/state.geojson`, `district.geojson`,
   sumber github.com/dosm-malaysia/data-open, CC BY 4.0) dan poligon zon anggaran (`data-src/zon_anggaran.json`).

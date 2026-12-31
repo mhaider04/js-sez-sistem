@@ -19,7 +19,6 @@ const WARNA_LINGKARAN_NEGERI: Record<string, string> = {
   'Negeri Sembilan': LINGKARAN[2].hex,
   Selangor: LINGKARAN[3].hex,
   'Kuala Lumpur': LINGKARAN[3].hex,
-  Pahang: LINGKARAN[4].hex,
 };
 
 function stepExpr(kelas: number[]): maplibregl.ExpressionSpecification {

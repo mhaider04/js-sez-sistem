@@ -92,6 +92,8 @@ Guna semula enjin berasaskan peraturan daripada platform padanan sedia ada (tiad
 
 ## 7. Data Objektif 1 (Master List)
 
+> **Kemas kini 31 Dis 2026 (Dr. Haider), mengatasi angka di bawah:** Pahang (L5) dibuang. Skop = 5,302 syarikat dalam lima negeri (Johor 2,351 · Selangor 1,733 · Melaka 529 · Negeri Sembilan 500 · KL 189), sama dengan Bab 3 draf laporan akhir. Sumber: `Master_List_Pemain_Industri_JS-SEZ_Disatukan.xlsx` (15 Dis 2026).
+
 **Sumber:** `Data Kajian/Master_List_Pemain_Industri_JS-SEZ_Disatukan_v3_Pahang_3Dis2026.xlsx` (dalam `My Drive/4. Penyelidikan dan Projek/1.0 RESEARCH WORK/KE - SEZ/`). Salin ke `data/raw/`. Tukar ke JSON melalui **skrip** dalam repo. Jangan sunting data secara manual; jangan ubah fail xlsx asal.
 
 - Sheet **Master**: 5,500 baris, 54 lajur. Tapis `Negara == "Malaysia"` → 5,375; tolak "Malaysia (negeri tidak dinyatakan)" (14) dan Pulau Pinang (2) → **5,359 syarikat dalam skop**.
